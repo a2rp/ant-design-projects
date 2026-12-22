@@ -68,6 +68,7 @@ const ProDemo = ({ slug }) => {
                 rowKey="id"
                 search={false}
                 options={false}
+                pagination={{ showTotal: (total) => `Total ${total} projects` }}
                 columns={[
                     { title: "Project", dataIndex: "name" },
                     { title: "Owner", dataIndex: "owner" },
