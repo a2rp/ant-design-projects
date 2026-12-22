@@ -1,0 +1,45 @@
+.home {
+    display: grid;
+    width: min(100% - 2rem, 80rem);
+    min-height: 32rem;
+    align-items: center;
+    margin-inline: auto;
+    padding-block: clamp(4rem, 10vw, 8rem);
+
+    .homeContent {
+        max-width: 48rem;
+
+        .eyebrow {
+            margin-bottom: 1rem;
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 14ch;
+            color: var(--color-text);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+            line-height: 1.04;
+            text-wrap: balance;
+        }
+
+        .description {
+            max-width: 42rem;
+            margin-top: 1.5rem;
+            color: var(--color-text-muted);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.7;
+        }
+    }
+
+    @media (max-width: 36rem) {
+        width: calc(100% - 1.5rem);
+        min-height: 26rem;
+        padding-block: 4rem;
+    }
+}
