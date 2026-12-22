@@ -46,6 +46,27 @@ try {
         if (headingText.toLowerCase().includes("page not found")) {
             throw new Error(`${route.path} rendered the Not Found page.`);
         }
+
+        if (!route.children) {
+            const lessonText = await page.locator("body").innerText();
+            if (lessonText.includes("This page explains what it is for, how to choose it")) {
+                throw new Error(`${route.path} is missing its lesson-specific explanation.`);
+            }
+            if (lessonText.includes("Start with the smallest useful example.")) {
+                throw new Error(`${route.path} is missing its lesson-specific code example.`);
+            }
+        }
+
+        const isComponentDetail = route.path.startsWith("/components/") && !route.children;
+        if (isComponentDetail) {
+            await page.waitForTimeout(120);
+            const missingPreview = await page
+                .getByText("No interactive preview is configured for this lesson yet.", { exact: true })
+                .count();
+            if (missingPreview > 0) {
+                throw new Error(`${route.path} has no interactive component example.`);
+            }
+        }
     }
 
     await page.goto(`${baseUrl}/components/data-display/empty`, { waitUntil: "domcontentloaded" });
@@ -63,6 +84,21 @@ try {
     await page.goto(`${baseUrl}/components/feedback/notification`, { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Invite teammate" }).click();
     await page.getByText("Invitation sent", { exact: true }).waitFor();
+
+    await page.goto(`${baseUrl}/components/feedback/modal`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Preview details" }).click();
+    await page.getByText("Project preview", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Close" }).click();
+
+    await page.goto(`${baseUrl}/components/feedback/drawer`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Open project details" }).click();
+    await page.getByText("Project details", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Close" }).click();
+
+    await page.goto(`${baseUrl}/components/navigation/dropdown`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Project actions" }).click();
+    await page.getByRole("menuitem", { name: "Rename project" }).click();
+    await page.getByText("Rename selected", { exact: true }).waitFor();
 
     await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { level: 1 }).waitFor();
