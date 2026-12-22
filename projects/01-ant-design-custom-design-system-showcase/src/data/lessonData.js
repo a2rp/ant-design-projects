@@ -166,9 +166,37 @@ const componentDescriptions = {
     affix: "Affix keeps a small useful control visible while scrolling. Avoid covering content and consider sticky headers and small viewports.",
     app: "App provides a context for Ant Design feedback APIs such as message and notification. Place it near the application root and use its hooks within the context.",
     "config-provider": "ConfigProvider shares theme, locale, direction, and other configuration with its descendants. Put it high enough in the tree to cover the interface that needs those settings.",
+    "auto-complete": "AutoComplete suggests matching values while a person types. Use it when suggestions help with free-form input, and keep keyboard selection and a useful no-results state available.",
+    checkbox: "Checkbox represents an independent choice or a group of choices. Use a radio group when the person must select exactly one option from a small set.",
+    "color-picker": "ColorPicker lets a person choose a color and inspect its value. Show the chosen value in text when the exact color matters, and validate it before saving design tokens.",
+    "date-picker": "DatePicker collects a date or date range. Explain the expected date format, disable impossible dates, and store the value in the format your application needs.",
+    "input-number": "InputNumber collects a numeric value with optional limits and step controls. Set meaningful min, max, and precision values, then validate the value before using it.",
+    radio: "Radio presents a short list where one option must be selected. Use a Select for long lists and Checkbox when multiple choices are allowed.",
+    rate: "Rate collects a small ordinal score, often with stars. Add an accessible label and explain the scale, such as 1 to 5, so the value is clear.",
+    slider: "Slider selects a value or range along a continuous scale. Show the current value and provide an input alternative when exact keyboard entry matters.",
+    "time-picker": "TimePicker collects a time of day. State the time zone and 12-hour or 24-hour convention when they affect the task.",
+    "tree-select": "TreeSelect combines a hierarchical option tree with a compact selector. Use it when the user needs to choose a node from a deep hierarchy without seeing the whole tree all the time.",
+    card: "Card groups related content and actions in a clear surface. Use a heading and concise details, and avoid nesting many cards because that weakens the page hierarchy.",
+    tag: "Tag labels, categorizes, or shows a compact state. Use short text and pair color with a word so the meaning remains clear without color vision.",
+    popconfirm: "Popconfirm asks for a quick confirmation beside the action that triggered it. Use Modal for a complex decision that needs more context or several fields.",
+    progress: "Progress shows how much of a task is complete. Include a label or value and distinguish a known failure from work that is still running.",
+    result: "Result summarizes the outcome of a page-level operation, such as success, failure, or no permission. Give the next useful action when the person can recover.",
+    skeleton: "Skeleton previews the shape of content while it loads. Use it only when the layout is known, and replace it promptly with content or an error state.",
+    spin: "Spin indicates that an area is waiting for work to finish. Keep the wait bounded when possible and add a helpful label for assistive technology.",
+    watermark: "Watermark overlays ownership or confidentiality text on content. Keep it readable without blocking interaction, and do not treat a watermark as access control.",
+    util: "Util is Ant Design's miscellaneous helper area rather than a single rendered control. Prefer documented public components and utilities, and avoid importing internal package paths that can change between releases.",
 };
 
 const exampleOverrides = {
+    typography: `import { Typography } from "antd";\n\nconst { Title, Paragraph, Text } = Typography;\n\n<article>\n    <Title level={2}>Project overview</Title>\n    <Paragraph>Review the goal, owner, and current progress before the next team check-in.</Paragraph>\n    <Text type="secondary">Updated today</Text>\n</article>`,
+    layout: `import { Layout, Menu } from "antd";\n\nconst { Content, Footer, Header, Sider } = Layout;\n\n<Layout style={{ minHeight: 320 }}>\n    <Sider theme="light"><Menu items={[{ key: "projects", label: "Projects" }]} /></Sider>\n    <Layout>\n        <Header>Workspace</Header>\n        <Content style={{ padding: 24 }}>Project content goes here.</Content>\n        <Footer>Workspace help and legal links</Footer>\n    </Layout>\n</Layout>`,
+    masonry: `import { Card, Masonry } from "antd";\n\nconst cards = [\n    { key: "brief", title: "Project brief", height: 150 },\n    { key: "research", title: "Research notes", height: 210 },\n    { key: "review", title: "Review tasks", height: 175 },\n];\n\n<Masonry\n    columns={{ xs: 1, sm: 2, lg: 3 }}\n    gutter={16}\n    items={cards.map((card) => ({ ...card, data: card }))}\n    itemRender={({ data }) => <Card title={data.title}>Open this project item.</Card>}\n/>`,
+    empty: `import { Button, Empty } from "antd";\n\n<Empty\n    description="No projects match these filters"\n>\n    <Button type="primary">Clear filters</Button>\n</Empty>`,
+    list: `import { List } from "antd";\n\nconst projects = [\n    { id: "p1", name: "Website refresh", owner: "Ari" },\n    { id: "p2", name: "Help center", owner: "Dev" },\n];\n\n<List\n    header="Projects (legacy List example)"\n    dataSource={projects}\n    rowKey="id"\n    renderItem={(project) => (\n        <List.Item extra={project.owner}>\n            <List.Item.Meta title={project.name} description={project.owner} />\n        </List.Item>\n    )}\n/>`,
+    listy: `import { Listy } from "antd";\n\nconst projects = [\n    { id: "p1", name: "Website refresh", owner: "Ari" },\n    { id: "p2", name: "Help center", owner: "Dev" },\n];\n\n<Listy\n    rowKey="id"\n    items={projects}\n    itemRender={(project) => (\n        <article>\n            <strong>{project.name}</strong>\n            <span>Owner: {project.owner}</span>\n        </article>\n    )}\n/>`,
+    tour: `import { Button, Tour } from "antd";\nimport { useRef, useState } from "react";\n\nfunction ProjectTour() {\n    const createButton = useRef(null);\n    const [open, setOpen] = useState(false);\n\n    return (\n        <>\n            <Button ref={createButton} onClick={() => setOpen(true)}>Create a project</Button>\n            <Tour\n                open={open}\n                onClose={() => setOpen(false)}\n                steps={[{ title: "Start here", description: "Create the first project for your workspace.", target: () => createButton.current }]}\n            />\n        </>\n    );\n}`,
+    message: `import { App, Button } from "antd";\n\nfunction SaveProjectButton() {\n    const { message } = App.useApp();\n\n    return (\n        <Button onClick={() => message.success("Project saved")}>\n            Save project\n        </Button>\n    );\n}\n\n// Render SaveProjectButton somewhere inside Ant Design's <App> provider.`,
+    notification: `import { App, Button } from "antd";\n\nfunction InviteButton() {\n    const { notification } = App.useApp();\n\n    return (\n        <Button\n            onClick={() => notification.success({\n                title: "Invitation sent",\n                description: "Ari can now open the project workspace.",\n            })}\n        >\n            Invite teammate\n        </Button>\n    );\n}\n\n// Render InviteButton somewhere inside Ant Design's <App> provider.`,
     button: `import { Button, Space } from "antd";\n\n<Space wrap>\n    <Button type="primary">Save changes</Button>\n    <Button>Preview</Button>\n    <Button danger>Delete draft</Button>\n</Space>`,
     input: `import { Input } from "antd";\n\n<Input.Search\n    aria-label="Search projects"\n    placeholder="Try: mobile app"\n    allowClear\n    onSearch={(value) => console.log("Search:", value)}\n/>`,
     select: `import { Select } from "antd";\n\n<Select\n    aria-label="Choose a project status"\n    defaultValue="planning"\n    options={[\n        { value: "planning", label: "Planning" },\n        { value: "active", label: "Active" },\n        { value: "complete", label: "Complete" },\n    ]}\n/>`,
@@ -277,7 +305,8 @@ const getReference = (item) => {
         if (item.children || slug === "border-beam" || slug === "util") {
             return "https://ant.design/components/overview/";
         }
-        return `https://ant.design/components/${slug}/`;
+        const docsSlug = slug === "listy" ? "list" : slug;
+        return `https://ant.design/components/${docsSlug}/`;
     }
     return "https://procomponents.ant.design/en-US/components/";
 };
