@@ -11,8 +11,8 @@ const NotFound = () => {
             <p className={styles.description}>
                 The page you are looking for does not exist or may have moved.
             </p>
-            <button type="button" onClick={() => navigate("/")}>
-                Back to overview
+            <button type="button" onClick={() => navigate("/home")}>
+                Back to home
             </button>
         </section>
     );
