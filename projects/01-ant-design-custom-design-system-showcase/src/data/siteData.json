@@ -1,0 +1,129 @@
+{
+    "site": {
+        "name": "Ant Design Custom Design System Showcase",
+        "brandLabel": "Design System",
+        "description": "A custom Ant Design system with reusable interface patterns, thoughtful foundations, and responsive themes.",
+        "logoPath": "/logo.png"
+    },
+    "navigation": [
+        {
+            "id": "overview",
+            "label": "Overview",
+            "path": "/",
+            "description": "Explore the design system.",
+            "icon": "grid"
+        },
+        {
+            "id": "foundations",
+            "label": "Foundations",
+            "path": "/foundations",
+            "description": "Color, type, spacing, and shape.",
+            "icon": "sliders"
+        },
+        {
+            "id": "components",
+            "label": "Components",
+            "path": "/components",
+            "description": "Reusable interface patterns.",
+            "icon": "box"
+        },
+        {
+            "id": "forms",
+            "label": "Forms",
+            "path": "/forms",
+            "description": "Inputs and validation patterns.",
+            "icon": "edit"
+        },
+        {
+            "id": "themes",
+            "label": "Themes",
+            "path": "/themes",
+            "description": "Light and dark appearances.",
+            "icon": "moon"
+        }
+    ],
+    "externalLinks": {
+        "portfolio": {
+            "label": "Portfolio",
+            "href": "https://www.ashishranjan.net/",
+            "type": "website"
+        },
+        "github": {
+            "label": "GitHub",
+            "href": "https://github.com/a2rp",
+            "type": "developer"
+        },
+        "publicRepositories": {
+            "label": "Public repositories",
+            "href": "https://github.com/a2rp?tab=repositories",
+            "type": "repository"
+        },
+        "linkedin": {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/aashishranjan",
+            "type": "social"
+        },
+        "facebook": {
+            "label": "Facebook",
+            "href": "https://www.facebook.com/theash.ashish/",
+            "type": "social"
+        },
+        "youtube": {
+            "label": "YouTube",
+            "href": "https://www.youtube.com/@ashishranjan-ashz",
+            "type": "social"
+        },
+        "codepen": {
+            "label": "CodePen",
+            "href": "https://codepen.io/ash1198",
+            "type": "developer"
+        },
+        "email": {
+            "label": "Email",
+            "href": "mailto:ash.ranjan09@gmail.com",
+            "type": "contact"
+        }
+    },
+    "supportLinks": {
+        "supportPage": {
+            "label": "Support page",
+            "href": "https://a2rp-donation-page.netlify.app/"
+        },
+        "buyMeACoffee": {
+            "label": "Buy Me a Coffee",
+            "href": "https://buymeacoffee.com/a2rp"
+        },
+        "patreon": {
+            "label": "Patreon",
+            "href": "https://www.patreon.com/a2rp"
+        }
+    },
+    "footer": {
+        "copyrightText": "Ant Design Custom Design System Showcase",
+        "builtByText": "Built by",
+        "authorName": "Ashish Ranjan",
+        "profileLinkId": "portfolio",
+        "socialLinkIds": [
+            "linkedin",
+            "facebook",
+            "youtube"
+        ],
+        "developerLinkIds": [
+            "github",
+            "codepen",
+            "publicRepositories"
+        ],
+        "supportLinkIds": [
+            "supportPage",
+            "buyMeACoffee",
+            "patreon"
+        ],
+        "sidebarProfileLinkIds": [
+            "github",
+            "linkedin",
+            "facebook",
+            "youtube",
+            "codepen"
+        ]
+    }
+}
