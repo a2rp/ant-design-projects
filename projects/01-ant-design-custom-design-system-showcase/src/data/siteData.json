@@ -287,11 +287,19 @@
             "patreon"
         ],
         "sidebarProfileLinkIds": [
+            "portfolio",
             "github",
+            "publicRepositories",
             "linkedin",
             "facebook",
             "youtube",
-            "codepen"
+            "codepen",
+            "email"
+        ],
+        "sidebarSupportLinkIds": [
+            "supportPage",
+            "buyMeACoffee",
+            "patreon"
         ]
     }
 }

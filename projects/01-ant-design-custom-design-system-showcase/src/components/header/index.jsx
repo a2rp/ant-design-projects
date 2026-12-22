@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import {
     FiBox,
+    FiBookOpen,
     FiChevronDown,
     FiChevronRight,
+    FiCoffee,
+    FiExternalLink,
     FiGrid,
+    FiGlobe,
+    FiHeart,
     FiLayers,
+    FiMail,
     FiMoon,
     FiSearch,
     FiSliders,
@@ -17,6 +23,7 @@ import {
     FaFacebookF,
     FaGithub,
     FaLinkedinIn,
+    FaPatreon,
     FaYoutube,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -35,11 +42,17 @@ const navigationIcons = {
 };
 
 const profileIcons = {
+    portfolio: FiGlobe,
     github: FaGithub,
+    publicRepositories: FiBookOpen,
     linkedin: FaLinkedinIn,
     facebook: FaFacebookF,
     youtube: FaYoutube,
     codepen: FaCodepen,
+    email: FiMail,
+    supportPage: FiHeart,
+    buyMeACoffee: FiCoffee,
+    patreon: FaPatreon,
 };
 
 const EMPTY_NAVIGATION = [];
@@ -209,6 +222,28 @@ const Header = () => {
                 : [...currentItems, itemId],
         );
     };
+
+    const renderExternalLinks = (linkIds, linkData) =>
+        linkIds.map((linkId) => {
+            const link = linkData[linkId];
+            const Icon = profileIcons[linkId] ?? FiExternalLink;
+            const isEmailLink = link.href.startsWith("mailto:");
+
+            return (
+                <a
+                    className={styles.profileLink}
+                    href={link.href}
+                    key={linkId}
+                    target={isEmailLink ? undefined : "_blank"}
+                    rel={isEmailLink ? undefined : "noreferrer"}
+                    aria-label={link.label}
+                    data-title={link.label}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                >
+                    <Icon aria-hidden="true" />
+                </a>
+            );
+        });
 
     const renderNavigation = (items) => {
         return items.map((item) => {
@@ -383,26 +418,27 @@ const Header = () => {
                         )}
                     </div>
 
-                    <div className={styles.drawerProfileLinks}>
-                        {siteData.footer.sidebarProfileLinkIds.map((linkId) => {
-                            const link = siteData.externalLinks[linkId];
-                            const Icon = profileIcons[linkId];
-
-                            return (
-                                <a
-                                    className={styles.profileLink}
-                                    href={link.href}
-                                    key={linkId}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    aria-label={link.label}
-                                    title={link.label}
-                                    tabIndex={isMenuOpen ? 0 : -1}
-                                >
-                                    <Icon aria-hidden="true" />
-                                </a>
-                            );
-                        })}
+                    <div className={styles.drawerLinkGroups}>
+                        <div
+                            className={styles.drawerLinkGroup}
+                            role="group"
+                            aria-label="Profile and social links"
+                        >
+                            {renderExternalLinks(
+                                siteData.footer.sidebarProfileLinkIds,
+                                siteData.externalLinks,
+                            )}
+                        </div>
+                        <div
+                            className={`${styles.drawerLinkGroup} ${styles.drawerSupportLinkGroup}`}
+                            role="group"
+                            aria-label="Support links"
+                        >
+                            {renderExternalLinks(
+                                siteData.footer.sidebarSupportLinkIds,
+                                siteData.supportLinks,
+                            )}
+                        </div>
                     </div>
                 </nav>
             </div>

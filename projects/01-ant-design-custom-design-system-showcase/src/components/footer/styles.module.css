@@ -4,12 +4,13 @@
 
     .footerInner {
         display: flex;
-        width: min(100% - 2rem, 80rem);
+        width: 100%;
         min-height: 4.5rem;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
         margin-inline: auto;
+        padding-inline: clamp(1rem, 3vw, 2rem);
         padding-block: 1rem;
 
         .copyright,
@@ -26,10 +27,11 @@
 
     @media (max-width: 36rem) {
         .footerInner {
-            width: calc(100% - 1.5rem);
+            width: 100%;
             align-items: flex-start;
             flex-direction: column;
             gap: 0.5rem;
+            padding-inline: 0.75rem;
         }
     }
 }
