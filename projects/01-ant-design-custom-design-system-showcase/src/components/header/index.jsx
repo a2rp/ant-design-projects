@@ -429,15 +429,49 @@ const Header = () => {
                                 siteData.externalLinks,
                             )}
                         </div>
-                        <div
-                            className={`${styles.drawerLinkGroup} ${styles.drawerSupportLinkGroup}`}
-                            role="group"
-                            aria-label="Support links"
-                        >
-                            {renderExternalLinks(
-                                siteData.footer.sidebarSupportLinkIds,
-                                siteData.supportLinks,
-                            )}
+                        <div className={styles.drawerBottomRow}>
+                            <div
+                                className={`${styles.drawerLinkGroup} ${styles.drawerSupportLinkGroup}`}
+                                role="group"
+                                aria-label="Support links"
+                            >
+                                {renderExternalLinks(
+                                    siteData.footer.sidebarSupportLinkIds,
+                                    siteData.supportLinks,
+                                )}
+                            </div>
+
+                            <div className={styles.themeControl}>
+                                <button
+                                    className={styles.themeToggle}
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={theme === "dark"}
+                                    aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                                    tabIndex={isMenuOpen ? 0 : -1}
+                                    onClick={() =>
+                                        setTheme(theme === "dark" ? "light" : "dark")
+                                    }
+                                >
+                                    <span
+                                        className={`${styles.themeToggleTrack} ${theme === "dark" ? styles.themeToggleTrackDark : ""}`}
+                                        aria-hidden="true"
+                                    >
+                                        <span
+                                            className={`${styles.themeToggleThumb} ${theme === "dark" ? styles.themeToggleThumbDark : ""}`}
+                                        />
+                                        {theme === "dark" ? (
+                                            <FiMoon
+                                                className={`${styles.themeToggleIcon} ${styles.themeToggleIconDark}`}
+                                            />
+                                        ) : (
+                                            <FiSun
+                                                className={`${styles.themeToggleIcon} ${styles.themeToggleIconLight}`}
+                                            />
+                                        )}
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </nav>
