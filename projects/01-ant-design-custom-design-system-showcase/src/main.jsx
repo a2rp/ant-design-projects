@@ -4,9 +4,12 @@ import "antd/dist/reset.css";
 import "./theme.css";
 import "./index.css";
 import App from "./App.jsx";
+import ThemeProvider from "./hooks/useTheme.jsx";
 
 createRoot(document.getElementById("root")).render(
     <BrowserRouter>
-        <App />
+        <ThemeProvider>
+            <App />
+        </ThemeProvider>
     </BrowserRouter>,
 );
