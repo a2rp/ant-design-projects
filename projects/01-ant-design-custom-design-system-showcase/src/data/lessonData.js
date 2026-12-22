@@ -49,6 +49,7 @@ const foundationNotes = {
 const topicNotes = {
     "design-tokens": ["Tokens are named decisions, such as colorPrimary or borderRadiusLG.", "A component token overrides one component without changing every other component.", "Prefer semantic names over values whose meaning is unclear."],
     "seed-map-alias-tokens": ["Seed tokens are the small set of input values used to create a theme.", "Map tokens are calculated scales such as color palettes.", "Alias tokens are semantic values consumed by components, such as colorText or colorBgContainer."],
+    "seed-map-and-alias-tokens": ["Seed tokens are the small set of input values used to create a theme.", "Map tokens are calculated scales such as color palettes.", "Alias tokens are semantic values consumed by components, such as colorText or colorBgContainer."],
     "theme-algorithms": ["Algorithms transform seed tokens into a coordinated theme.", "Use defaultAlgorithm for light, darkAlgorithm for dark, and compactAlgorithm for denser controls.", "Algorithms can be combined when both dark appearance and compact density are needed."],
     "component-tokens": ["Component tokens tune a single component family.", "Keep the global design language in shared tokens and use local overrides only for intentional exceptions.", "Check hover, focus, disabled, and error states after changing a token."],
     "css-variables": ["CSS variables expose theme values to stylesheets and runtime code.", "Enable cssVar in ConfigProvider when a CSS-variable theme is useful.", "Use the generated variables instead of hard-coding a duplicate value in CSS."],
@@ -60,10 +61,12 @@ const topicNotes = {
 const topicSummaries = {
     "design-tokens": "Design tokens are named visual decisions shared by components, such as colorPrimary, fontSize, or borderRadius. They let a product change its design consistently without editing dozens of unrelated styles.",
     "seed-map-alias-tokens": "Ant Design organizes theme values as seed, map, and alias tokens. A few seed choices create coordinated scales, and alias tokens give those values meaningful jobs in components.",
+    "seed-map-and-alias-tokens": "Ant Design organizes theme values as seed, map, and alias tokens. A few seed choices create coordinated scales, and alias tokens give those values meaningful jobs in components.",
     "theme-algorithms": "Theme algorithms turn a seed palette into a usable light, dark, or compact theme. ConfigProvider applies the result to Ant Design components in its subtree.",
     "component-tokens": "Component tokens adjust one family of controls, such as Button, without unexpectedly changing every component that uses the same global token.",
     "css-variables": "CSS variables make the current theme values available to ordinary stylesheets. They are useful when custom components need to match the active Ant Design theme.",
     "light-dark-compact": "Light and dark describe appearance, while compact describes density. They can be combined so a dense interface remains readable in either color scheme.",
+    "light-dark-and-compact": "Light and dark describe appearance, while compact describes density. They can be combined so a dense interface remains readable in either color scheme.",
     "dynamic-theme-switcher": "A theme switcher stores a small preference and passes the matching algorithm to ConfigProvider. A good switcher updates immediately and keeps the choice after refresh.",
     "zero-runtime-styles": "Zero-runtime styling aims to avoid generating component styles during each browser render. Choose an approach that matches your Ant Design version and rendering framework, and verify server/client styles remain consistent.",
 };
@@ -71,10 +74,12 @@ const topicSummaries = {
 const topicExamples = {
     "design-tokens": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider theme={{ token: { colorPrimary: "#3157d5", borderRadius: 10 } }}>\n    <Button type="primary">Save</Button>\n</ConfigProvider>`,
     "seed-map-alias-tokens": `import { ConfigProvider, theme } from "antd";\n\n<ConfigProvider\n    theme={{\n        algorithm: theme.defaultAlgorithm,\n        token: { colorPrimary: "#3157d5", borderRadius: 10 },\n    }}\n>\n    <Application />\n</ConfigProvider>`,
+    "seed-map-and-alias-tokens": `import { ConfigProvider, theme } from "antd";\n\n<ConfigProvider\n    theme={{\n        algorithm: theme.defaultAlgorithm,\n        token: { colorPrimary: "#3157d5", borderRadius: 10 },\n    }}\n>\n    <Application />\n</ConfigProvider>`,
     "theme-algorithms": `import { ConfigProvider, theme } from "antd";\n\n<ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>\n    <DarkModeSettings />\n</ConfigProvider>`,
     "component-tokens": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider\n    theme={{\n        components: {\n            Button: { controlHeight: 44, borderRadius: 12 },\n        },\n    }}\n>\n    <Button type="primary">Continue</Button>\n</ConfigProvider>`,
     "css-variables": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider theme={{ cssVar: true }}>\n    <Button type="primary">Themed action</Button>\n</ConfigProvider>\n\n/* A custom stylesheet can then reference an Ant Design variable. */\n.customPanel {\n    color: var(--ant-color-text);\n    background: var(--ant-color-bg-container);\n}`, 
     "light-dark-compact": `import { ConfigProvider, theme } from "antd";\n\nconst algorithm = theme.darkAlgorithm;\nconst compactAlgorithm = theme.compactAlgorithm;\n\n<ConfigProvider theme={{ algorithm: [algorithm, compactAlgorithm] }}>\n    <DenseDarkTable />\n</ConfigProvider>`,
+    "light-dark-and-compact": `import { ConfigProvider, theme } from "antd";\n\nconst algorithm = theme.darkAlgorithm;\nconst compactAlgorithm = theme.compactAlgorithm;\n\n<ConfigProvider theme={{ algorithm: [algorithm, compactAlgorithm] }}>\n    <DenseDarkTable />\n</ConfigProvider>`,
     "dynamic-theme-switcher": `import { ConfigProvider, Select, theme } from "antd";\n\nconst algorithms = { light: theme.defaultAlgorithm, dark: theme.darkAlgorithm };\n\nfunction ThemeArea({ mode }) {\n    return (\n        <ConfigProvider theme={{ algorithm: algorithms[mode] }}>\n            <Select aria-label="Theme" value={mode} options={[{ value: "light" }, { value: "dark" }]} />\n        </ConfigProvider>\n    );\n}`,
     "zero-runtime-styles": `// Keep custom application styles predictable and version-aware.\nimport "antd/dist/reset.css";\nimport "./theme.css";\n\n// For server-rendered apps, follow the style extraction guide\n// for the exact Ant Design version and framework in use.`,
 };
@@ -99,6 +104,20 @@ const utilityExamples = {
     "typescript-and-utility-types": `import type { ComponentProps } from "react";\nimport { Button } from "antd";\n\ntype SaveButtonProps = Pick<ComponentProps<typeof Button>, "loading" | "disabled">;\n\nfunction SaveButton(props: SaveButtonProps) {\n    return <Button type="primary" {...props}>Save</Button>;\n}`,
     "server-side-rendering": `// Use the style registry or extraction integration documented\n// for your framework and installed Ant Design version.\n// Keep locale, theme, and initial data the same on server and client.`,
     migration: `// 1. Read the migration notes for the target major version.\n// 2. Update package.json and package-lock.json together.\n// 3. Fix removed APIs and review changed defaults.\n// 4. Run lint, build, interaction, and visual checks.`,
+};
+
+const overviewSummaries = {
+    "/foundations": "Foundations explain the decisions behind an interface: how people should understand it, how color and type communicate hierarchy, and how layout, motion, and accessibility support real tasks.",
+    "/theming": "Theming connects named design tokens and algorithms to the colors, sizes, and component states people see. Follow these lessons to build a reusable theme and switch it safely.",
+    "/components": "Browse Ant Design's component catalog by the task each category supports. Every component detail page includes an explanation, example code, an interactive preview, and an official reference.",
+    "/components/general": "General components create common actions and readable content, from buttons and floating actions to icons and typography.",
+    "/components/layout": "Layout components arrange content into clear regions, responsive columns, and adjustable panels.",
+    "/components/navigation": "Navigation components help people understand where they are, move between sections, and follow multi-step tasks.",
+    "/components/data-entry": "Data-entry components collect values. Choose a control based on the kind of answer, the number of options, and the amount of help the person needs.",
+    "/components/data-display": "Data-display components organize records, dates, status, and media so people can scan information and find details.",
+    "/components/feedback": "Feedback components explain what happened, what is still loading, and what a person can do next.",
+    "/components/other": "Other components provide application context, sticky behavior, decorative patterns, and shared configuration.",
+    "/utilities": "Utilities and guides cover setup and integration work around Ant Design, including styles, icons, language, right-to-left layouts, TypeScript, server rendering, and upgrades.",
 };
 
 const customSummaries = {
@@ -319,12 +338,13 @@ export const getLesson = (pathname) => {
     const parentLabel = item.parent?.label ?? "Design system";
     const isComponent = item.path.startsWith("/components/") && !item.children;
     const isOverview = Boolean(item.children);
-    const foundation = foundationNotes[slug];
+    const foundation = item.path.startsWith("/foundations/") ? foundationNotes[slug] : null;
     const summary =
         foundation?.summary ??
         topicSummaries[slug] ??
         customSummaries[slug] ??
         componentDescriptions[slug] ??
+        overviewSummaries[item.path] ??
         utilityNotes[slug] ??
         `${item.label} is part of ${parentLabel}. This page explains what it is for, how to choose it, and how to begin with a small example.`;
     const example = foundation?.code ?? getExample(item);
