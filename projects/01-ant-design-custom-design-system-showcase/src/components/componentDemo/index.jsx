@@ -84,6 +84,7 @@ const ComponentDemo = ({ slug }) => {
     const tourTarget = useRef(null);
     const [messageApi, messageContextHolder] = antdMessage.useMessage();
     const [notificationApi, notificationContextHolder] = antdNotification.useNotification();
+    const withMessageHolder = (content) => <>{messageContextHolder}{content}</>;
 
     if (slug === "typography") {
         return (
@@ -233,7 +234,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "float-button") {
-        return (
+        return withMessageHolder(
             <FloatButton
                 tooltip="Create a project"
                 onClick={() => messageApi.info("Project action opened")}
@@ -261,7 +262,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "flex") {
-        return (
+        return withMessageHolder(
             <Flex justify="space-between" align="center" gap="middle" wrap>
                 <Text>Project settings</Text>
                 <Button type="primary" onClick={() => messageApi.success("Settings saved")}>
@@ -286,7 +287,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "space") {
-        return (
+        return withMessageHolder(
             <Space wrap>
                 <Button type="primary" onClick={() => messageApi.success("Saved")}>
                     Save
@@ -326,7 +327,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "dropdown") {
-        return (
+        return withMessageHolder(
             <Dropdown
                 menu={{
                     items: [
@@ -626,7 +627,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "popconfirm") {
-        return (
+        return withMessageHolder(
             <Popconfirm
                 title="Archive this project?"
                 onConfirm={() => messageApi.success("Project archived")}
@@ -672,7 +673,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "app") {
-        return (
+        return withMessageHolder(
             <Button onClick={() => messageApi.success("Project saved using the App context")}>
                 Save with App
             </Button>
@@ -702,7 +703,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "util") {
-        return (
+        return withMessageHolder(
             <Space direction="vertical">
                 <Input aria-label="Project name" defaultValue="Website refresh" />
                 <Button onClick={() => messageApi.success("Form value is ready to save")}>
