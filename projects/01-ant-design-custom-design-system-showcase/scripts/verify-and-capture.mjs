@@ -100,6 +100,14 @@ try {
     await page.getByRole("menuitem", { name: "Rename project" }).click();
     await page.getByText("Rename selected", { exact: true }).waitFor();
 
+    await page.goto(`${baseUrl}/components/other/app`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Save with App" }).click();
+    await page.getByText("Project saved with App context", { exact: true }).waitFor();
+
+    await page.goto(`${baseUrl}/components/other/util`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Validate project name" }).click();
+    await page.getByText("Project name is ready to save", { exact: true }).waitFor();
+
     await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { level: 1 }).waitFor();
     await capture("screenshot.png");
