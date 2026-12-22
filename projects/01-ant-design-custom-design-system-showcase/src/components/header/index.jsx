@@ -307,9 +307,16 @@ const Header = () => {
                             >
                                 <span
                                     className={`${styles.themeToggleThumb} ${theme === "dark" ? styles.themeToggleThumbDark : ""}`}
-                                >
-                                    {theme === "dark" ? <FiMoon /> : <FiSun />}
-                                </span>
+                                />
+                                {theme === "dark" ? (
+                                    <FiMoon
+                                        className={`${styles.themeToggleIcon} ${styles.themeToggleIconDark}`}
+                                    />
+                                ) : (
+                                    <FiSun
+                                        className={`${styles.themeToggleIcon} ${styles.themeToggleIconLight}`}
+                                    />
+                                )}
                             </span>
                         </button>
                     </div>

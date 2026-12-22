@@ -97,11 +97,23 @@
                 transition:
                     transform 180ms ease,
                     background-color 180ms ease;
+            }
 
-                svg {
-                    width: 0.85rem;
-                    height: 0.85rem;
-                }
+            .themeToggleIcon {
+                position: absolute;
+                top: 50%;
+                width: 0.85rem;
+                height: 0.85rem;
+                color: var(--color-text-muted);
+                transform: translateY(-50%);
+            }
+
+            .themeToggleIconLight {
+                right: 0.55rem;
+            }
+
+            .themeToggleIconDark {
+                left: 0.55rem;
             }
 
             .themeToggleThumbDark {
