@@ -48,6 +48,22 @@ try {
         }
     }
 
+    await page.goto(`${baseUrl}/components/data-display/empty`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByText("Website refresh", { exact: true }).waitFor();
+
+    await page.goto(`${baseUrl}/components/data-display/tour`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Create a project" }).click();
+    await page.getByText("This button starts a new project in your workspace.", { exact: true }).waitFor();
+
+    await page.goto(`${baseUrl}/components/feedback/message`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Save project" }).click();
+    await page.getByText("Project saved", { exact: true }).waitFor();
+
+    await page.goto(`${baseUrl}/components/feedback/notification`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Invite teammate" }).click();
+    await page.getByText("Invitation sent", { exact: true }).waitFor();
+
     await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { level: 1 }).waitFor();
     await capture("screenshot.png");
