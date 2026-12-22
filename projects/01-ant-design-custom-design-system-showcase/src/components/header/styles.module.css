@@ -253,6 +253,7 @@
         .drawerNavigation {
             min-height: 0;
             flex: 1;
+            margin-top: 0.75rem;
             overflow-y: auto;
             overscroll-behavior: contain;
             padding-block: 1.5rem;
