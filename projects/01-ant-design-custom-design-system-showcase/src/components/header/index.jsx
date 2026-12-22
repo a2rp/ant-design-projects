@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     FiBox,
     FiChevronDown,
@@ -40,6 +40,8 @@ const profileIcons = {
     codepen: FaCodepen,
 };
 
+const EMPTY_NAVIGATION = [];
+
 const filterNavigation = (items, query) => {
     if (!query) {
         return items;
@@ -66,12 +68,40 @@ const filterNavigation = (items, query) => {
     }, []);
 };
 
+const getExpandedNavigationIds = (items, pathname, parentIds = []) => {
+    for (const item of items) {
+        if (item.path === pathname) {
+            return item.children?.length ? [...parentIds, item.id] : parentIds;
+        }
+
+        if (item.children?.length) {
+            const childMatches = getExpandedNavigationIds(item.children, pathname, [
+                ...parentIds,
+                item.id,
+            ]);
+
+            if (childMatches) {
+                return childMatches;
+            }
+        }
+    }
+
+    return null;
+};
+
 const Header = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const drawerNavigationRef = useRef(null);
+    const activeNavigationRef = useRef(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [expandedNavigation, setExpandedNavigation] = useState([]);
-    const navigate = useNavigate();
-    const location = useLocation();
+    const [collapsedNavigationByPath, setCollapsedNavigationByPath] = useState({});
+    const activeExpandedNavigation =
+        getExpandedNavigationIds(siteData.navigation, location.pathname) ?? [];
+    const collapsedNavigation =
+        collapsedNavigationByPath[location.pathname] ?? EMPTY_NAVIGATION;
 
     const normalizedSearchQuery = searchQuery.trim().toLowerCase();
     const filteredNavigation = filterNavigation(
@@ -95,6 +125,40 @@ const Header = () => {
         return () => window.removeEventListener("keydown", closeOnEscape);
     }, [isMenuOpen]);
 
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return undefined;
+        }
+
+        const animationFrame = window.requestAnimationFrame(() => {
+            const navigationContainer = drawerNavigationRef.current;
+            const activeLink = activeNavigationRef.current;
+
+            if (!navigationContainer || !activeLink) {
+                return;
+            }
+
+            const containerBounds = navigationContainer.getBoundingClientRect();
+            const activeLinkBounds = activeLink.getBoundingClientRect();
+            const centeredScrollPosition =
+                navigationContainer.scrollTop +
+                activeLinkBounds.top -
+                containerBounds.top -
+                navigationContainer.clientHeight / 2 +
+                activeLinkBounds.height / 2;
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            navigationContainer.scrollTo({
+                top: centeredScrollPosition,
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+            });
+        });
+
+        return () => window.cancelAnimationFrame(animationFrame);
+    }, [isMenuOpen]);
+
     const handleNavigation = (path) => {
         navigate(path);
         setIsMenuOpen(false);
@@ -107,6 +171,22 @@ const Header = () => {
     };
 
     const handleExpandNavigation = (itemId) => {
+        if (activeExpandedNavigation.includes(itemId)) {
+            setCollapsedNavigationByPath((currentNavigation) => {
+                const currentCollapsed = currentNavigation[location.pathname] ?? [];
+                const nextCollapsed = currentCollapsed.includes(itemId)
+                    ? currentCollapsed.filter((currentItem) => currentItem !== itemId)
+                    : [...currentCollapsed, itemId];
+
+                return {
+                    ...currentNavigation,
+                    [location.pathname]: nextCollapsed,
+                };
+            });
+
+            return;
+        }
+
         setExpandedNavigation((currentItems) =>
             currentItems.includes(itemId)
                 ? currentItems.filter((currentItem) => currentItem !== itemId)
@@ -124,6 +204,8 @@ const Header = () => {
                     location.pathname.startsWith(`${item.path}/`));
             const isExpanded =
                 normalizedSearchQuery.length > 0 ||
+                (activeExpandedNavigation.includes(item.id) &&
+                    !collapsedNavigation.includes(item.id)) ||
                 expandedNavigation.includes(item.id);
             const ExpandIcon = isExpanded ? FiChevronDown : FiChevronRight;
 
@@ -131,6 +213,7 @@ const Header = () => {
                 <button
                     className={`${styles.navigationLink} ${isCurrentPage ? styles.navigationLinkActive : ""}`}
                     type="button"
+                    ref={location.pathname === item.path ? activeNavigationRef : null}
                     tabIndex={isMenuOpen ? 0 : -1}
                     aria-current={isCurrentPage ? "page" : undefined}
                     onClick={() => handleNavigation(item.path)}
@@ -183,7 +266,7 @@ const Header = () => {
                 <button
                     className={styles.brand}
                     type="button"
-                    onClick={() => handleNavigation("/")}
+                    onClick={() => handleNavigation(siteData.navigation[0].path)}
                     aria-label={`Go to ${siteData.navigation[0].label}`}
                 >
                     <img src={siteData.site.logoPath} alt="" />
@@ -240,7 +323,7 @@ const Header = () => {
                         </button>
                     </div>
 
-                    <div className={styles.drawerNavigation}>
+                    <div className={styles.drawerNavigation} ref={drawerNavigationRef}>
                         <p className={styles.navigationHeading}>Pages</p>
 
                         {filteredNavigation.length > 0 ? (
