@@ -1,0 +1,194 @@
+import siteData from "./siteData.json";
+
+const flattenNavigation = (items, parent = null) =>
+    items.flatMap((item) => [
+        { ...item, parent },
+        ...flattenNavigation(item.children ?? [], item),
+    ]);
+
+const navigationItems = flattenNavigation(siteData.navigation);
+
+const foundationNotes = {
+    "design-values": {
+        summary: "Ant Design's design values are practical checks for making interfaces clear, predictable, inclusive, and efficient.",
+        example: "A settings page uses familiar labels, groups related controls, explains validation beside the field, and keeps destructive actions visually distinct.",
+        code: `// Before adding a control, ask:\nconst designReview = {\n    clear: "Can a new user tell what this action does?",\n    consistent: "Does it behave like the same control elsewhere?",\n    inclusive: "Can keyboard and assistive-technology users use it?",\n    efficient: "Can the user finish without unnecessary steps?",\n};`,
+    },
+    colors: {
+        summary: "Color roles communicate meaning and hierarchy. Use semantic tokens such as colorPrimary and colorError instead of scattering raw hex values across components.",
+        example: "Use the primary color for the main action, success color for a completed state, and error color for a failed validation. Keep text contrast readable on every surface.",
+        code: `import { ConfigProvider, Button, Alert } from "antd";\n\n<ConfigProvider theme={{\n    token: { colorPrimary: "#3157d5" },\n}}>\n    <Button type="primary">Save changes</Button>\n    <Alert type="success" message="Changes saved" />\n</ConfigProvider>`,
+    },
+    typography: {
+        summary: "A type scale establishes hierarchy through size, weight, line height, and spacing. Use headings to describe document structure, not only to make text look large.",
+        example: "A page has one clear h1, section titles as h2, and smaller subheadings as h3. Body text stays comfortable to scan and links remain identifiable.",
+        code: `import { Typography } from "antd";\n\nconst { Title, Paragraph, Text } = Typography;\n\n<article>\n    <Title level={1}>Workspace settings</Title>\n    <Paragraph>Manage the people and preferences for this workspace.</Paragraph>\n    <Title level={2}>Members</Title>\n    <Text type="secondary">Changes take effect immediately.</Text>\n</article>`,
+    },
+    "layout-and-grid": {
+        summary: "Layout rules coordinate width, alignment, and responsive behavior. Ant Design's Grid uses 24 columns so layouts can adapt at standard breakpoints.",
+        example: "A dashboard can show four equal statistic cards on a wide screen, two on a tablet, and one per row on a narrow phone.",
+        code: `import { Col, Row } from "antd";\n\n<Row gutter={[16, 16]}>\n    <Col xs={24} sm={12} xl={6}>Revenue</Col>\n    <Col xs={24} sm={12} xl={6}>Orders</Col>\n    <Col xs={24} sm={12} xl={6}>Customers</Col>\n    <Col xs={24} sm={12} xl={6}>Refunds</Col>\n</Row>`,
+    },
+    icons: {
+        summary: "Icons are compact visual labels. Pair unfamiliar or ambiguous icons with text, use the official icon package, and give icon-only controls an accessible name.",
+        example: "A trash icon can be used for a familiar delete action, but the button still needs aria-label=\"Delete project\" and a confirmation for destructive work.",
+        code: `import { DeleteOutlined, SearchOutlined } from "@ant-design/icons";\nimport { Button, Input } from "antd";\n\n<Input prefix={<SearchOutlined aria-hidden="true" />} placeholder="Search projects" />\n<Button danger icon={<DeleteOutlined />} aria-label="Delete project" />`,
+    },
+    "motion-and-transitions": {
+        summary: "Motion should explain a change of state, preserve spatial context, and finish quickly. It should not delay a task or be the only way to communicate status.",
+        example: "When a drawer opens, a short transition connects it to its trigger. The open state is also exposed to assistive technology, and reduced-motion preferences are respected.",
+        code: `import { Button, Drawer } from "antd";\nimport { useState } from "react";\n\nfunction Details() {\n    const [open, setOpen] = useState(false);\n    return (\n        <>\n            <Button onClick={() => setOpen(true)}>View details</Button>\n            <Drawer title="Project details" open={open} onClose={() => setOpen(false)} />\n        </>\n    );\n}`,
+    },
+    accessibility: {
+        summary: "Accessible interfaces work with keyboards, screen readers, zoom, and different input methods. Semantic HTML, visible focus, labels, and clear error messages are core requirements.",
+        example: "A form field has a visible label, required state, helpful instructions, and an error message connected to the field rather than communicated by color alone.",
+        code: `import { Form, Input } from "antd";\n\n<Form.Item\n    label="Work email"\n    name="email"\n    rules={[{ required: true, type: "email", message: "Enter a valid work email." }]}\n>\n    <Input autoComplete="email" aria-describedby="email-help" />\n</Form.Item>\n<p id="email-help">We will use this address for account updates.</p>`,
+    },
+};
+
+const topicNotes = {
+    "design-tokens": ["Tokens are named decisions, such as colorPrimary or borderRadiusLG.", "A component token overrides one component without changing every other component.", "Prefer semantic names over values whose meaning is unclear."],
+    "seed-map-alias-tokens": ["Seed tokens are the small set of input values used to create a theme.", "Map tokens are calculated scales such as color palettes.", "Alias tokens are semantic values consumed by components, such as colorText or colorBgContainer."],
+    "theme-algorithms": ["Algorithms transform seed tokens into a coordinated theme.", "Use defaultAlgorithm for light, darkAlgorithm for dark, and compactAlgorithm for denser controls.", "Algorithms can be combined when both dark appearance and compact density are needed."],
+    "component-tokens": ["Component tokens tune a single component family.", "Keep the global design language in shared tokens and use local overrides only for intentional exceptions.", "Check hover, focus, disabled, and error states after changing a token."],
+    "css-variables": ["CSS variables expose theme values to stylesheets and runtime code.", "Enable cssVar in ConfigProvider when a CSS-variable theme is useful.", "Use the generated variables instead of hard-coding a duplicate value in CSS."],
+    "light-dark-and-compact": ["Appearance and density are separate decisions.", "Dark mode changes surface and text roles; compact mode reduces spacing and control size.", "Test each combination with charts, overlays, borders, and disabled controls."],
+    "dynamic-theme-switcher": ["Keep the chosen theme in React state and pass the matching algorithm to ConfigProvider.", "Persist only a valid preference, and read it safely when the browser is available.", "A theme switch should not erase a form or reset unrelated page state."],
+    "zero-runtime-styles": ["CSS-in-JS runtime work and prebuilt styles solve different delivery problems.", "Ant Design's current token system supports CSS variables; SSR and extraction need framework-specific setup.", "Measure the actual application before choosing an optimization, then verify hydration and style order."],
+};
+
+const utilityNotes = {
+    "installation-and-setup": "Install antd and @ant-design/icons, then import the documented reset stylesheet once in the app entry point. Build components with named imports and keep package and lockfile changes together.",
+    "style-reset": "Import antd/dist/reset.css once before application-specific global styles. The reset establishes predictable browser defaults; your own design tokens and component styles should follow it.",
+    icons: "Install @ant-design/icons separately, import only the icons you use, and provide accessible labels for icon-only actions. Decorative icons can be hidden from assistive technology.",
+    localization: "Wrap the relevant application area in ConfigProvider and pass the locale object for built-in strings. Also localize your own dates, numbers, validation copy, and content.",
+    "right-to-left": "Set direction to rtl on ConfigProvider for Ant Design's RTL behavior. Verify custom CSS, charts, directional icons, keyboard order, and mixed-direction text too.",
+    "typescript-and-utility-types": "Use component prop types for wrappers and keep domain models separate from presentation props. Prefer narrow, explicit types over broad any values.",
+    "server-side-rendering": "For SSR, use the framework integration and style extraction supported by the Ant Design version in use. Verify server and client render the same locale, theme, and markup.",
+    migration: "Read the migration notes for each major version, update dependencies in a branch, resolve removed APIs, then run type checks, tests, and visual checks before release.",
+};
+
+const customSummaries = {
+    "pro-components": "Ant Design Pro Components are separate packages built for data-heavy business applications. They add higher-level workflows such as schema-driven forms and queryable tables.",
+    "pro-layout": "ProLayout provides an application shell with menus, page headers, and common admin navigation patterns.",
+    "pro-form": "ProForm builds forms from higher-level field components and supports common submit and layout workflows.",
+    "pro-table": "ProTable combines a table with search forms, request handling, pagination, and common data-management actions.",
+    "pro-descriptions": "ProDescriptions displays record details in a structured description layout and can integrate with ProTable patterns.",
+    "pro-list": "ProList presents searchable or paginated records as responsive list items for workflows that are not best represented by a dense table.",
+    "editable-pro-table": "EditableProTable combines row editing with tabular data and is useful for controlled inline updates.",
+};
+
+const componentDescriptions = {
+    button: "Button triggers an action or navigation. Choose a visual type based on importance and use loading, disabled, and danger states deliberately.",
+    "float-button": "FloatButton provides a prominent action that stays available while content scrolls. Keep it away from important content and name it for assistive technology.",
+    icon: "Ant Design icons are React components. Use them to reinforce meaning, not as the only label for an unfamiliar action.",
+    typography: "Typography provides semantic text components and standard hierarchy. Match the visual level to the document outline.",
+    divider: "Divider separates related content and can include a label when the relationship needs explanation.",
+    flex: "Flex arranges children along a row or column with alignment, wrapping, and gap controls.",
+    grid: "Grid arranges responsive columns using Row and Col. Breakpoint props let columns resize or stack.",
+    layout: "Layout provides structural regions such as header, sider, content, and footer for an application shell.",
+    masonry: "Masonry arranges items in a staggered grid when cards have different heights. Use it only when the reading order remains understandable.",
+    space: "Space adds consistent gaps between related controls or content without custom margin rules on every child.",
+    splitter: "Splitter lets users resize adjacent panels. Preserve usable minimum widths and keyboard operation.",
+    anchor: "Anchor links to sections within a long page and can indicate which section is currently in view.",
+    breadcrumb: "Breadcrumb shows the current location in a hierarchy and provides links to ancestor pages.",
+    dropdown: "Dropdown reveals a list of actions or choices. Use menu items for actions and a Select when the user is choosing a persistent value.",
+    menu: "Menu presents related navigation or commands. Keep hierarchy shallow and labels concise.",
+    pagination: "Pagination divides a large collection into pages and makes the current page and total clear.",
+    steps: "Steps show progress through a sequence. Make the current step obvious and explain whether earlier steps can be revisited.",
+    tabs: "Tabs switch among peer sections of content. Use them when sections are closely related and the user needs quick switching.",
+    form: "Form coordinates fields, validation, submission, and reset. Define names and rules so values are predictable.",
+    input: "Input collects short text. Give it a visible label, useful placeholder only as an example, and appropriate autocomplete behavior.",
+    select: "Select lets a user choose from a known set of options. Use clear labels and avoid hiding important context in placeholders.",
+    switch: "Switch immediately turns a setting on or off. Use it for a binary setting that takes effect immediately, not for an unsubmitted form choice.",
+    table: "Table presents structured records in rows and columns. Define stable row keys, useful empty states, and responsive behavior.",
+    modal: "Modal interrupts the current view for a focused task. Provide a clear title, close path, and safe focus behavior.",
+    alert: "Alert communicates a persistent message or state. Include text that explains the status instead of relying on color alone.",
+    notification: "Notification briefly reports an event outside the main content flow. Keep the message concise and avoid using it for critical instructions.",
+    list: "List renders repeated records with optional metadata and actions. The newer Listy component is the recommended direction for current Ant Design releases.",
+    listy: "Listy is the newer list pattern for rendering repeated records with flexible content and actions. Confirm availability against the installed Ant Design version.",
+    "border-beam": "BorderBeam is a decorative showcase pattern rather than a standard Ant Design component. Keep the effect subtle and provide a reduced-motion fallback.",
+};
+
+const exampleOverrides = {
+    button: `import { Button, Space } from "antd";\n\n<Space wrap>\n    <Button type="primary">Save changes</Button>\n    <Button>Preview</Button>\n    <Button danger>Delete draft</Button>\n</Space>`,
+    input: `import { Input } from "antd";\n\n<Input.Search\n    aria-label="Search projects"\n    placeholder="Try: mobile app"\n    allowClear\n    onSearch={(value) => console.log("Search:", value)}\n/>`,
+    select: `import { Select } from "antd";\n\n<Select\n    aria-label="Choose a project status"\n    defaultValue="planning"\n    options={[\n        { value: "planning", label: "Planning" },\n        { value: "active", label: "Active" },\n        { value: "complete", label: "Complete" },\n    ]}\n/>`,
+    switch: `import { Switch } from "antd";\n\n<Switch\n    defaultChecked\n    checkedChildren="On"\n    unCheckedChildren="Off"\n    aria-label="Enable email updates"\n/>`,
+    alert: `import { Alert, Space } from "antd";\n\n<Space direction="vertical" style={{ width: "100%" }}>\n    <Alert type="success" showIcon message="Profile saved" />\n    <Alert type="warning" showIcon message="Two fields need review" />\n</Space>`,
+    card: `import { Card } from "antd";\n\n<Card title="Launch checklist" extra={<a href="/tasks">View tasks</a>}>\n    <p>Review the release notes and confirm the support handoff.</p>\n</Card>`,
+    tag: `import { Space, Tag } from "antd";\n\n<Space wrap>\n    <Tag color="blue">In progress</Tag>\n    <Tag color="green">Approved</Tag>\n    <Tag>Draft</Tag>\n</Space>`,
+    table: `import { Table, Tag } from "antd";\n\nconst columns = [\n    { title: "Project", dataIndex: "name", key: "name" },\n    { title: "Owner", dataIndex: "owner", key: "owner" },\n    { title: "Status", dataIndex: "status", key: "status", render: (status) => <Tag>{status}</Tag> },\n];\nconst data = [{ key: "p1", name: "Website refresh", owner: "Ari", status: "Active" }];\n\n<Table columns={columns} dataSource={data} pagination={false} />`,
+    form: `import { Button, Form, Input } from "antd";\n\n<Form layout="vertical" onFinish={(values) => console.log(values)}>\n    <Form.Item name="project" label="Project name" rules={[{ required: true, message: "Enter a project name." }]}>\n        <Input placeholder="Example: Customer portal" />\n    </Form.Item>\n    <Button type="primary" htmlType="submit">Create project</Button>\n</Form>`,
+    modal: `import { Button, Modal } from "antd";\nimport { useState } from "react";\n\nfunction PreviewAction() {\n    const [open, setOpen] = useState(false);\n    return (\n        <>\n            <Button onClick={() => setOpen(true)}>Preview details</Button>\n            <Modal title="Project preview" open={open} onCancel={() => setOpen(false)} footer={null}>\n                <p>Check the project summary before sharing it with your team.</p>\n            </Modal>\n        </>\n    );\n}`, 
+    tabs: `import { Tabs } from "antd";\n\n<Tabs\n    items={[\n        { key: "overview", label: "Overview", children: <p>Project goals and current status.</p> },\n        { key: "activity", label: "Activity", children: <p>Recent changes and updates.</p> },\n    ]}\n/>`,
+    pagination: `import { Pagination } from "antd";\n\n<Pagination\n    defaultCurrent={1}\n    total={84}\n    pageSize={10}\n    showSizeChanger\n    aria-label="Project result pages"\n/>`,
+};
+
+const toTitle = (value = "") =>
+    value
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+const getExample = (item) => {
+    const slug = item.path.split("/").at(-1);
+    if (exampleOverrides[slug]) return exampleOverrides[slug];
+
+    const componentName = item.label.replace(/\s*\(deprecated\)/i, "");
+    return `import { ${componentName} } from "antd";\n\n// Start with the smallest useful example.\n<${componentName}>\n    {/* Add the content or child components your screen needs. */}\n</${componentName}>`;
+};
+
+const getReference = (item) => {
+    const slug = item.path.split("/").at(-1);
+    if (item.path.startsWith("/components/")) {
+        const docsSlug = slug === "typography" ? "typography" : slug;
+        return `https://ant.design/components/${docsSlug}/`;
+    }
+    if (item.path.startsWith("/foundations/")) return "https://ant.design/docs/spec/values/";
+    if (item.path.startsWith("/theming/")) return "https://ant.design/docs/react/customize-theme/";
+    if (item.path.startsWith("/utilities/")) return "https://ant.design/docs/react/getting-started/";
+    return "https://procomponents.ant.design/";
+};
+
+export const getLesson = (pathname) => {
+    const item = navigationItems.find((entry) => entry.path === pathname);
+    if (!item || item.id === "home") return null;
+
+    const slug = item.path.split("/").at(-1);
+    const parentLabel = item.parent?.label ?? "Design system";
+    const isComponent = item.path.startsWith("/components/") && !item.children;
+    const isOverview = Boolean(item.children);
+    const foundation = foundationNotes[slug];
+    const summary =
+        foundation?.summary ??
+        customSummaries[slug] ??
+        componentDescriptions[slug] ??
+        utilityNotes[slug] ??
+        `${item.label} is part of ${parentLabel}. This page explains what it is for, how to choose it, and how to begin with a small example.`;
+    const example = foundation?.code ?? getExample(item);
+    const childLinks = item.children ?? [];
+    const keyIdeas = topicNotes[slug] ?? [
+        `Start by identifying the user task that ${item.label} needs to support.`,
+        "Choose the simplest API and data shape that solves that task.",
+        "Test loading, empty, error, disabled, keyboard, and narrow-screen states before calling the example complete.",
+    ];
+
+    return {
+        ...item,
+        slug,
+        parentLabel,
+        isComponent,
+        isOverview,
+        summary,
+        example,
+        exampleDescription: foundation?.example ?? `This example introduces ${item.label} in a small, readable setting. Replace the sample content with your application's real data and state.`,
+        keyIdeas,
+        childLinks,
+        reference: getReference(item),
+        title: item.label.replace(/\s*\(deprecated\)/i, ""),
+        sectionTitle: toTitle(parentLabel),
+    };
+};
+
+export { navigationItems };
