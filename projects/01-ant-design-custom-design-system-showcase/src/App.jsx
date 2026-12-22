@@ -17,10 +17,10 @@ const App = () => {
                 cssVar: true,
                 token: {
                     colorPrimary: isHighContrast ? "#000000" : "#3157d5",
-                    colorText: isDark ? "#f5f5f5" : "#171717",
-                    colorTextSecondary: isDark ? "#a1a1a1" : "#666666",
+                    colorText: isDark ? "#f5f5f5" : "#000000",
+                    colorTextSecondary: isDark ? "#a1a1a1" : isHighContrast ? "#292929" : "#666666",
                     colorBgBase: isDark ? "#0b0b0c" : "#ffffff",
-                    colorBorder: isDark ? "#2c2c2e" : "#dddddb",
+                    colorBorder: isDark ? "#2c2c2e" : isHighContrast ? "#595959" : "#dddddb",
                     borderRadius: 10,
                 },
             }}
