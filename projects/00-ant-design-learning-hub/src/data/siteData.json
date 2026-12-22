@@ -1,8 +1,8 @@
 {
     "site": {
-        "name": "Ant Design Custom Design System Showcase",
-        "brandLabel": "Design System",
-        "description": "A custom Ant Design system with reusable interface patterns, thoughtful foundations, and responsive themes.",
+        "name": "Ant Design Learning Hub",
+        "brandLabel": "Learning Hub",
+        "description": "A guided learning hub for Ant Design foundations, components, themes, and reusable interface patterns.",
         "logoPath": "/logo.png"
     },
     "navigation": [
@@ -267,7 +267,7 @@
         }
     },
     "footer": {
-        "copyrightText": "Ant Design Custom Design System Showcase",
+        "copyrightText": "Ant Design Learning Hub",
         "builtByText": "Built by",
         "authorName": "Ashish Ranjan",
         "profileLinkId": "portfolio",
