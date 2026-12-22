@@ -50,7 +50,7 @@ npm run build
 npm run preview
 ```
 
-For browser verification, keep the Vite server running, then open another terminal in this folder. The script checks every navigation route, exercises theme persistence, and captures the screenshots listed below. It uses Playwright with Microsoft Edge by default and can use another Playwright-supported channel through `PLAYWRIGHT_CHANNEL`.
+For browser verification, keep the Vite server running, then open another terminal in this folder. The script checks every navigation route, confirms each lesson has its own explanation and code example, verifies that all 73 component pages render an interactive preview, tests theme persistence plus the Empty, Tour, Message, Notification, Modal, Drawer, and Dropdown interactions, and captures the screenshots listed below. It uses Playwright with Microsoft Edge by default and can use another Playwright-supported channel through `PLAYWRIGHT_CHANNEL`.
 
 ```powershell
 $env:PLAYWRIGHT_CHANNEL = "msedge"
