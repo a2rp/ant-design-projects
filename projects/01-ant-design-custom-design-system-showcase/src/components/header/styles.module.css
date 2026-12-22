@@ -66,24 +66,15 @@
 
             .themeToggleTrack {
                 position: relative;
-                display: flex;
+                display: block;
                 width: 3.5rem;
                 height: 2rem;
-                align-items: center;
-                justify-content: space-between;
-                padding-inline: 0.4rem;
                 border: 1px solid var(--color-border);
                 border-radius: 999px;
                 background-color: var(--color-surface-muted);
                 transition:
                     background-color 180ms ease,
                     border-color 180ms ease;
-
-                svg {
-                    z-index: 1;
-                    width: 0.9rem;
-                    height: 0.9rem;
-                }
             }
 
             .themeToggleTrackDark {
@@ -95,8 +86,10 @@
                 position: absolute;
                 top: 0.15rem;
                 left: 0.15rem;
-                width: 1.6rem;
-                height: 1.6rem;
+                display: grid;
+                width: 1.5rem;
+                height: 1.5rem;
+                place-items: center;
                 border: 1px solid var(--color-border);
                 border-radius: 50%;
                 background-color: var(--color-surface);
@@ -104,10 +97,15 @@
                 transition:
                     transform 180ms ease,
                     background-color 180ms ease;
+
+                svg {
+                    width: 0.85rem;
+                    height: 0.85rem;
+                }
             }
 
             .themeToggleThumbDark {
-                transform: translateX(1.5rem);
+                transform: translateX(1.7rem);
             }
         }
 
@@ -409,7 +407,7 @@
                 }
 
                 .themeToggleThumbDark {
-                    transform: translateX(1.35rem);
+                    transform: translateX(1.45rem);
                 }
             }
 

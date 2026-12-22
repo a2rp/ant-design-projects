@@ -305,11 +305,11 @@ const Header = () => {
                                 className={`${styles.themeToggleTrack} ${theme === "dark" ? styles.themeToggleTrackDark : ""}`}
                                 aria-hidden="true"
                             >
-                                <FiSun />
-                                <FiMoon />
                                 <span
                                     className={`${styles.themeToggleThumb} ${theme === "dark" ? styles.themeToggleThumbDark : ""}`}
-                                />
+                                >
+                                    {theme === "dark" ? <FiMoon /> : <FiSun />}
+                                </span>
                             </span>
                         </button>
                     </div>
