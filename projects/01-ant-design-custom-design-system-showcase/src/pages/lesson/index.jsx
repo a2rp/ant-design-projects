@@ -26,6 +26,7 @@ import {
 } from "antd";
 import { ArrowRightOutlined, CheckCircleOutlined } from "@ant-design/icons";
 import { getLesson } from "../../data/lessonData";
+import useThemeState from "../../hooks/useThemeState.js";
 import styles from "./styles.module.css";
 
 const { Paragraph, Text, Title } = Typography;
@@ -34,6 +35,31 @@ const LiveExample = ({ lesson }) => {
     const [checked, setChecked] = useState(true);
     const [page, setPage] = useState(1);
     const [saved, setSaved] = useState(false);
+    const { theme, setTheme } = useThemeState();
+
+    if (lesson.slug === "dynamic-theme-switcher") {
+        return (
+            <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                <Select
+                    aria-label="Choose the application theme"
+                    value={theme}
+                    onChange={setTheme}
+                    options={[
+                        { value: "light", label: "Light" },
+                        { value: "dark", label: "Dark" },
+                        { value: "high-contrast", label: "High contrast" },
+                    ]}
+                    style={{ width: "100%", maxWidth: "18rem" }}
+                />
+                <Alert
+                    showIcon
+                    type="info"
+                    message={`The complete showcase is using the ${theme.replace("-", " ")} theme.`}
+                    description="Use the selector in the top bar to change it again. Your choice is kept after refresh."
+                />
+            </Space>
+        );
+    }
 
     if (lesson.slug === "button") {
         return (
