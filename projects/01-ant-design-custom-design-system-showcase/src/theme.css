@@ -32,3 +32,21 @@
     --color-warning: #999999;
     --color-danger: #d0d0d0;
 }
+
+:root[data-theme="high-contrast"] {
+    color-scheme: light;
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f0f0f0;
+    --color-text: #000000;
+    --color-text-muted: #292929;
+    --color-border: #595959;
+    --color-primary: #000000;
+    --color-primary-hover: #292929;
+    --color-on-primary: #ffffff;
+    --color-accent: #000000;
+    --color-focus-ring: #005fcc;
+    --color-success: #000000;
+    --color-warning: #000000;
+    --color-danger: #000000;
+}
