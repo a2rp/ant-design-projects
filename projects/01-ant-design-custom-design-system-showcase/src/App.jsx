@@ -1,6 +1,7 @@
 import { ConfigProvider, theme as antTheme } from "antd";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import ScrollToTop from "./components/scrollToTop";
 import AppRoutes from "./AppRoutes.jsx";
 import useThemeState from "./hooks/useThemeState.js";
 import styles from "./App.styles.module.css";
@@ -26,6 +27,7 @@ const App = () => {
             }}
         >
             <div className={styles.app} data-site-theme={theme}>
+                <ScrollToTop />
                 <Header />
 
                 <main className={styles.appMain}>
