@@ -23,7 +23,6 @@ import {
     Dropdown,
     Empty,
     Flex,
-    FloatButton,
     Form,
     Image,
     Input,
@@ -244,15 +243,6 @@ const ComponentDemo = ({ slug }) => {
                     Invite teammate
                 </Button>
             </>
-        );
-    }
-
-    if (slug === "float-button") {
-        return withMessageHolder(
-            <FloatButton
-                tooltip="Create a project"
-                onClick={() => messageApi.info("Project action opened")}
-            />
         );
     }
 
