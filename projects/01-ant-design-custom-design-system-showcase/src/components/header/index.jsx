@@ -8,6 +8,7 @@ import {
     FiMoon,
     FiSearch,
     FiSliders,
+    FiSun,
     FiTool,
     FiX,
 } from "react-icons/fi";
@@ -291,15 +292,24 @@ const Header = () => {
                 <div className={styles.headerActions}>
                     <label className={styles.themeControl}>
                         <span>Theme</span>
-                        <select
-                            aria-label="Choose appearance theme"
-                            value={theme}
-                            onChange={(event) => setTheme(event.target.value)}
+                        <button
+                            className={styles.themeToggle}
+                            type="button"
+                            role="switch"
+                            aria-checked={theme === "dark"}
+                            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                            onClick={() =>
+                                setTheme(theme === "dark" ? "light" : "dark")
+                            }
                         >
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                            <option value="high-contrast">High contrast</option>
-                        </select>
+                            <span className={styles.themeToggleTrack} aria-hidden="true">
+                                <FiSun />
+                                <FiMoon />
+                                <span
+                                    className={`${styles.themeToggleThumb} ${theme === "dark" ? styles.themeToggleThumbDark : ""}`}
+                                />
+                            </span>
+                        </button>
                     </label>
                     <button
                         className={styles.menuToggle}

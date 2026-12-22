@@ -14,6 +14,8 @@
     --color-success: #3f3f3f;
     --color-warning: #626262;
     --color-danger: #292929;
+    --color-scrollbar-thumb: #b8b8b5;
+    --color-scrollbar-thumb-hover: #777777;
 }
 
 :root[data-theme="dark"] {
@@ -31,6 +33,8 @@
     --color-success: #bcbcbc;
     --color-warning: #999999;
     --color-danger: #d0d0d0;
+    --color-scrollbar-thumb: #4b4b4d;
+    --color-scrollbar-thumb-hover: #777779;
 }
 
 :root[data-theme="high-contrast"] {
@@ -49,4 +53,6 @@
     --color-success: #000000;
     --color-warning: #000000;
     --color-danger: #000000;
+    --color-scrollbar-thumb: #777777;
+    --color-scrollbar-thumb-hover: #292929;
 }

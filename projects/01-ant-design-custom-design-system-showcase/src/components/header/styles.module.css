@@ -46,14 +46,57 @@
             color: var(--color-text-muted);
             font-size: 0.8rem;
 
-            select {
+            .themeToggle {
+                display: inline-flex;
+                min-width: 3.5rem;
                 min-height: 2.5rem;
-                padding: 0.4rem 2rem 0.4rem 0.65rem;
-                border: 1px solid var(--color-border);
-                border-radius: 0.65rem;
-                background-color: var(--color-surface);
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 0;
+                border-radius: 999px;
+                background: transparent;
                 color: var(--color-text);
-                font: inherit;
+
+                &:focus-visible {
+                    outline: 2px solid var(--color-text);
+                    outline-offset: 3px;
+                }
+            }
+
+            .themeToggleTrack {
+                position: relative;
+                display: flex;
+                width: 3.5rem;
+                height: 2rem;
+                align-items: center;
+                justify-content: space-between;
+                padding-inline: 0.4rem;
+                border: 1px solid var(--color-border);
+                border-radius: 999px;
+                background-color: var(--color-surface-muted);
+
+                svg {
+                    z-index: 1;
+                    width: 0.9rem;
+                    height: 0.9rem;
+                }
+            }
+
+            .themeToggleThumb {
+                position: absolute;
+                top: 0.15rem;
+                left: 0.15rem;
+                width: 1.6rem;
+                height: 1.6rem;
+                border-radius: 50%;
+                background-color: var(--color-surface);
+                box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+                transition: transform 180ms ease;
+            }
+
+            .themeToggleThumbDark {
+                transform: translateX(1.5rem);
             }
         }
 
@@ -344,15 +387,22 @@
             }
 
             .themeControl {
-                span {
+                > span {
                     display: none;
                 }
 
-                select {
-                    max-width: 8.5rem;
+                .themeToggle {
+                    min-width: 3.25rem;
                     min-height: 2.25rem;
-                    padding-block: 0.25rem;
-                    font-size: 0.75rem;
+                }
+
+                .themeToggleTrack {
+                    width: 3.25rem;
+                    height: 1.85rem;
+                }
+
+                .themeToggleThumbDark {
+                    transform: translateX(1.25rem);
                 }
             }
 
@@ -365,7 +415,8 @@
 
     @media (prefers-reduced-motion: reduce) {
         .drawerBackdrop,
-        .drawer {
+        .drawer,
+        .headerInner .themeControl .themeToggleThumb {
             transition-duration: 0.01ms;
         }
     }
