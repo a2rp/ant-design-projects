@@ -1,0 +1,91 @@
+import { mkdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
+const projectDirectory = path.resolve(scriptDirectory, "..");
+const baseUrl = process.env.APP_URL ?? "http://localhost:5173";
+const screenshotDirectory = path.join(projectDirectory, "docs", "screenshots");
+const siteData = JSON.parse(
+    await readFile(path.join(projectDirectory, "src", "data", "siteData.json"), "utf8"),
+);
+
+const flattenNavigation = (items) =>
+    items.flatMap((item) => [item, ...flattenNavigation(item.children ?? [])]);
+
+const routes = flattenNavigation(siteData.navigation).filter((item) => item.id !== "home");
+const browser = await chromium.launch({
+    channel: process.env.PLAYWRIGHT_CHANNEL ?? "msedge",
+    headless: true,
+});
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+const browserErrors = [];
+
+page.on("pageerror", (error) => browserErrors.push(error.message));
+
+const capture = async (relativePath, options = {}) => {
+    const screenshotPath = path.join(projectDirectory, relativePath);
+    await mkdir(path.dirname(screenshotPath), { recursive: true });
+    await page.screenshot({ path: screenshotPath, fullPage: true, ...options });
+};
+
+try {
+    await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Build clear interfaces, one decision at a time." }).waitFor();
+
+    for (const route of routes) {
+        const response = await page.goto(new URL(route.path, baseUrl).href, {
+            waitUntil: "domcontentloaded",
+        });
+        if (!response?.ok()) throw new Error(`${route.path} returned ${response?.status() ?? "no response"}.`);
+
+        const heading = page.getByRole("heading", { level: 1 }).first();
+        await heading.waitFor();
+        const headingText = (await heading.innerText()).trim();
+        if (headingText.toLowerCase().includes("page not found")) {
+            throw new Error(`${route.path} rendered the Not Found page.`);
+        }
+    }
+
+    await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    await capture("screenshot.png");
+    await capture("public/preview.png");
+    await capture("docs/screenshots/home.png");
+
+    await page.goto(`${baseUrl}/foundations/colors`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Colors" }).waitFor();
+    await capture("docs/screenshots/foundations-colors.png");
+
+    await page.goto(`${baseUrl}/components/general/button`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Save changes" }).waitFor();
+    await capture("docs/screenshots/component-button.png");
+
+    await page.goto(`${baseUrl}/theming/dynamic-theme-switcher`, { waitUntil: "domcontentloaded" });
+    await page.getByLabel("Choose the application theme").click();
+    await page.locator(".ant-select-item-option").filter({ hasText: "High contrast" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
+    await page.keyboard.press("Escape");
+    await capture("docs/screenshots/theme-switcher.png");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
+
+    await page.goto(`${baseUrl}/pro-components/pro-table`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "ProTable" }).waitFor();
+    await page.getByText("Website refresh").waitFor();
+    await capture("docs/screenshots/pro-table.png");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    await capture("docs/screenshots/mobile-home.png");
+
+    if (browserErrors.length > 0) {
+        throw new Error(`Browser page errors:\n${browserErrors.join("\n")}`);
+    }
+
+    console.log(`Verified ${routes.length + 1} routes and saved six screenshots plus public/preview.png.`);
+} finally {
+    await browser.close();
+}
