@@ -1,6 +1,7 @@
 import { ConfigProvider, theme as antTheme } from "antd";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import GoToTop from "./components/goToTop";
 import ScrollToTop from "./components/scrollToTop";
 import AppRoutes from "./AppRoutes.jsx";
 import useThemeState from "./hooks/useThemeState.js";
@@ -35,6 +36,7 @@ const App = () => {
                 </main>
 
                 <Footer />
+                <GoToTop />
             </div>
         </ConfigProvider>
     );
