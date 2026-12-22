@@ -32,6 +32,7 @@ import styles from "./styles.module.css";
 
 const { Paragraph, Text, Title } = Typography;
 const ProDemo = lazy(() => import("../../components/proDemo"));
+const ComponentDemo = lazy(() => import("../../components/componentDemo"));
 
 const LiveExample = ({ lesson }) => {
     const [checked, setChecked] = useState(true);
@@ -165,6 +166,14 @@ const LiveExample = ({ lesson }) => {
     if (lesson.slug === "progress") return <Progress percent={68} status="active" />;
     if (lesson.slug === "statistic") return <Statistic title="Tasks completed" value={18} suffix="/ 24" />;
     if (lesson.slug === "empty") return <Empty description="No projects match this filter" />;
+
+    if (["typography", "layout", "masonry", "list", "listy", "tour", "message", "notification"].includes(lesson.slug)) {
+        return (
+            <Suspense fallback={<Spin aria-label={`Loading ${lesson.title} example`} />}>
+                <ComponentDemo slug={lesson.slug} />
+            </Suspense>
+        );
+    }
 
     return (
         <Card size="small" className={styles.previewCard}>
