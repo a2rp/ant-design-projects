@@ -1,6 +1,6 @@
 {
     "name": "00-ant-design-learning-hub",
-    "description": "A React and Vite showcase for a custom Ant Design system, reusable components, themes, and interface patterns.",
+    "description": "A React and Vite learning hub for Ant Design foundations, components, themes, and interface patterns.",
     "author": "Ashish Ranjan",
     "license": "MIT",
     "keywords": [
