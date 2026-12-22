@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import {
     FiBox,
-    FiEdit3,
+    FiChevronDown,
+    FiChevronRight,
     FiGrid,
+    FiLayers,
     FiMoon,
     FiSearch,
     FiSliders,
+    FiTool,
     FiX,
 } from "react-icons/fi";
 import {
@@ -24,8 +27,9 @@ const navigationIcons = {
     grid: FiGrid,
     sliders: FiSliders,
     box: FiBox,
-    edit: FiEdit3,
     moon: FiMoon,
+    tools: FiTool,
+    layers: FiLayers,
 };
 
 const profileIcons = {
@@ -36,20 +40,44 @@ const profileIcons = {
     codepen: FaCodepen,
 };
 
+const filterNavigation = (items, query) => {
+    if (!query) {
+        return items;
+    }
+
+    return items.reduce((matchingItems, item) => {
+        const matchesItem = [item.label, item.path, item.description ?? ""]
+            .join(" ")
+            .toLowerCase()
+            .includes(query);
+
+        if (matchesItem) {
+            matchingItems.push(item);
+            return matchingItems;
+        }
+
+        const matchingChildren = filterNavigation(item.children ?? [], query);
+
+        if (matchingChildren.length > 0) {
+            matchingItems.push({ ...item, children: matchingChildren });
+        }
+
+        return matchingItems;
+    }, []);
+};
+
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [expandedNavigation, setExpandedNavigation] = useState([]);
     const navigate = useNavigate();
     const location = useLocation();
 
     const normalizedSearchQuery = searchQuery.trim().toLowerCase();
-    const filteredNavigation = siteData.navigation.filter((item) => {
-        return (
-            item.label.toLowerCase().includes(normalizedSearchQuery) ||
-            item.path.toLowerCase().includes(normalizedSearchQuery) ||
-            item.description.toLowerCase().includes(normalizedSearchQuery)
-        );
-    });
+    const filteredNavigation = filterNavigation(
+        siteData.navigation,
+        normalizedSearchQuery,
+    );
 
     useEffect(() => {
         if (!isMenuOpen) {
@@ -76,6 +104,77 @@ const Header = () => {
     const handleCloseMenu = () => {
         setIsMenuOpen(false);
         setSearchQuery("");
+    };
+
+    const handleExpandNavigation = (itemId) => {
+        setExpandedNavigation((currentItems) =>
+            currentItems.includes(itemId)
+                ? currentItems.filter((currentItem) => currentItem !== itemId)
+                : [...currentItems, itemId],
+        );
+    };
+
+    const renderNavigation = (items) => {
+        return items.map((item) => {
+            const Icon = navigationIcons[item.icon] ?? FiBox;
+            const hasChildren = Boolean(item.children?.length);
+            const isCurrentPage =
+                location.pathname === item.path ||
+                (item.path !== "/" &&
+                    location.pathname.startsWith(`${item.path}/`));
+            const isExpanded =
+                normalizedSearchQuery.length > 0 ||
+                expandedNavigation.includes(item.id);
+            const ExpandIcon = isExpanded ? FiChevronDown : FiChevronRight;
+
+            const navigationButton = (
+                <button
+                    className={`${styles.navigationLink} ${isCurrentPage ? styles.navigationLinkActive : ""}`}
+                    type="button"
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    aria-current={isCurrentPage ? "page" : undefined}
+                    onClick={() => handleNavigation(item.path)}
+                >
+                    <Icon className={styles.navigationIcon} aria-hidden="true" />
+                    <span className={styles.navigationText}>
+                        <span className={styles.navigationLabel}>{item.label}</span>
+                        <span className={styles.navigationPath}>{item.path}</span>
+                    </span>
+                </button>
+            );
+
+            if (!hasChildren) {
+                return <div key={item.id}>{navigationButton}</div>;
+            }
+
+            return (
+                <div className={styles.navigationGroup} key={item.id}>
+                    <div className={styles.navigationGroupHeader}>
+                        {navigationButton}
+                        <button
+                            className={styles.navigationExpand}
+                            type="button"
+                            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.label}`}
+                            aria-controls={`navigation-${item.id}`}
+                            aria-expanded={isExpanded}
+                            tabIndex={isMenuOpen ? 0 : -1}
+                            disabled={normalizedSearchQuery.length > 0}
+                            onClick={() => handleExpandNavigation(item.id)}
+                        >
+                            <ExpandIcon aria-hidden="true" />
+                        </button>
+                    </div>
+                    {isExpanded && (
+                        <div
+                            className={styles.navigationChildren}
+                            id={`navigation-${item.id}`}
+                        >
+                            {renderNavigation(item.children)}
+                        </div>
+                    )}
+                </div>
+            );
+        });
     };
 
     return (
@@ -145,31 +244,7 @@ const Header = () => {
                         <p className={styles.navigationHeading}>Pages</p>
 
                         {filteredNavigation.length > 0 ? (
-                            filteredNavigation.map((item) => {
-                                const Icon = navigationIcons[item.icon];
-                                const isCurrentPage = location.pathname === item.path;
-
-                                return (
-                                    <button
-                                        className={`${styles.navigationLink} ${isCurrentPage ? styles.navigationLinkActive : ""}`}
-                                        type="button"
-                                        key={item.id}
-                                        tabIndex={isMenuOpen ? 0 : -1}
-                                        aria-current={isCurrentPage ? "page" : undefined}
-                                        onClick={() => handleNavigation(item.path)}
-                                    >
-                                        <Icon className={styles.navigationIcon} aria-hidden="true" />
-                                        <span className={styles.navigationText}>
-                                            <span className={styles.navigationLabel}>
-                                                {item.label}
-                                            </span>
-                                            <span className={styles.navigationPath}>
-                                                {item.path}
-                                            </span>
-                                        </span>
-                                    </button>
-                                );
-                            })
+                            renderNavigation(filteredNavigation)
                         ) : (
                             <p className={styles.emptySearch}>
                                 No pages match “{searchQuery}”.

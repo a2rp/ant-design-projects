@@ -17,29 +17,197 @@
             "id": "foundations",
             "label": "Foundations",
             "path": "/foundations",
-            "description": "Color, type, spacing, and shape.",
-            "icon": "sliders"
+            "description": "Design principles and visual foundations.",
+            "icon": "sliders",
+            "children": [
+                { "id": "design-values", "label": "Design values", "path": "/foundations/design-values" },
+                { "id": "colors", "label": "Colors", "path": "/foundations/colors" },
+                { "id": "typography", "label": "Typography", "path": "/foundations/typography" },
+                { "id": "layout-and-grid", "label": "Layout and grid", "path": "/foundations/layout-and-grid" },
+                { "id": "icons", "label": "Icons", "path": "/foundations/icons" },
+                { "id": "motion-and-transitions", "label": "Motion and transitions", "path": "/foundations/motion-and-transitions" },
+                { "id": "accessibility", "label": "Accessibility", "path": "/foundations/accessibility" }
+            ]
+        },
+        {
+            "id": "theming",
+            "label": "Theming",
+            "path": "/theming",
+            "description": "Tokens, algorithms, and theme configuration.",
+            "icon": "moon",
+            "children": [
+                { "id": "design-tokens", "label": "Design tokens", "path": "/theming/design-tokens" },
+                { "id": "seed-map-alias-tokens", "label": "Seed, map, and alias tokens", "path": "/theming/seed-map-and-alias-tokens" },
+                { "id": "theme-algorithms", "label": "Theme algorithms", "path": "/theming/theme-algorithms" },
+                { "id": "component-tokens", "label": "Component tokens", "path": "/theming/component-tokens" },
+                { "id": "css-variables", "label": "CSS variables", "path": "/theming/css-variables" },
+                { "id": "light-dark-compact", "label": "Light, dark, and compact themes", "path": "/theming/light-dark-and-compact" },
+                { "id": "dynamic-theme-switcher", "label": "Dynamic theme switcher", "path": "/theming/dynamic-theme-switcher" },
+                { "id": "zero-runtime-styles", "label": "Zero-runtime styles", "path": "/theming/zero-runtime-styles" }
+            ]
         },
         {
             "id": "components",
             "label": "Components",
             "path": "/components",
-            "description": "Reusable interface patterns.",
-            "icon": "box"
+            "description": "Browse Ant Design components by category.",
+            "icon": "box",
+            "children": [
+                {
+                    "id": "general",
+                    "label": "General",
+                    "path": "/components/general",
+                    "children": [
+                        { "id": "button", "label": "Button", "path": "/components/general/button" },
+                        { "id": "float-button", "label": "FloatButton", "path": "/components/general/float-button" },
+                        { "id": "icon", "label": "Icon", "path": "/components/general/icon" },
+                        { "id": "typography-component", "label": "Typography", "path": "/components/general/typography" }
+                    ]
+                },
+                {
+                    "id": "layout",
+                    "label": "Layout",
+                    "path": "/components/layout",
+                    "children": [
+                        { "id": "divider", "label": "Divider", "path": "/components/layout/divider" },
+                        { "id": "flex", "label": "Flex", "path": "/components/layout/flex" },
+                        { "id": "grid", "label": "Grid", "path": "/components/layout/grid" },
+                        { "id": "layout-component", "label": "Layout", "path": "/components/layout/layout" },
+                        { "id": "masonry", "label": "Masonry", "path": "/components/layout/masonry" },
+                        { "id": "space", "label": "Space", "path": "/components/layout/space" },
+                        { "id": "splitter", "label": "Splitter", "path": "/components/layout/splitter" }
+                    ]
+                },
+                {
+                    "id": "navigation",
+                    "label": "Navigation",
+                    "path": "/components/navigation",
+                    "children": [
+                        { "id": "anchor", "label": "Anchor", "path": "/components/navigation/anchor" },
+                        { "id": "breadcrumb", "label": "Breadcrumb", "path": "/components/navigation/breadcrumb" },
+                        { "id": "dropdown", "label": "Dropdown", "path": "/components/navigation/dropdown" },
+                        { "id": "menu", "label": "Menu", "path": "/components/navigation/menu" },
+                        { "id": "pagination", "label": "Pagination", "path": "/components/navigation/pagination" },
+                        { "id": "steps", "label": "Steps", "path": "/components/navigation/steps" },
+                        { "id": "tabs", "label": "Tabs", "path": "/components/navigation/tabs" }
+                    ]
+                },
+                {
+                    "id": "data-entry",
+                    "label": "Data Entry",
+                    "path": "/components/data-entry",
+                    "children": [
+                        { "id": "auto-complete", "label": "AutoComplete", "path": "/components/data-entry/auto-complete" },
+                        { "id": "cascader", "label": "Cascader", "path": "/components/data-entry/cascader" },
+                        { "id": "checkbox", "label": "Checkbox", "path": "/components/data-entry/checkbox" },
+                        { "id": "color-picker", "label": "ColorPicker", "path": "/components/data-entry/color-picker" },
+                        { "id": "date-picker", "label": "DatePicker", "path": "/components/data-entry/date-picker" },
+                        { "id": "form", "label": "Form", "path": "/components/data-entry/form" },
+                        { "id": "input", "label": "Input", "path": "/components/data-entry/input" },
+                        { "id": "input-number", "label": "InputNumber", "path": "/components/data-entry/input-number" },
+                        { "id": "mentions", "label": "Mentions", "path": "/components/data-entry/mentions" },
+                        { "id": "radio", "label": "Radio", "path": "/components/data-entry/radio" },
+                        { "id": "rate", "label": "Rate", "path": "/components/data-entry/rate" },
+                        { "id": "select", "label": "Select", "path": "/components/data-entry/select" },
+                        { "id": "slider", "label": "Slider", "path": "/components/data-entry/slider" },
+                        { "id": "switch", "label": "Switch", "path": "/components/data-entry/switch" },
+                        { "id": "time-picker", "label": "TimePicker", "path": "/components/data-entry/time-picker" },
+                        { "id": "transfer", "label": "Transfer", "path": "/components/data-entry/transfer" },
+                        { "id": "tree-select", "label": "TreeSelect", "path": "/components/data-entry/tree-select" },
+                        { "id": "upload", "label": "Upload", "path": "/components/data-entry/upload" }
+                    ]
+                },
+                {
+                    "id": "data-display",
+                    "label": "Data Display",
+                    "path": "/components/data-display",
+                    "children": [
+                        { "id": "avatar", "label": "Avatar", "path": "/components/data-display/avatar" },
+                        { "id": "badge", "label": "Badge", "path": "/components/data-display/badge" },
+                        { "id": "calendar", "label": "Calendar", "path": "/components/data-display/calendar" },
+                        { "id": "card", "label": "Card", "path": "/components/data-display/card" },
+                        { "id": "carousel", "label": "Carousel", "path": "/components/data-display/carousel" },
+                        { "id": "collapse", "label": "Collapse", "path": "/components/data-display/collapse" },
+                        { "id": "descriptions", "label": "Descriptions", "path": "/components/data-display/descriptions" },
+                        { "id": "empty", "label": "Empty", "path": "/components/data-display/empty" },
+                        { "id": "image", "label": "Image", "path": "/components/data-display/image" },
+                        { "id": "list", "label": "List (deprecated)", "path": "/components/data-display/list" },
+                        { "id": "listy", "label": "Listy", "path": "/components/data-display/listy" },
+                        { "id": "popover", "label": "Popover", "path": "/components/data-display/popover" },
+                        { "id": "qr-code", "label": "QRCode", "path": "/components/data-display/qr-code" },
+                        { "id": "segmented", "label": "Segmented", "path": "/components/data-display/segmented" },
+                        { "id": "statistic", "label": "Statistic", "path": "/components/data-display/statistic" },
+                        { "id": "table", "label": "Table", "path": "/components/data-display/table" },
+                        { "id": "tag", "label": "Tag", "path": "/components/data-display/tag" },
+                        { "id": "timeline", "label": "Timeline", "path": "/components/data-display/timeline" },
+                        { "id": "tooltip", "label": "Tooltip", "path": "/components/data-display/tooltip" },
+                        { "id": "tour", "label": "Tour", "path": "/components/data-display/tour" },
+                        { "id": "tree", "label": "Tree", "path": "/components/data-display/tree" }
+                    ]
+                },
+                {
+                    "id": "feedback",
+                    "label": "Feedback",
+                    "path": "/components/feedback",
+                    "children": [
+                        { "id": "alert", "label": "Alert", "path": "/components/feedback/alert" },
+                        { "id": "drawer", "label": "Drawer", "path": "/components/feedback/drawer" },
+                        { "id": "message", "label": "Message", "path": "/components/feedback/message" },
+                        { "id": "modal", "label": "Modal", "path": "/components/feedback/modal" },
+                        { "id": "notification", "label": "Notification", "path": "/components/feedback/notification" },
+                        { "id": "popconfirm", "label": "Popconfirm", "path": "/components/feedback/popconfirm" },
+                        { "id": "progress", "label": "Progress", "path": "/components/feedback/progress" },
+                        { "id": "result", "label": "Result", "path": "/components/feedback/result" },
+                        { "id": "skeleton", "label": "Skeleton", "path": "/components/feedback/skeleton" },
+                        { "id": "spin", "label": "Spin", "path": "/components/feedback/spin" },
+                        { "id": "watermark", "label": "Watermark", "path": "/components/feedback/watermark" }
+                    ]
+                },
+                {
+                    "id": "other-components",
+                    "label": "Other",
+                    "path": "/components/other",
+                    "children": [
+                        { "id": "affix", "label": "Affix", "path": "/components/other/affix" },
+                        { "id": "app-component", "label": "App", "path": "/components/other/app" },
+                        { "id": "border-beam", "label": "BorderBeam", "path": "/components/other/border-beam" },
+                        { "id": "config-provider", "label": "ConfigProvider", "path": "/components/other/config-provider" },
+                        { "id": "util", "label": "Util", "path": "/components/other/util" }
+                    ]
+                }
+            ]
         },
         {
-            "id": "forms",
-            "label": "Forms",
-            "path": "/forms",
-            "description": "Inputs and validation patterns.",
-            "icon": "edit"
+            "id": "utilities",
+            "label": "Utilities and Guides",
+            "path": "/utilities",
+            "description": "Setup, integration, and framework guidance.",
+            "icon": "tools",
+            "children": [
+                { "id": "installation-and-setup", "label": "Installation and setup", "path": "/utilities/installation-and-setup" },
+                { "id": "style-reset", "label": "Style reset", "path": "/utilities/style-reset" },
+                { "id": "icon-package", "label": "Icon package", "path": "/utilities/icons" },
+                { "id": "localization", "label": "Localization", "path": "/utilities/localization" },
+                { "id": "right-to-left", "label": "Right-to-left layout", "path": "/utilities/right-to-left" },
+                { "id": "typescript-utilities", "label": "TypeScript and utility types", "path": "/utilities/typescript-and-utility-types" },
+                { "id": "server-side-rendering", "label": "Server-side rendering", "path": "/utilities/server-side-rendering" },
+                { "id": "migration", "label": "Migration", "path": "/utilities/migration" }
+            ]
         },
         {
-            "id": "themes",
-            "label": "Themes",
-            "path": "/themes",
-            "description": "Light and dark appearances.",
-            "icon": "moon"
+            "id": "pro-components",
+            "label": "Pro Components",
+            "path": "/pro-components",
+            "description": "Advanced components from the separate Pro Components package.",
+            "icon": "layers",
+            "children": [
+                { "id": "pro-layout", "label": "ProLayout", "path": "/pro-components/pro-layout" },
+                { "id": "pro-form", "label": "ProForm", "path": "/pro-components/pro-form" },
+                { "id": "pro-table", "label": "ProTable", "path": "/pro-components/pro-table" },
+                { "id": "pro-descriptions", "label": "ProDescriptions", "path": "/pro-components/pro-descriptions" },
+                { "id": "pro-list", "label": "ProList", "path": "/pro-components/pro-list" },
+                { "id": "editable-pro-table", "label": "EditableProTable", "path": "/pro-components/editable-pro-table" }
+            ]
         }
     ],
     "externalLinks": {
