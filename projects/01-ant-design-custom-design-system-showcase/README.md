@@ -31,7 +31,6 @@ The slide-out menu supports nested sections, route search, active-page expansion
 - Ant Design 6 and `@ant-design/icons`
 - Ant Design Pro Components 3 for the advanced business-component lessons
 - CSS Modules with nested selectors and responsive rules
-- Playwright CLI with Microsoft Edge for route checks and screenshot capture
 
 ## Run the project
 
@@ -50,15 +49,6 @@ npm run build
 npm run preview
 ```
 
-For browser verification, keep the Vite server running, then open another terminal in this folder. The script checks every navigation route, confirms each lesson has its own explanation and code example, verifies that all 73 component pages render an interactive preview, tests theme persistence plus the Empty, Tour, Message, Notification, Modal, Drawer, Dropdown, App, and utility interactions, and captures the screenshots listed below. It uses Playwright with Microsoft Edge by default and can use another Playwright-supported channel through `PLAYWRIGHT_CHANNEL`.
-
-```powershell
-$env:PLAYWRIGHT_CHANNEL = "msedge"
-npm run verify:ui
-```
-
-If Microsoft Edge is not installed, install a Playwright browser and set `PLAYWRIGHT_CHANNEL` to a supported channel before running the script.
-
 ## Screenshots
 
 - [Home page](docs/screenshots/home.png)
@@ -69,7 +59,7 @@ If Microsoft Edge is not installed, install a Playwright browser and set `PLAYWR
 - [Mobile Home page](docs/screenshots/mobile-home.png)
 - [Social preview image](public/preview.png)
 
-The root-level `screenshot.png` is the repository preview for the Home page. The screenshot command can recreate these images with `npm run verify:ui`.
+The root-level `screenshot.png` is the repository preview for the Home page. The screenshots are included as project documentation assets.
 
 ## Project structure
 
@@ -84,9 +74,7 @@ src/
   AppRoutes.jsx     Lazy route definitions
   index.css         Global reset and accessible defaults
   theme.css         Light, dark, and high-contrast tokens
-scripts/
-  verify-and-capture.mjs
-docs/screenshots/   Playwright-captured page examples
+docs/screenshots/   Page examples
 public/             Logo, favicon, profile, and social preview assets
 ```
 
