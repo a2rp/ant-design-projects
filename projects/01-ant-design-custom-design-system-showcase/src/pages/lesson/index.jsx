@@ -191,9 +191,16 @@ const Lesson = () => {
         <article className={styles.lesson} aria-labelledby="lesson-title">
             <nav className={styles.breadcrumb} aria-label="Breadcrumb">
                 <Link to="/home">Home</Link>
-                <span aria-hidden="true">/</span>
-                <span>{lesson.sectionTitle}</span>
-                {lesson.isComponent && <><span aria-hidden="true">/</span><span>{lesson.parentLabel}</span></>}
+                {lesson.ancestors.map((ancestor) => (
+                    <span className={styles.breadcrumbItem} key={ancestor.path}>
+                        <span aria-hidden="true">/</span>
+                        <Link to={ancestor.path}>{ancestor.label}</Link>
+                    </span>
+                ))}
+                <span className={styles.breadcrumbItem} aria-current="page">
+                    <span aria-hidden="true">/</span>
+                    <span>{lesson.title}</span>
+                </span>
             </nav>
 
             <header className={styles.hero}>
