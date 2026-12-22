@@ -51,7 +51,9 @@ try {
     await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { level: 1 }).waitFor();
     await capture("screenshot.png");
-    await capture("public/preview.png");
+    await page.setViewportSize({ width: 1200, height: 630 });
+    await capture("public/preview.png", { fullPage: false });
+    await page.setViewportSize({ width: 1440, height: 1100 });
     await capture("docs/screenshots/home.png");
 
     await page.goto(`${baseUrl}/foundations/colors`, { waitUntil: "domcontentloaded" });
@@ -66,16 +68,18 @@ try {
     await page.getByLabel("Choose the application theme").click();
     await page.locator(".ant-select-item-option").filter({ hasText: "High contrast" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
-    await page.keyboard.press("Escape");
+    await page.getByLabel("Choose appearance theme").selectOption("high-contrast");
     await capture("docs/screenshots/theme-switcher.png");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
 
     await page.goto(`${baseUrl}/pro-components/pro-table`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "ProTable" }).waitFor();
-    await page.getByText("Website refresh").waitFor();
+    await page.getByRole("cell", { name: "Website refresh" }).waitFor();
+    await page.getByText("Total 2 projects").waitFor();
     await capture("docs/screenshots/pro-table.png");
 
+    await page.getByLabel("Choose appearance theme").selectOption("light");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { level: 1 }).waitFor();
