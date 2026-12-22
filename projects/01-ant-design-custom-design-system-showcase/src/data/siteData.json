@@ -7,10 +7,10 @@
     },
     "navigation": [
         {
-            "id": "overview",
-            "label": "Overview",
-            "path": "/",
-            "description": "Explore the design system.",
+            "id": "home",
+            "label": "Home",
+            "path": "/home",
+            "description": "Start at the design system home page.",
             "icon": "grid"
         },
         {
