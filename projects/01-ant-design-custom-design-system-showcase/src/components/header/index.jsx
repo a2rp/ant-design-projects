@@ -301,7 +301,10 @@ const Header = () => {
                                 setTheme(theme === "dark" ? "light" : "dark")
                             }
                         >
-                            <span className={styles.themeToggleTrack} aria-hidden="true">
+                            <span
+                                className={`${styles.themeToggleTrack} ${theme === "dark" ? styles.themeToggleTrackDark : ""}`}
+                                aria-hidden="true"
+                            >
                                 <FiSun />
                                 <FiMoon />
                                 <span
