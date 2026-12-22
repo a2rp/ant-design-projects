@@ -1,9 +1,8 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import ThemeContext from "../context/themeContext";
 
 const THEME_STORAGE_KEY = "ant-design-showcase-theme";
 const VALID_THEMES = ["light", "dark", "high-contrast"];
-const ThemeContext = createContext(null);
-
 const getSavedTheme = () => {
     if (typeof window === "undefined") return "light";
 
@@ -15,7 +14,7 @@ const getSavedTheme = () => {
     }
 };
 
-export const ThemeProvider = ({ children }) => {
+const ThemeProvider = ({ children }) => {
     const [theme, setTheme] = useState(getSavedTheme);
 
     useEffect(() => {
@@ -35,14 +34,4 @@ export const ThemeProvider = ({ children }) => {
     );
 };
 
-export const useTheme = () => {
-    const context = useContext(ThemeContext);
-
-    if (!context) {
-        throw new Error("useTheme must be used inside ThemeProvider.");
-    }
-
-    return context;
-};
-
-export { VALID_THEMES };
+export default ThemeProvider;
