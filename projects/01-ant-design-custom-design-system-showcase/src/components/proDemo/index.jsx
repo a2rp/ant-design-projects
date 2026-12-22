@@ -19,6 +19,7 @@ const projectRows = [
 ];
 
 const ProDemo = ({ slug }) => {
+    const [saved, setSaved] = useState(false);
     const [editableRows, setEditableRows] = useState([
         { id: "person-1", name: "Ari", role: "Designer" },
     ]);
@@ -40,21 +41,24 @@ const ProDemo = ({ slug }) => {
 
     if (slug === "pro-form") {
         return (
-            <ProForm
-                className={styles.proForm}
-                onFinish={async (values) => {
-                    window.alert(`Saved project: ${values.projectName}`);
-                    return true;
-                }}
-                submitter={{ searchConfig: { submitText: "Create project" } }}
-            >
-                <ProFormText
-                    name="projectName"
-                    label="Project name"
-                    placeholder="Example: Customer portal"
-                    rules={[{ required: true, message: "Enter a project name." }]}
-                />
-            </ProForm>
+            <>
+                <ProForm
+                    className={styles.proForm}
+                    onFinish={async () => {
+                        setSaved(true);
+                        return true;
+                    }}
+                    submitter={{ searchConfig: { submitText: "Create project" } }}
+                >
+                    <ProFormText
+                        name="projectName"
+                        label="Project name"
+                        placeholder="Example: Customer portal"
+                        rules={[{ required: true, message: "Enter a project name." }]}
+                    />
+                </ProForm>
+                {saved && <Text type="success">The sample project passed validation.</Text>}
+            </>
         );
     }
 
