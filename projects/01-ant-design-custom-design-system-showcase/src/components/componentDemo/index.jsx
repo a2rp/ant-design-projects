@@ -30,6 +30,7 @@ const masonryItems = [
 
 const ComponentDemo = ({ slug }) => {
     const [tourOpen, setTourOpen] = useState(false);
+    const [showAllProjects, setShowAllProjects] = useState(false);
     const tourTarget = useRef(null);
     const [messageApi, messageContextHolder] = antdMessage.useMessage();
     const [notificationApi, notificationContextHolder] = antdNotification.useNotification();
@@ -77,9 +78,26 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "empty") {
+        if (showAllProjects) {
+            return (
+                <Listy
+                    rowKey="id"
+                    items={projects}
+                    itemRender={(project) => (
+                        <article style={{ display: "grid", gap: 4, padding: 12 }}>
+                            <strong>{project.name}</strong>
+                            <span>Owner: {project.owner}</span>
+                        </article>
+                    )}
+                />
+            );
+        }
+
         return (
             <Empty description="No projects match these filters">
-                <Button type="primary">Clear filters</Button>
+                <Button type="primary" onClick={() => setShowAllProjects(true)}>
+                    Clear filters
+                </Button>
             </Empty>
         );
     }
