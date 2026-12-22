@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import { SearchOutlined } from "@ant-design/icons";
 import {
+    App as AntdApp,
     Affix,
     Anchor,
     AutoComplete,
     Avatar,
     Badge,
+    Breadcrumb,
     Button,
     Calendar,
     Card,
@@ -22,6 +24,7 @@ import {
     Empty,
     Flex,
     FloatButton,
+    Form,
     Image,
     Input,
     InputNumber,
@@ -75,12 +78,23 @@ const masonryItems = [
     { key: "review", title: "Review tasks", height: 175 },
 ];
 
+const AppFeedbackButton = () => {
+    const { message } = AntdApp.useApp();
+
+    return (
+        <Button onClick={() => message.success("Project saved with App context")}>
+            Save with App
+        </Button>
+    );
+};
+
 const ComponentDemo = ({ slug }) => {
     const [tourOpen, setTourOpen] = useState(false);
     const [showAllProjects, setShowAllProjects] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [transferKeys, setTransferKeys] = useState(["ari"]);
+    const [form] = Form.useForm();
     const tourTarget = useRef(null);
     const [messageApi, messageContextHolder] = antdMessage.useMessage();
     const [notificationApi, notificationContextHolder] = antdNotification.useNotification();
@@ -247,6 +261,7 @@ const ComponentDemo = ({ slug }) => {
             <Button
                 icon={<SearchOutlined aria-hidden="true" />}
                 aria-label="Search projects"
+                onClick={() => messageApi.info("Search action selected")}
             />
         );
     }
@@ -323,7 +338,15 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "breadcrumb") {
-        return <Typography.Text>Workspace / Projects / Website refresh</Typography.Text>;
+        return (
+            <Breadcrumb
+                items={[
+                    { title: "Workspace" },
+                    { title: "Projects" },
+                    { title: "Website refresh" },
+                ]}
+            />
+        );
     }
 
     if (slug === "dropdown") {
@@ -673,11 +696,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "app") {
-        return withMessageHolder(
-            <Button onClick={() => messageApi.success("Project saved using the App context")}>
-                Save with App
-            </Button>
-        );
+        return <AntdApp><AppFeedbackButton /></AntdApp>;
     }
 
     if (slug === "border-beam") {
@@ -704,12 +723,21 @@ const ComponentDemo = ({ slug }) => {
 
     if (slug === "util") {
         return withMessageHolder(
-            <Space direction="vertical">
-                <Input aria-label="Project name" defaultValue="Website refresh" />
-                <Button onClick={() => messageApi.success("Form value is ready to save")}>
-                    Validate project name
-                </Button>
-            </Space>
+            <Form
+                form={form}
+                layout="vertical"
+                initialValues={{ projectName: "Website refresh" }}
+                onFinish={() => messageApi.success("Project name is ready to save")}
+            >
+                <Form.Item
+                    name="projectName"
+                    label="Project name"
+                    rules={[{ required: true, message: "Enter a project name." }]}
+                >
+                    <Input />
+                </Form.Item>
+                <Button htmlType="submit" type="primary">Validate project name</Button>
+            </Form>
         );
     }
 
