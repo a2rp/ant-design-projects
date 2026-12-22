@@ -257,7 +257,7 @@ const ComponentDemo = ({ slug }) => {
     }
 
     if (slug === "icon") {
-        return (
+        return withMessageHolder(
             <Button
                 icon={<SearchOutlined aria-hidden="true" />}
                 aria-label="Search projects"
