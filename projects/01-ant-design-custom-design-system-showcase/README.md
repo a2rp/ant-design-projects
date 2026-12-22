@@ -6,11 +6,11 @@ A responsive React learning workspace for understanding Ant Design, trying its c
 
 - **Foundations:** design values, color roles, typography, responsive grid, icon usage, motion, and accessibility.
 - **Theming:** seed/map/alias tokens, component overrides, CSS variables, light and dark algorithms, compact density, and a persistent high-contrast theme.
-- **Components:** general, layout, navigation, data entry, data display, feedback, and other component patterns, each with a dedicated route.
+- **Components:** the current Ant Design categories - general, layout, navigation, data entry, data display, feedback, and other - with a dedicated route and interactive example for every component detail page.
 - **Utilities and guides:** installation, reset styles, icons, localization, right-to-left layout, TypeScript, server-side rendering, and migration.
 - **Pro Components:** ProLayout, ProForm, ProTable, ProDescriptions, ProList, and EditableProTable examples using the separate Pro Components package.
 
-Each lesson explains what a pattern does, when to use it, key ideas, a practical example, step-by-step guidance, common mistakes, an exercise with its answer, accessibility checks, and official references. Some commonly used controls have live previews; the Pro Components section renders working examples from the installed package.
+Each lesson explains what a pattern does, when to use it, key ideas, a practical example, step-by-step guidance, common mistakes, an exercise with its answer, accessibility checks, and official references. All 73 Ant Design component detail routes include an interactive preview, such as a selectable control, responsive layout, dialog, notification, or data display. The six Pro Components lessons render working examples from the installed package. Preview data and actions stay in the browser and do not call a backend.
 
 ## Routes and navigation
 
