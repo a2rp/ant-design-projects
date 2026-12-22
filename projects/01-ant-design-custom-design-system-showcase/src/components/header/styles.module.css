@@ -175,6 +175,7 @@
             min-height: 0;
             flex: 1;
             overflow-y: auto;
+            overscroll-behavior: contain;
             padding-block: 1.5rem;
 
             .navigationHeading {
