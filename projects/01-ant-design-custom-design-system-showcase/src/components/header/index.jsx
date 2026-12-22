@@ -132,6 +132,19 @@ const Header = () => {
             return undefined;
         }
 
+        const previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+
+        return () => {
+            document.documentElement.style.overflow = previousOverflow;
+        };
+    }, [isMenuOpen]);
+
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return undefined;
+        }
+
         const animationFrame = window.requestAnimationFrame(() => {
             const navigationContainer = drawerNavigationRef.current;
             const activeLink = activeNavigationRef.current;
