@@ -20,6 +20,7 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import useThemeState from "../../hooks/useThemeState.js";
 import siteData from "../../data/siteData.json";
 import styles from "./styles.module.css";
 
@@ -92,6 +93,7 @@ const getExpandedNavigationIds = (items, pathname, parentIds = []) => {
 const Header = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { theme, setTheme } = useThemeState();
     const drawerNavigationRef = useRef(null);
     const activeNavigationRef = useRef(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -273,20 +275,34 @@ const Header = () => {
                     <span>{siteData.site.brandLabel}</span>
                 </button>
 
-                <button
-                    className={styles.menuToggle}
-                    type="button"
-                    aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                    aria-expanded={isMenuOpen}
-                    aria-controls="site-navigation-drawer"
-                    onClick={() => setIsMenuOpen((currentState) => !currentState)}
-                >
-                    <span className={styles.menuIcon} aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                    </span>
-                </button>
+                <div className={styles.headerActions}>
+                    <label className={styles.themeControl}>
+                        <span>Theme</span>
+                        <select
+                            aria-label="Choose appearance theme"
+                            value={theme}
+                            onChange={(event) => setTheme(event.target.value)}
+                        >
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="high-contrast">High contrast</option>
+                        </select>
+                    </label>
+                    <button
+                        className={styles.menuToggle}
+                        type="button"
+                        aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="site-navigation-drawer"
+                        onClick={() => setIsMenuOpen((currentState) => !currentState)}
+                    >
+                        <span className={styles.menuIcon} aria-hidden="true">
+                            <span />
+                            <span />
+                            <span />
+                        </span>
+                    </button>
+                </div>
             </div>
 
             <div
