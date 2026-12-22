@@ -25,6 +25,8 @@
         "@ant-design/icons": "^6.3.4",
         "@ant-design/pro-components": "^3.0.0",
         "antd": "^6.7.4",
+        "overlayscrollbars": "^2.17.1",
+        "overlayscrollbars-react": "^0.5.8",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-icons": "^5.7.0",
