@@ -164,7 +164,16 @@ const LiveExample = ({ lesson }) => {
     if (lesson.slug === "rate") return <Rate defaultValue={4} aria-label="Rate this example" />;
     if (lesson.slug === "progress") return <Progress percent={68} status="active" />;
     if (lesson.slug === "statistic") return <Statistic title="Tasks completed" value={18} suffix="/ 24" />;
-    if (["typography", "layout", "masonry", "empty", "list", "listy", "tour", "message", "notification"].includes(lesson.slug)) {
+    if ([
+        "typography", "layout", "masonry", "empty", "list", "listy", "tour", "message", "notification",
+        "float-button", "icon", "divider", "flex", "grid", "space", "splitter",
+        "anchor", "breadcrumb", "dropdown", "menu", "steps", "auto-complete", "cascader",
+        "color-picker", "input-number", "mentions", "radio", "slider", "time-picker", "transfer",
+        "tree-select", "upload", "avatar", "badge", "calendar", "card", "carousel", "collapse",
+        "descriptions", "image", "popover", "qr-code", "segmented", "tag", "timeline", "tooltip",
+        "tree", "drawer", "modal", "popconfirm", "result", "skeleton", "spin", "watermark",
+        "affix", "app", "border-beam", "config-provider", "util",
+    ].includes(lesson.slug)) {
         return (
             <Suspense fallback={<Spin aria-label={`Loading ${lesson.title} example`} />}>
                 <ComponentDemo slug={lesson.slug} />
