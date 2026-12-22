@@ -22,6 +22,7 @@
     },
     "dependencies": {
         "@ant-design/icons": "^6.3.4",
+        "@ant-design/pro-components": "^3.0.0",
         "antd": "^6.7.4",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
