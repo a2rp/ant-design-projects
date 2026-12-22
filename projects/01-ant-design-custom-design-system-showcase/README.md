@@ -1,37 +1,48 @@
 # Ant Design Custom Design System Showcase
 
-A React and Vite project for building a branded design-system showcase with Ant Design. The planned showcase will document design foundations and present reusable interface patterns in a responsive, interactive workspace.
+A responsive React learning workspace for understanding Ant Design, trying its components, and building a calm, consistent interface system. The site includes 115 routed learning pages, interactive examples, beginner-friendly explanations, and links to the official documentation.
 
-## Project status
+## What you can learn
 
-This repository currently contains the initialized React and Vite scaffold. The design-system pages and interactions described below are the project scope and are not implemented yet.
+- **Foundations:** design values, color roles, typography, responsive grid, icon usage, motion, and accessibility.
+- **Theming:** seed/map/alias tokens, component overrides, CSS variables, light and dark algorithms, compact density, and a persistent high-contrast theme.
+- **Components:** general, layout, navigation, data entry, data display, feedback, and other component patterns, each with a dedicated route.
+- **Utilities and guides:** installation, reset styles, icons, localization, right-to-left layout, TypeScript, server-side rendering, and migration.
+- **Pro Components:** ProLayout, ProForm, ProTable, ProDescriptions, ProList, and EditableProTable examples using the separate Pro Components package.
 
-## Planned showcase
+Each lesson explains what a pattern does, when to use it, key ideas, a practical example, step-by-step guidance, common mistakes, an exercise with its answer, accessibility checks, and official references. Some commonly used controls have live previews; the Pro Components section renders working examples from the installed package.
 
-- **Overview** with an introduction to the design system and links to its main sections.
-- **Foundations** for brand colors, typography, spacing, borders, and elevation.
-- **Components** with reusable Ant Design examples and practical usage notes.
-- **Forms** with labeled controls, validation states, and accessible feedback.
-- **Themes** with light, dark, and high-contrast appearances.
-- Responsive navigation and layouts for desktop, tablet, and mobile screens.
+## Routes and navigation
+
+The route and sidebar hierarchy share one source of truth in `src/data/siteData.json`. The root path redirects to `/home`. Example routes include:
+
+- `/foundations/colors`
+- `/theming/dynamic-theme-switcher`
+- `/components/data-entry/select`
+- `/utilities/localization`
+- `/pro-components/pro-table`
+
+The slide-out menu supports nested sections, route search, active-page expansion, and keyboard dismissal. Choose Light, Dark, or High contrast in the top bar. The selection is saved in browser `localStorage` and restored on refresh.
 
 ## Technology
 
-- React with Vite
-- React Router for page navigation
-- Ant Design components and theming, to be added as implementation begins
-- React Icons
+- React 19 and Vite
+- React Router for lazy-loaded pages
+- Ant Design 6 and `@ant-design/icons`
+- Ant Design Pro Components 3 for the advanced business-component lessons
+- CSS Modules with nested selectors and responsive rules
+- Playwright CLI with Microsoft Edge for route checks and screenshot capture
 
-## Local setup
+## Run the project
 
-Run these commands from this project folder:
+From this folder, install dependencies and start the development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Available checks and preview commands:
+Use these commands for code checks and the production build:
 
 ```bash
 npm run lint
@@ -39,28 +50,50 @@ npm run build
 npm run preview
 ```
 
-## Project files
+For browser verification, keep the Vite server running, then open another terminal in this folder. The script checks every navigation route, exercises theme persistence, and captures the screenshots listed below. It uses Playwright with Microsoft Edge by default and can use another Playwright-supported channel through `PLAYWRIGHT_CHANNEL`.
 
-```text
-public/
-  favicon.ico
-  logo.png
-  preview.png
-  profile.png
-src/
-  App.jsx
-  index.css
-  main.jsx
-index.html
-vite.config.js
+```powershell
+$env:PLAYWRIGHT_CHANNEL = "msedge"
+npm run verify:ui
 ```
 
-The image and icon files in `public/` are local project assets. The current app is still the Vite starter and does not yet use all of them.
+If Microsoft Edge is not installed, install a Playwright browser and set `PLAYWRIGHT_CHANNEL` to a supported channel before running the script.
+
+## Screenshots
+
+- [Home page](docs/screenshots/home.png)
+- [Foundation color lesson](docs/screenshots/foundations-colors.png)
+- [Interactive Button lesson](docs/screenshots/component-button.png)
+- [Theme switcher](docs/screenshots/theme-switcher.png)
+- [ProTable example](docs/screenshots/pro-table.png)
+- [Mobile Home page](docs/screenshots/mobile-home.png)
+- [Social preview image](public/preview.png)
+
+The root-level `screenshot.png` is the repository preview for the Home page. The screenshot command can recreate these images with `npm run verify:ui`.
+
+## Project structure
+
+```text
+src/
+  components/       Shared header, footer, loading, and Pro demo components
+  context/          Shared theme context
+  data/             Sidebar routes and lesson content
+  hooks/            Theme state and persistence
+  pages/            Home, lesson, and not-found pages
+  App.jsx           Shared layout and Ant Design ConfigProvider
+  AppRoutes.jsx     Lazy route definitions
+  index.css         Global reset and accessible defaults
+  theme.css         Light, dark, and high-contrast tokens
+scripts/
+  verify-and-capture.mjs
+docs/screenshots/   Playwright-captured page examples
+public/             Logo, favicon, profile, and social preview assets
+```
+
+## Demo and data note
+
+This is a frontend learning showcase. Sample projects, form submissions, and component data are demonstrations only; there is no backend, user account, or server synchronization.
 
 ## Build settings
 
 The Vite production build targets ES2019 and does not emit source maps.
-
-## Screenshots and deployment
-
-Screenshots and a live URL will be added after the showcase is implemented, captured, and deployed.
