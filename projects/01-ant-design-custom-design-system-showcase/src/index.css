@@ -11,6 +11,7 @@ html {
     min-height: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    scrollbar-gutter: stable;
     text-size-adjust: 100%;
 }
 
