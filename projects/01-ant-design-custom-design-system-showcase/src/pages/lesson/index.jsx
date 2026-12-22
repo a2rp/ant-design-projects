@@ -8,7 +8,6 @@ import {
     Col,
     DatePicker,
     Divider,
-    Empty,
     Form,
     Input,
     Pagination,
@@ -165,9 +164,7 @@ const LiveExample = ({ lesson }) => {
     if (lesson.slug === "rate") return <Rate defaultValue={4} aria-label="Rate this example" />;
     if (lesson.slug === "progress") return <Progress percent={68} status="active" />;
     if (lesson.slug === "statistic") return <Statistic title="Tasks completed" value={18} suffix="/ 24" />;
-    if (lesson.slug === "empty") return <Empty description="No projects match this filter" />;
-
-    if (["typography", "layout", "masonry", "list", "listy", "tour", "message", "notification"].includes(lesson.slug)) {
+    if (["typography", "layout", "masonry", "empty", "list", "listy", "tour", "message", "notification"].includes(lesson.slug)) {
         return (
             <Suspense fallback={<Spin aria-label={`Loading ${lesson.title} example`} />}>
                 <ComponentDemo slug={lesson.slug} />
