@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
     Alert,
@@ -17,6 +17,7 @@ import {
     Row,
     Select,
     Space,
+    Spin,
     Statistic,
     Switch,
     Table,
@@ -30,12 +31,21 @@ import useThemeState from "../../hooks/useThemeState.js";
 import styles from "./styles.module.css";
 
 const { Paragraph, Text, Title } = Typography;
+const ProDemo = lazy(() => import("../../components/proDemo"));
 
 const LiveExample = ({ lesson }) => {
     const [checked, setChecked] = useState(true);
     const [page, setPage] = useState(1);
     const [saved, setSaved] = useState(false);
     const { theme, setTheme } = useThemeState();
+
+    if (lesson.isPro) {
+        return (
+            <Suspense fallback={<Spin aria-label="Loading Pro Components demo" />}>
+                <ProDemo slug={lesson.slug} />
+            </Suspense>
+        );
+    }
 
     if (lesson.slug === "dynamic-theme-switcher") {
         return (
