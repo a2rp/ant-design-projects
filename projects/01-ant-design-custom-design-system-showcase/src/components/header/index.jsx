@@ -290,8 +290,7 @@ const Header = () => {
                 </button>
 
                 <div className={styles.headerActions}>
-                    <label className={styles.themeControl}>
-                        <span>Theme</span>
+                    <div className={styles.themeControl}>
                         <button
                             className={styles.themeToggle}
                             type="button"
@@ -310,7 +309,7 @@ const Header = () => {
                                 />
                             </span>
                         </button>
-                    </label>
+                    </div>
                     <button
                         className={styles.menuToggle}
                         type="button"

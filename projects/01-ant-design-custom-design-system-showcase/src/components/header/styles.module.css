@@ -387,10 +387,6 @@
             }
 
             .themeControl {
-                > span {
-                    display: none;
-                }
-
                 .themeToggle {
                     min-width: 3.25rem;
                     min-height: 2.25rem;
