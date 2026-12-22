@@ -1,5 +1,16 @@
 {
     "name": "01-ant-design-custom-design-system-showcase",
+    "description": "A React and Vite showcase for a custom Ant Design system, reusable components, themes, and interface patterns.",
+    "author": "Ashish Ranjan",
+    "license": "MIT",
+    "keywords": [
+        "ant-design",
+        "component-library",
+        "design-system",
+        "react",
+        "ui-components",
+        "vite"
+    ],
     "private": true,
     "version": "0.0.0",
     "type": "module",
