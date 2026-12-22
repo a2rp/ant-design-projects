@@ -292,6 +292,14 @@ export const getLesson = (pathname) => {
         `${item.label} is part of ${parentLabel}. This page explains what it is for, how to choose it, and how to begin with a small example.`;
     const example = foundation?.code ?? getExample(item);
     const childLinks = item.children ?? [];
+    const pathSegments = item.path.split("/").filter(Boolean);
+    const ancestors = pathSegments
+        .slice(0, -1)
+        .map((_, index) => {
+            const ancestorPath = `/${pathSegments.slice(0, index + 1).join("/")}`;
+            return navigationItems.find((entry) => entry.path === ancestorPath);
+        })
+        .filter(Boolean);
     const keyIdeas = topicNotes[slug] ?? [
         `Start by identifying the user task that ${item.label} needs to support.`,
         "Choose the simplest API and data shape that solves that task.",
@@ -310,6 +318,7 @@ export const getLesson = (pathname) => {
         exampleDescription: foundation?.example ?? `This example introduces ${item.label} in a small, readable setting. Replace the sample content with your application's real data and state.`,
         keyIdeas,
         childLinks,
+        ancestors,
         reference: getReference(item),
         title: item.label.replace(/\s*\(deprecated\)/i, ""),
         sectionTitle: toTitle(parentLabel),
