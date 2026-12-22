@@ -18,7 +18,8 @@
         "dev": "vite",
         "build": "vite build",
         "lint": "eslint .",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "verify:ui": "node scripts/verify-and-capture.mjs"
     },
     "dependencies": {
         "@ant-design/icons": "^6.3.4",
