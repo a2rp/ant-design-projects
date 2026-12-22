@@ -65,10 +65,8 @@ try {
     await capture("docs/screenshots/component-button.png");
 
     await page.goto(`${baseUrl}/theming/dynamic-theme-switcher`, { waitUntil: "domcontentloaded" });
-    await page.getByLabel("Choose the application theme").click();
-    await page.locator(".ant-select-item-option").filter({ hasText: "High contrast" }).click();
-    await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
     await page.getByLabel("Choose appearance theme").selectOption("high-contrast");
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
     await capture("docs/screenshots/theme-switcher.png");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.documentElement.dataset.theme === "high-contrast");
