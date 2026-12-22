@@ -57,6 +57,28 @@ const topicNotes = {
     "zero-runtime-styles": ["CSS-in-JS runtime work and prebuilt styles solve different delivery problems.", "Ant Design's current token system supports CSS variables; SSR and extraction need framework-specific setup.", "Measure the actual application before choosing an optimization, then verify hydration and style order."],
 };
 
+const topicSummaries = {
+    "design-tokens": "Design tokens are named visual decisions shared by components, such as colorPrimary, fontSize, or borderRadius. They let a product change its design consistently without editing dozens of unrelated styles.",
+    "seed-map-alias-tokens": "Ant Design organizes theme values as seed, map, and alias tokens. A few seed choices create coordinated scales, and alias tokens give those values meaningful jobs in components.",
+    "theme-algorithms": "Theme algorithms turn a seed palette into a usable light, dark, or compact theme. ConfigProvider applies the result to Ant Design components in its subtree.",
+    "component-tokens": "Component tokens adjust one family of controls, such as Button, without unexpectedly changing every component that uses the same global token.",
+    "css-variables": "CSS variables make the current theme values available to ordinary stylesheets. They are useful when custom components need to match the active Ant Design theme.",
+    "light-dark-compact": "Light and dark describe appearance, while compact describes density. They can be combined so a dense interface remains readable in either color scheme.",
+    "dynamic-theme-switcher": "A theme switcher stores a small preference and passes the matching algorithm to ConfigProvider. A good switcher updates immediately and keeps the choice after refresh.",
+    "zero-runtime-styles": "Zero-runtime styling aims to avoid generating component styles during each browser render. Choose an approach that matches your Ant Design version and rendering framework, and verify server/client styles remain consistent.",
+};
+
+const topicExamples = {
+    "design-tokens": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider theme={{ token: { colorPrimary: "#3157d5", borderRadius: 10 } }}>\n    <Button type="primary">Save</Button>\n</ConfigProvider>`,
+    "seed-map-alias-tokens": `import { ConfigProvider, theme } from "antd";\n\n<ConfigProvider\n    theme={{\n        algorithm: theme.defaultAlgorithm,\n        token: { colorPrimary: "#3157d5", borderRadius: 10 },\n    }}\n>\n    <Application />\n</ConfigProvider>`,
+    "theme-algorithms": `import { ConfigProvider, theme } from "antd";\n\n<ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>\n    <DarkModeSettings />\n</ConfigProvider>`,
+    "component-tokens": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider\n    theme={{\n        components: {\n            Button: { controlHeight: 44, borderRadius: 12 },\n        },\n    }}\n>\n    <Button type="primary">Continue</Button>\n</ConfigProvider>`,
+    "css-variables": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider theme={{ cssVar: true }}>\n    <Button type="primary">Themed action</Button>\n</ConfigProvider>\n\n/* A custom stylesheet can then reference an Ant Design variable. */\n.customPanel {\n    color: var(--ant-color-text);\n    background: var(--ant-color-bg-container);\n}`, 
+    "light-dark-compact": `import { ConfigProvider, theme } from "antd";\n\nconst algorithm = theme.darkAlgorithm;\nconst compactAlgorithm = theme.compactAlgorithm;\n\n<ConfigProvider theme={{ algorithm: [algorithm, compactAlgorithm] }}>\n    <DenseDarkTable />\n</ConfigProvider>`,
+    "dynamic-theme-switcher": `import { ConfigProvider, Select, theme } from "antd";\n\nconst algorithms = { light: theme.defaultAlgorithm, dark: theme.darkAlgorithm };\n\nfunction ThemeArea({ mode }) {\n    return (\n        <ConfigProvider theme={{ algorithm: algorithms[mode] }}>\n            <Select aria-label="Theme" value={mode} options={[{ value: "light" }, { value: "dark" }]} />\n        </ConfigProvider>\n    );\n}`,
+    "zero-runtime-styles": `// Keep custom application styles predictable and version-aware.\nimport "antd/dist/reset.css";\nimport "./theme.css";\n\n// For server-rendered apps, follow the style extraction guide\n// for the exact Ant Design version and framework in use.`,
+};
+
 const utilityNotes = {
     "installation-and-setup": "Install antd and @ant-design/icons, then import the documented reset stylesheet once in the app entry point. Build components with named imports and keep package and lockfile changes together.",
     "style-reset": "Import antd/dist/reset.css once before application-specific global styles. The reset establishes predictable browser defaults; your own design tokens and component styles should follow it.",
@@ -66,6 +88,17 @@ const utilityNotes = {
     "typescript-and-utility-types": "Use component prop types for wrappers and keep domain models separate from presentation props. Prefer narrow, explicit types over broad any values.",
     "server-side-rendering": "For SSR, use the framework integration and style extraction supported by the Ant Design version in use. Verify server and client render the same locale, theme, and markup.",
     migration: "Read the migration notes for each major version, update dependencies in a branch, resolve removed APIs, then run type checks, tests, and visual checks before release.",
+};
+
+const utilityExamples = {
+    "installation-and-setup": `npm install antd @ant-design/icons\n\n// src/main.jsx\nimport "antd/dist/reset.css";\nimport App from "./App.jsx";`,
+    "style-reset": `// Import once in the application entry file.\nimport "antd/dist/reset.css";\nimport "./index.css";`,
+    icons: `import { SearchOutlined } from "@ant-design/icons";\nimport { Button } from "antd";\n\n<Button icon={<SearchOutlined aria-hidden="true" />}>Search</Button>`,
+    localization: `import { ConfigProvider, DatePicker } from "antd";\nimport enUS from "antd/locale/en_US";\n\n<ConfigProvider locale={enUS}>\n    <DatePicker aria-label="Choose a date" />\n</ConfigProvider>`,
+    "right-to-left": `import { ConfigProvider, Input } from "antd";\n\n<ConfigProvider direction="rtl">\n    <Input aria-label="ابحث" placeholder="ابحث" />\n</ConfigProvider>`,
+    "typescript-and-utility-types": `import type { ComponentProps } from "react";\nimport { Button } from "antd";\n\ntype SaveButtonProps = Pick<ComponentProps<typeof Button>, "loading" | "disabled">;\n\nfunction SaveButton(props: SaveButtonProps) {\n    return <Button type="primary" {...props}>Save</Button>;\n}`,
+    "server-side-rendering": `// Use the style registry or extraction integration documented\n// for your framework and installed Ant Design version.\n// Keep locale, theme, and initial data the same on server and client.`,
+    migration: `// 1. Read the migration notes for the target major version.\n// 2. Update package.json and package-lock.json together.\n// 3. Fix removed APIs and review changed defaults.\n// 4. Run lint, build, interaction, and visual checks.`,
 };
 
 const customSummaries = {
@@ -123,6 +156,28 @@ const exampleOverrides = {
     modal: `import { Button, Modal } from "antd";\nimport { useState } from "react";\n\nfunction PreviewAction() {\n    const [open, setOpen] = useState(false);\n    return (\n        <>\n            <Button onClick={() => setOpen(true)}>Preview details</Button>\n            <Modal title="Project preview" open={open} onCancel={() => setOpen(false)} footer={null}>\n                <p>Check the project summary before sharing it with your team.</p>\n            </Modal>\n        </>\n    );\n}`, 
     tabs: `import { Tabs } from "antd";\n\n<Tabs\n    items={[\n        { key: "overview", label: "Overview", children: <p>Project goals and current status.</p> },\n        { key: "activity", label: "Activity", children: <p>Recent changes and updates.</p> },\n    ]}\n/>`,
     pagination: `import { Pagination } from "antd";\n\n<Pagination\n    defaultCurrent={1}\n    total={84}\n    pageSize={10}\n    showSizeChanger\n    aria-label="Project result pages"\n/>`,
+    icon: `import { SearchOutlined } from "@ant-design/icons";\nimport { Button } from "antd";\n\n<Button icon={<SearchOutlined aria-hidden="true" />} aria-label="Search projects" />`,
+    "float-button": `import { FloatButton } from "antd";\n\n<FloatButton.BackTop visibilityHeight={320} aria-label="Back to top" />`,
+    "input-number": `import { InputNumber } from "antd";\n\n<InputNumber min={1} max={20} defaultValue={3} aria-label="Team size" />`,
+    "color-picker": `import { ColorPicker } from "antd";\n\n<ColorPicker defaultValue="#3157d5" showText aria-label="Choose brand color" />`,
+    "date-picker": `import { DatePicker } from "antd";\n\n<DatePicker aria-label="Choose a due date" />`,
+    "time-picker": `import { TimePicker } from "antd";\n\n<TimePicker aria-label="Choose a meeting time" format="h:mm a" />`,
+    slider: `import { Slider } from "antd";\n\n<Slider defaultValue={35} min={0} max={100} aria-label="Completion percentage" />`,
+    rate: `import { Rate } from "antd";\n\n<Rate defaultValue={4} aria-label="Rate your experience" />`,
+    checkbox: `import { Checkbox } from "antd";\n\n<Checkbox>Include archived projects</Checkbox>`,
+    radio: `import { Radio } from "antd";\n\n<Radio.Group defaultValue="monthly" aria-label="Billing interval">\n    <Radio value="monthly">Monthly</Radio>\n    <Radio value="yearly">Yearly</Radio>\n</Radio.Group>`,
+    "auto-complete": `import { AutoComplete } from "antd";\n\n<AutoComplete\n    aria-label="Choose an assignee"\n    options={[{ value: "Ari" }, { value: "Dev" }]}\n    placeholder="Search people"\n/>`,
+    "qr-code": `import { QRCode } from "antd";\n\n<QRCode value="https://example.com/shared-project" status="active" />`,
+    "tree-select": `import { TreeSelect } from "antd";\n\n<TreeSelect\n    aria-label="Choose a team"\n    treeData={[{ title: "Design", value: "design", children: [{ title: "Product", value: "product" }] }]}\n    placeholder="Select a team"\n/>`,
+    "popconfirm": `import { Popconfirm, Button } from "antd";\n\n<Popconfirm title="Archive this project?" onConfirm={() => console.log("Archived")}>\n    <Button>Archive</Button>\n</Popconfirm>`,
+    progress: `import { Progress } from "antd";\n\n<Progress percent={68} status="active" />`,
+    result: `import { Result } from "antd";\n\n<Result status="success" title="Project created" subTitle="Your team can start adding tasks." />`,
+    skeleton: `import { Skeleton } from "antd";\n\n<Skeleton active paragraph={{ rows: 3 }} />`,
+    spin: `import { Spin } from "antd";\n\n<Spin tip="Loading project details..." />`,
+    watermark: `import { Watermark } from "antd";\n\n<Watermark content="Internal preview">\n    <div style={{ minHeight: 160, padding: 24 }}>Draft workspace content</div>\n</Watermark>`,
+    "config-provider": `import { ConfigProvider, Button } from "antd";\n\n<ConfigProvider theme={{ token: { colorPrimary: "#3157d5" } }}>\n    <Button type="primary">Apply shared theme</Button>\n</ConfigProvider>`,
+    "border-beam": `// BorderBeam is a decorative custom pattern, not an Ant Design export.\n<div className="beamCard">\n    <span className="beamCard__content">New activity</span>\n</div>\n\n/* Respect prefers-reduced-motion for animated borders. */`,
+    util: `// Prefer documented public APIs over internal helpers.\nimport { Form } from "antd";\n\nconst [form] = Form.useForm();\nform.setFieldValue("projectName", "Website refresh");`,
 };
 
 const toTitle = (value = "") =>
@@ -133,6 +188,8 @@ const toTitle = (value = "") =>
 
 const getExample = (item) => {
     const slug = item.path.split("/").at(-1);
+    if (topicExamples[slug]) return topicExamples[slug];
+    if (utilityExamples[slug]) return utilityExamples[slug];
     if (exampleOverrides[slug]) return exampleOverrides[slug];
 
     const componentName = item.label.replace(/\s*\(deprecated\)/i, "");
@@ -162,6 +219,7 @@ export const getLesson = (pathname) => {
     const foundation = foundationNotes[slug];
     const summary =
         foundation?.summary ??
+        topicSummaries[slug] ??
         customSummaries[slug] ??
         componentDescriptions[slug] ??
         utilityNotes[slug] ??
