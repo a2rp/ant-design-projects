@@ -191,6 +191,15 @@ const Lesson = () => {
                 <Title id="lesson-title" level={1}>{lesson.title}</Title>
                 <Paragraph className={styles.summary}>{lesson.summary}</Paragraph>
                 {lesson.isComponent && <Tag color="blue">Component guide</Tag>}
+                {lesson.isPro && (
+                    <Alert
+                        className={styles.versionNote}
+                        type="info"
+                        showIcon
+                        message="Separate Pro package"
+                        description="These examples use @ant-design/pro-components 3.x, which is installed in this project and is compatible with Ant Design 6. Pro Components are higher-level tools for common business workflows."
+                    />
+                )}
             </header>
 
             {lesson.isOverview ? (
