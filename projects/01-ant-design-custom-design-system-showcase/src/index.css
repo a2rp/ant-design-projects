@@ -10,6 +10,7 @@ html {
     min-width: 320px;
     min-height: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     text-size-adjust: 100%;
 }
 
