@@ -1,6 +1,4 @@
-import { useEffect } from "react";
 import { ConfigProvider, theme as antTheme } from "antd";
-import { useOverlayScrollbars } from "overlayscrollbars-react";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import AppRoutes from "./AppRoutes.jsx";
@@ -11,27 +9,6 @@ const App = () => {
     const { theme } = useThemeState();
     const isDark = theme === "dark";
     const isHighContrast = theme === "high-contrast";
-    const [initializeOverlayScrollbars] = useOverlayScrollbars({
-        options: {
-            scrollbars: {
-                theme: "os-theme-app",
-                autoHide: "scroll",
-                autoHideDelay: 900,
-                autoHideSuspend: true,
-            },
-        },
-        defer: true,
-    });
-
-    useEffect(() => {
-        initializeOverlayScrollbars({
-            target: document.body,
-            cancel: {
-                nativeScrollbarsOverlaid: false,
-                body: false,
-            },
-        });
-    }, [initializeOverlayScrollbars]);
 
     return (
         <ConfigProvider
