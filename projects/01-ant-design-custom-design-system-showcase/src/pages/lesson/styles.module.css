@@ -12,6 +12,12 @@
         color: var(--color-text-muted);
         font-size: 0.82rem;
 
+        .breadcrumbItem {
+            display: inline-flex;
+            gap: 0.55rem;
+            align-items: center;
+        }
+
         a {
             color: inherit;
         }
@@ -158,6 +164,14 @@
             padding: 0.8rem 1rem;
             border-bottom: 1px solid rgb(255 255 255 / 12%);
             color: #f4f5f7;
+
+            :global(.ant-typography) {
+                color: #f4f5f7;
+            }
+
+            :global(.ant-typography-secondary) {
+                color: #aeb4bf;
+            }
         }
 
         pre {
