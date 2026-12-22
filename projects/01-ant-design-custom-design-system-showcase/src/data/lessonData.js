@@ -180,6 +180,15 @@ const exampleOverrides = {
     util: `// Prefer documented public APIs over internal helpers.\nimport { Form } from "antd";\n\nconst [form] = Form.useForm();\nform.setFieldValue("projectName", "Website refresh");`,
 };
 
+const proExamples = {
+    "pro-layout": `import { ProLayout } from "@ant-design/pro-components";\n\nconst menuData = [{ path: "/projects", name: "Projects" }];\n\n<ProLayout\n    title="Northstar Workspace"\n    location={{ pathname: "/projects" }}\n    menuDataRender={() => menuData}\n>\n    <main>Project pages render here.</main>\n</ProLayout>`,
+    "pro-form": `import { ProForm, ProFormText } from "@ant-design/pro-components";\n\n<ProForm onFinish={async (values) => { console.log(values); return true; }}>\n    <ProFormText\n        name="projectName"\n        label="Project name"\n        placeholder="Example: Customer portal"\n        rules={[{ required: true, message: "Enter a project name." }]}\n    />\n</ProForm>`,
+    "pro-table": `import { ProTable } from "@ant-design/pro-components";\n\n<ProTable\n    rowKey="id"\n    columns={[{ title: "Project", dataIndex: "name" }, { title: "Owner", dataIndex: "owner" }]}\n    request={async () => ({\n        data: [{ id: "p1", name: "Website refresh", owner: "Ari" }],\n        success: true,\n        total: 1,\n    })}\n/>`,
+    "pro-descriptions": `import { ProDescriptions } from "@ant-design/pro-components";\n\n<ProDescriptions\n    title="Project details"\n    column={2}\n    dataSource={{ name: "Website refresh", owner: "Ari", status: "Active" }}\n    columns={[\n        { title: "Name", dataIndex: "name" },\n        { title: "Owner", dataIndex: "owner" },\n        { title: "Status", dataIndex: "status" },\n    ]}\n/>`,
+    "pro-list": `import { ProList } from "@ant-design/pro-components";\n\n<ProList\n    rowKey="id"\n    dataSource={[{ id: "p1", name: "Website refresh", owner: "Ari" }]}\n    metas={{\n        title: { dataIndex: "name" },\n        description: { dataIndex: "owner", title: "Owner" },\n    }}\n/>`,
+    "editable-pro-table": `import { EditableProTable } from "@ant-design/pro-components";\nimport { useState } from "react";\n\nfunction TeamTable() {\n    const [rows, setRows] = useState([{ id: "1", name: "Ari", role: "Designer" }]);\n    return (\n        <EditableProTable\n            rowKey="id"\n            value={rows}\n            onChange={setRows}\n            recordCreatorProps={{ position: "bottom", record: () => ({ id: Date.now().toString() }) }}\n            columns={[{ title: "Name", dataIndex: "name" }, { title: "Role", dataIndex: "role" }]}\n        />\n    );\n}`,
+};
+
 const toTitle = (value = "") =>
     value
         .split("-")
@@ -190,6 +199,7 @@ const getExample = (item) => {
     const slug = item.path.split("/").at(-1);
     if (topicExamples[slug]) return topicExamples[slug];
     if (utilityExamples[slug]) return utilityExamples[slug];
+    if (proExamples[slug]) return proExamples[slug];
     if (exampleOverrides[slug]) return exampleOverrides[slug];
 
     const componentName = item.label.replace(/\s*\(deprecated\)/i, "");
@@ -238,6 +248,7 @@ export const getLesson = (pathname) => {
         parentLabel,
         isComponent,
         isOverview,
+        isPro: item.path.startsWith("/pro-components"),
         summary,
         example,
         exampleDescription: foundation?.example ?? `This example introduces ${item.label} in a small, readable setting. Replace the sample content with your application's real data and state.`,
