@@ -264,14 +264,22 @@ const getExample = (item) => {
 
 const getReference = (item) => {
     const slug = item.path.split("/").at(-1);
-    if (item.path.startsWith("/components/")) {
-        const docsSlug = slug === "typography" ? "typography" : slug;
-        return `https://ant.design/components/${docsSlug}/`;
+    if (item.path === "/foundations" || item.path.startsWith("/foundations/")) {
+        return "https://ant.design/docs/spec/values/";
     }
-    if (item.path.startsWith("/foundations/")) return "https://ant.design/docs/spec/values/";
-    if (item.path.startsWith("/theming/")) return "https://ant.design/docs/react/customize-theme/";
-    if (item.path.startsWith("/utilities/")) return "https://ant.design/docs/react/getting-started/";
-    return "https://procomponents.ant.design/";
+    if (item.path === "/theming" || item.path.startsWith("/theming/")) {
+        return "https://ant.design/docs/react/customize-theme/";
+    }
+    if (item.path === "/utilities" || item.path.startsWith("/utilities/")) {
+        return "https://ant.design/docs/react/getting-started/";
+    }
+    if (item.path === "/components" || item.path.startsWith("/components/")) {
+        if (item.children || slug === "border-beam" || slug === "util") {
+            return "https://ant.design/components/overview/";
+        }
+        return `https://ant.design/components/${slug}/`;
+    }
+    return "https://procomponents.ant.design/en-US/components/";
 };
 
 export const getLesson = (pathname) => {
