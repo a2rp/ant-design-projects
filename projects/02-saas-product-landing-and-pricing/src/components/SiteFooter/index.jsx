@@ -27,9 +27,17 @@ const SiteFooter = () => (
                 ))}
             </nav>
 
-            <Typography.Text className={styles.copyright} type="secondary">
-                © {new Date().getFullYear()} {brand.name}. Sample project interface.
-            </Typography.Text>
+            <div className={styles.meta}>
+                <Typography.Text className={styles.copyright} type="secondary">
+                    © {new Date().getFullYear()} {brand.name}.
+                </Typography.Text>
+                <Typography.Text className={styles.credit} type="secondary">
+                    Built by{" "}
+                    <a href="https://www.ashishranjan.net/" target="_blank" rel="noreferrer">
+                        Ashish Ranjan
+                    </a>
+                </Typography.Text>
+            </div>
         </div>
     </footer>
 );
