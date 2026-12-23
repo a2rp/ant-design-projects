@@ -1,0 +1,7 @@
+﻿.wrapper {
+    width: 100%;
+    max-width: var(--container-width);
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 32px var(--container-padding) 56px;
+}
