@@ -71,6 +71,10 @@
     margin-top: 24px;
 }
 
+.mobileProgress {
+    display: none;
+}
+
 @media (max-width: 720px) {
     .intro {
         margin-bottom: 20px;
@@ -79,10 +83,6 @@
 
     .card :global(.ant-card-body) {
         padding: 20px 16px;
-    }
-
-    .card :global(.ant-steps-item-title) {
-        font-size: 11px;
     }
 
     .stepHeading {
@@ -95,10 +95,20 @@
     }
 }
 
-@media (max-width: 480px) {
-    .card :global(.ant-steps-item-title) {
-        max-width: 72px;
-        white-space: normal;
-        line-height: 1.2;
+@media (max-width: 640px) {
+    .desktopProgress {
+        display: none;
+    }
+
+    .mobileProgress {
+        display: grid;
+        gap: 6px;
+        color: #68707c;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .stepHeading {
+        margin-top: 22px;
     }
 }

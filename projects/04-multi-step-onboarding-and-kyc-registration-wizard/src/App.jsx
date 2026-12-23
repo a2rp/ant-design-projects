@@ -5,8 +5,9 @@ import styles from "./App.module.css";
 
 const App = () => (
     <div className={styles.app}>
+        <a className={styles.skipLink} href="#main-content">Skip to main content</a>
         <BrandHeader />
-        <main className={styles.main} id="main-content">
+        <main className={styles.main} id="main-content" tabIndex="-1">
             <OnboardingWizard />
         </main>
         <PageFooter />

@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Alert, App as AntdApp, Button, Card, Form, Result, Steps, Typography } from "antd";
+import { Alert, App as AntdApp, Button, Card, Form, Progress, Result, Steps, Typography } from "antd";
 import wizardSteps from "../../data/wizardSteps.js";
 import PersonalDetailsStep from "../../components/wizard/PersonalDetailsStep/index.jsx";
 import AddressStep from "../../components/wizard/AddressStep/index.jsx";
@@ -14,6 +14,7 @@ const OnboardingWizard = () => {
     const [isComplete, setIsComplete] = useState(false);
     const [isAdvancing, setIsAdvancing] = useState(false);
     const step = wizardSteps[currentStep];
+    const progressPercent = Math.round(((currentStep + 1) / wizardSteps.length) * 100);
 
     const goForward = async () => {
         if (isAdvancing) return;
@@ -48,7 +49,13 @@ const OnboardingWizard = () => {
                 <Typography.Paragraph>Follow each step, then review the sample information before finishing.</Typography.Paragraph>
             </div>
             <Card className={styles.card}>
-                <Steps current={currentStep} items={wizardSteps.map(({ title }) => ({ title }))} />
+                <div className={styles.desktopProgress} role="group" aria-label="Registration progress">
+                    <Steps current={currentStep} items={wizardSteps.map(({ title }) => ({ title }))} />
+                </div>
+                <div className={styles.mobileProgress} aria-label={`Step ${currentStep + 1} of ${wizardSteps.length}: ${step.title}`}>
+                    <Progress percent={progressPercent} showInfo={false} aria-hidden="true" />
+                    <span>Step {currentStep + 1} of {wizardSteps.length} · {step.title}</span>
+                </div>
                 {isComplete ? (
                     <Result
                         status="success"
@@ -58,7 +65,7 @@ const OnboardingWizard = () => {
                     />
                 ) : (
                     <>
-                        <div className={styles.stepHeading} aria-live="polite">
+                        <div className={styles.stepHeading} aria-live="polite" aria-atomic="true">
                             <Typography.Title level={2}>{step.title}</Typography.Title>
                             <Typography.Paragraph>{step.description}</Typography.Paragraph>
                         </div>
