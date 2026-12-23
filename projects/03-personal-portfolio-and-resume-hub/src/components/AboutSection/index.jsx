@@ -10,7 +10,7 @@ const AboutSection = () => (
             <Col xs={24} md={10}>
                 <Badge.Ribbon text="About me" color="#bd4e2e">
                     <Card className={styles.profileCard} bordered>
-                        <Avatar className={styles.avatar} shape="square" size={88} src="/logo.png" alt="A2RP logo" />
+                        <Avatar className={styles.avatar} shape="square" size={88} src="/profile.png" alt="A2RP profile mark" />
                         <Typography.Title level={3} className={styles.name}>{profile.name}</Typography.Title>
                         <Typography.Text className={styles.role}>{profile.role}</Typography.Text>
                         <div className={styles.divider} />
