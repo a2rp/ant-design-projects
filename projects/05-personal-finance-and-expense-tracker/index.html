@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Personal Finance &amp; Expense Tracker | A2RP</title>
+
+        <meta name="description" content="Track sample income, expenses, and category budgets in a responsive Ant Design finance dashboard." />
+        <meta name="author" content="Ashish Ranjan" />
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#f5f6f8" />
+
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+        <!-- Initial Theme -->
+        <script>
+            (() => {
+                let theme = window.matchMedia("(prefers-color-scheme: dark)")
+                    .matches
+                    ? "dark"
+                    : "light";
+
+                try {
+                    const savedTheme = localStorage.getItem("finance-tracker-theme");
+
+                    if (savedTheme === "light" || savedTheme === "dark") {
+                        theme = savedTheme;
+                    }
+                } catch {
+                    // Storage may be unavailable.
+                }
+
+                document.documentElement.dataset.theme = theme;
+
+                document
+                    .querySelector('meta[name="theme-color"]')
+                    .setAttribute(
+                        "content",
+                        theme === "dark" ? "#111318" : "#f5f6f8",
+                    );
+            })();
+        </script>
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Personal Finance & Expense Tracker" />
+        <meta property="og:title" content="Personal Finance & Expense Tracker" />
+        <meta
+            property="og:description"
+            content="Track sample income, expenses, and category budgets in a responsive Ant Design finance dashboard."
+        />
+        <meta property="og:image" content="/preview.png" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Personal Finance & Expense Tracker" />
+        <meta
+            name="twitter:description"
+            content="Track sample income, expenses, and category budgets in a responsive Ant Design finance dashboard."
+        />
+        <meta name="twitter:image" content="/preview.png" />
+    </head>
+
+    <body>
+        <div id="root"></div>
+
+        <script type="module" src="/src/main.jsx"></script>
+    </body>
+</html>
