@@ -1,0 +1,132 @@
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(76px, 11vw, 142px) 0 clamp(88px, 12vw, 150px);
+}
+
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    top: 6%;
+    right: -26%;
+    width: min(68vw, 780px);
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    content: "";
+    opacity: 0.55;
+}
+
+.eyebrow {
+    margin-bottom: 20px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+}
+
+.statusDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.title {
+    max-width: 800px;
+    margin: 0 0 22px !important;
+    font-size: clamp(46px, 7.5vw, 88px) !important;
+    font-weight: 700 !important;
+    line-height: 1.04 !important;
+}
+
+.intro {
+    max-width: 660px;
+    margin-bottom: 30px !important;
+    color: var(--color-text-muted);
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.75;
+}
+
+.intro strong {
+    color: var(--color-text);
+}
+
+.buttons {
+    row-gap: 12px;
+}
+
+.brandPanel {
+    position: relative;
+    display: flex;
+    min-height: 350px;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(28px, 4vw, 46px);
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.orbit {
+    position: absolute;
+    top: -30%;
+    right: -18%;
+    width: 74%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+}
+
+.logo {
+    width: 88px;
+    height: 62px;
+    margin-bottom: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.brandTag {
+    margin-bottom: 13px;
+    border: 0;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+}
+
+.panelTitle {
+    margin-bottom: 8px;
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.panelText {
+    max-width: 260px;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+}
+
+.panelIndex {
+    position: absolute;
+    right: 28px;
+    bottom: 26px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+@media (max-width: 991px) {
+    .hero {
+        padding-top: 76px;
+    }
+
+    .brandPanel {
+        min-height: 300px;
+    }
+}
