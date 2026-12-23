@@ -12,45 +12,43 @@ const SpendingSummary = ({ transactions, categories, monthLabel }) => {
         const totals = calculateCategorySpend(transactions);
         return categories
             .filter(({ kind }) => kind !== "income")
-            .map((category) => ({
-                category: category.label,
-                amount: totals.get(category.id) ?? 0,
-            }))
+            .map((category) => ({ category: category.label, amount: totals.get(category.id) ?? 0 }))
             .filter(({ amount }) => amount > 0)
             .sort((a, b) => b.amount - a.amount);
     }, [categories, transactions]);
 
-    const chartConfig = useMemo(() => ({
+    const chartConfig = {
         data,
-        xField: "amount",
-        yField: "category",
+        xField: "category",
+        yField: "amount",
         colorField: "category",
+        theme: theme === "dark" ? "classicDark" : "classic",
+        scale: {
+            color: { range: ["#555b66", "#68707c", "#7b828e", "#8d949e", "#9fa5ae", "#b1b6bd", "#c2c6cc"] },
+        },
         legend: false,
         axis: {
-            x: { title: false, labelFormatter: (value) => formatCurrency(Number(value)) },
-            y: { title: false },
+            x: { title: false, labelFill: theme === "dark" ? "#c4c7ce" : "#50545b" },
+            y: {
+                title: false,
+                labelFill: theme === "dark" ? "#a1a1aa" : "#6b7280",
+                gridStroke: theme === "dark" ? "#303238" : "#e5e7eb",
+                labelFormatter: (value) => formatCurrency(Number(value)),
+            },
         },
-        tooltip: {
-            items: [{ channel: "y", valueFormatter: (value) => formatCurrency(Number(value)) }],
-        },
+        tooltip: { items: [{ channel: "y", valueFormatter: (value) => formatCurrency(Number(value)) }] },
         style: { radius: 5 },
         height: Math.max(210, data.length * 44),
         padding: [12, 24, 30, 118],
-    }), [data, theme]);
+    };
 
     return (
-        <Card
-            className={styles.card}
-            title="Spending by category"
-            extra={<Typography.Text type="secondary">{monthLabel}</Typography.Text>}
-        >
+        <Card className={styles.card} title="Spending by category" extra={<Typography.Text type="secondary">{monthLabel}</Typography.Text>}>
             {data.length ? (
                 <div className={styles.chart} role="img" aria-label={`Expense amounts grouped by category for ${monthLabel}`}>
                     <Bar {...chartConfig} />
                 </div>
-            ) : (
-                <Empty description="No sample expenses for this month yet." />
-            )}
+            ) : <Empty description="No sample expenses for this month yet." />}
         </Card>
     );
 };
