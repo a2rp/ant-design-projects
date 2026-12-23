@@ -4,6 +4,10 @@ Ledgerly is a responsive, multi-page finance dashboard built with React, Vite, a
 
 > **Demo data only:** all transactions and budgets are fictional. Changes live in page memory and reset when the browser is refreshed. This project has no backend, account connection, or financial-data storage.
 
+## Live demo
+
+Explore the deployed app at [05-personal-finance-and-expense-tra.vercel.app](https://05-personal-finance-and-expense-tra.vercel.app). Direct requests to the overview, transactions, budgets, and reports routes are configured to load the React application.
+
 ## Screenshots
 
 ### Overview
