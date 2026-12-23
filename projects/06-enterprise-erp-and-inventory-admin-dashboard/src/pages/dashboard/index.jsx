@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import { Column, Pie } from "@ant-design/charts";
 import PageHeader from "../../components/pageHeader";
 import { useErpData } from "../../context/ErpDataContext";
-import { formatCurrency, formatDate, getCategoryName } from "../../utils/formatters";
+import { formatCurrency, formatDate } from "../../utils/formatters";
 import { getInventoryMetrics, getOrderMetrics } from "../../utils/metrics";
 
 const statusColor = { Pending: "gold", Processing: "blue", Shipped: "cyan", Delivered: "green", Cancelled: "red" };

@@ -45,6 +45,7 @@ export function ErpDataProvider({ children }) {
     return <ErpDataContext.Provider value={value}>{children}</ErpDataContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useErpData() {
     const context = useContext(ErpDataContext);
     if (!context) throw new Error("useErpData must be used inside ErpDataProvider");

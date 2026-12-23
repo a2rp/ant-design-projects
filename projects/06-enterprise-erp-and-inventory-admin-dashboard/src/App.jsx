@@ -12,6 +12,7 @@ import {
 } from "@ant-design/icons";
 import ThemeToggle from "./components/themeToggle";
 import { config } from "./config";
+import { useTheme } from "./context/ThemeContext";
 import AppRoutes from "./AppRoutes";
 import styles from "./App.module.css";
 
@@ -35,11 +36,12 @@ const toMenuItems = (items) => items.map((item) => ({
 
 const App = () => {
     const { pathname } = useLocation();
+    const { mode } = useTheme();
     const menuItems = useMemo(() => toMenuItems(config.navigation), []);
     const selectedKey = config.routes.find((route) => route.path === pathname)?.path || "/";
     return (
         <Layout className={styles.wrapper}>
-            <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} theme="light">
+            <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} theme={mode}>
                 <NavLink to="/" className={styles.brand}>
                     <Avatar shape="square" src={config.assets.logo} size={38} />
                     <span>{config.website.name}</span>
