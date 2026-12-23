@@ -2,6 +2,7 @@
 import { Alert, Button, Card, Form, Steps, Typography } from "antd";
 import wizardSteps from "../../data/wizardSteps.js";
 import PersonalDetailsStep from "../../components/wizard/PersonalDetailsStep/index.jsx";
+import AddressStep from "../../components/wizard/AddressStep/index.jsx";
 import styles from "./styles.module.css";
 
 const OnboardingWizard = () => {
@@ -35,30 +36,23 @@ const OnboardingWizard = () => {
                     <Typography.Title level={2}>{isComplete ? "Demo complete" : step.title}</Typography.Title>
                     <Typography.Paragraph>{isComplete ? "Your sample registration has been completed in this browser only." : step.description}</Typography.Paragraph>
                 </div>
-                <Alert
-                    className={styles.demoAlert}
-                    type="info"
-                    showIcon
-                    message="Demo only: use fictional details. Files stay in your browser and are never uploaded or saved."
-                />
+                <Alert className={styles.demoAlert} type="info" showIcon message="Demo only: use fictional details. Files stay in your browser and are never uploaded or saved." />
 
                 {isComplete ? (
                     <div className={styles.placeholder} role="status">
                         <Typography.Title level={3}>You’ve reached the end of the sample flow.</Typography.Title>
-                        <Button type="primary" onClick={() => { form.resetFields(); setCurrentStep(0); setIsComplete(false); }}>
-                            Start another demo
-                        </Button>
+                        <Button type="primary" onClick={() => { form.resetFields(); setCurrentStep(0); setIsComplete(false); }}>Start another demo</Button>
                     </div>
                 ) : (
                     <Form form={form} layout="vertical" preserve className={styles.form}>
-                        {currentStep === 0 ? (
-                            <PersonalDetailsStep />
-                        ) : (
+                        {currentStep === 0 ? <PersonalDetailsStep /> : null}
+                        {currentStep === 1 ? <AddressStep /> : null}
+                        {currentStep >= 2 ? (
                             <div className={styles.placeholder}>
                                 <Typography.Title level={3}>{step.title}</Typography.Title>
                                 <Typography.Paragraph>Form fields for this step are being added.</Typography.Paragraph>
                             </div>
-                        )}
+                        ) : null}
                         <div className={styles.actions}>
                             <Button onClick={goBack} disabled={currentStep === 0}>Back</Button>
                             <Button type="primary" onClick={goForward}>
