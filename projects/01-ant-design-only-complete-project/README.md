@@ -47,6 +47,18 @@ npm run preview
 
 The production build targets ES2019 and does not generate source maps.
 
+## Screenshots
+
+These screenshots show the home page and representative lessons from the foundations, component, and theming sections. Select an image to view it at full size.
+
+| Home page | Foundation colors |
+| --- | --- |
+| [<img src="docs/screenshots/home.png" alt="Ant Design Showcase home page" width="420" />](docs/screenshots/home.png) | [<img src="docs/screenshots/foundations-colors.png" alt="Ant Design foundation colors lesson" width="420" />](docs/screenshots/foundations-colors.png) |
+
+| Interactive Button lesson | Runtime theme switching |
+| --- | --- |
+| [<img src="docs/screenshots/component-button.png" alt="Interactive Ant Design Button lesson" width="420" />](docs/screenshots/component-button.png) | [<img src="docs/screenshots/theming-runtime-theme-switching.png" alt="Runtime theme switching lesson" width="420" />](docs/screenshots/theming-runtime-theme-switching.png) |
+
 ## Project structure
 
 ```text
@@ -62,6 +74,7 @@ src/
   main.jsx
   theme.css
   index.css
+docs/screenshots/   Home, foundation, component, and theme examples
 ```
 
 Internal page navigation uses React Router. External links open official documentation and other reference sites. Component previews use local sample data and do not require a production API.
