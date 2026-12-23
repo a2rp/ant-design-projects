@@ -1,0 +1,84 @@
+.track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 54px;
+    height: 30px;
+    padding: 3px;
+    color: #4f5967;
+    background: #eef1f5;
+    border: 1px solid #9ba5b2;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.track:hover {
+    border-color: #1677ff;
+}
+
+.track:focus-visible {
+    outline: 3px solid rgb(22 119 255 / 35%);
+    outline-offset: 3px;
+}
+
+.icon {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    font-size: 13px;
+}
+
+.thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border: 1px solid #8793a1;
+    border-radius: 50%;
+    box-shadow:
+        0 2px 5px rgb(15 23 42 / 30%),
+        0 0 0 1px rgb(255 255 255 / 80%);
+    transition:
+        transform 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.dark {
+    color: #dce5f2;
+    background: #222832;
+    border-color: #778397;
+}
+
+.dark .icon {
+    right: auto;
+    left: 7px;
+}
+
+.dark .thumb {
+    transform: translateX(24px);
+    background: #303948;
+    border-color: #b5c0cf;
+    box-shadow:
+        0 2px 6px rgb(0 0 0 / 60%),
+        0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track,
+    .thumb {
+        transition: none;
+    }
+}
