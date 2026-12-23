@@ -1,4 +1,5 @@
 import { App, Button, Form, Input, Modal, Select, Typography } from "antd";
+import { useEffect } from "react";
 import styles from "./styles.module.css";
 
 const planOptions = [
@@ -10,6 +11,15 @@ const planOptions = [
 const DemoRequestModal = ({ open, onClose, planName }) => {
     const [form] = Form.useForm();
     const { message } = App.useApp();
+
+    useEffect(() => {
+        if (open) {
+            form.resetFields();
+            if (planName) {
+                form.setFieldValue("plan", planName);
+            }
+        }
+    }, [form, open, planName]);
 
     const handleClose = () => {
         form.resetFields();
@@ -43,7 +53,6 @@ const DemoRequestModal = ({ open, onClose, planName }) => {
             <Form
                 form={form}
                 layout="vertical"
-                initialValues={{ plan: planName }}
                 onFinish={handleSubmit}
                 className={styles.form}
             >
