@@ -1,0 +1,55 @@
+.card {
+    height: 100%;
+    border-color: #e7e9ee;
+    border-radius: 16px;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.card:hover {
+    border-color: #cbd4f5;
+    box-shadow: 0 14px 34px rgb(27 35 58 / 7%);
+    transform: translateY(-3px);
+}
+
+.card :global(.ant-card-body) {
+    padding: 24px;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    border: 1px solid #e0e5f7;
+    border-radius: 13px;
+    color: #3659d9;
+    background: #f5f7ff;
+    font-size: 19px;
+}
+
+.card h4 {
+    margin: 0 0 9px !important;
+    font-size: 17px !important;
+}
+
+.card p {
+    margin: 0 !important;
+    color: #626773;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
