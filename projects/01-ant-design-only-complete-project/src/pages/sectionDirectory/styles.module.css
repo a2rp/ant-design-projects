@@ -1,0 +1,53 @@
+.page {
+    width: min(100% - 2rem, 78rem);
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+
+    .heading {
+        max-width: 48rem;
+        margin-block: 2rem;
+
+        h1 {
+            margin-block: 1rem 0.5rem;
+            letter-spacing: -0.04em;
+        }
+
+        p {
+            color: var(--color-text-muted);
+        }
+    }
+
+    .search {
+        max-width: 32rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .card {
+        height: 100%;
+        border-color: var(--color-border);
+        background-color: var(--color-surface);
+
+        a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+
+            h4 {
+                margin-bottom: 0.5rem;
+            }
+
+            p {
+                min-height: 3rem;
+                margin-bottom: 1rem;
+                color: var(--color-text-muted);
+            }
+        }
+    }
+}
+
+@media (max-width: 36rem) {
+    .page {
+        width: min(100% - 1rem, 78rem);
+        padding-inline: 0.5rem;
+    }
+}
