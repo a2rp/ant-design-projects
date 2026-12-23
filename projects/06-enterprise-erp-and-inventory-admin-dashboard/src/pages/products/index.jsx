@@ -6,6 +6,7 @@ import PageHeader from "../../components/pageHeader";
 import { useErpData } from "../../context/ErpDataContext";
 import { formatCurrency, getCategoryName, getSupplierName, getWarehouseName, getStockStatus } from "../../utils/formatters";
 import ProductDrawer from "../../components/productDrawer";
+import StockAdjustmentDrawer from "../../components/stockAdjustmentDrawer";
 
 const stockColors = { "In stock": "green", "Low stock": "gold", "Out of stock": "red" };
 
@@ -15,6 +16,7 @@ export default function ProductsPage() {
     const [selectedRowKeys, setSelectedRowKeys] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [editingProduct, setEditingProduct] = useState(null);
+    const [adjustingIds, setAdjustingIds] = useState(null);
     const rows = useMemo(() => products.filter((product) => `${product.id} ${product.name} ${product.sku}`.toLowerCase().includes(search.toLowerCase())), [products, search]);
 
     const columns = [
@@ -35,12 +37,13 @@ export default function ProductsPage() {
                 <Space direction="vertical" size="middle" style={{ width: "100%" }}>
                     <Space wrap style={{ justifyContent: "space-between", width: "100%" }}>
                         <Input allowClear prefix={<SearchOutlined />} placeholder="Search product, ID, or SKU" value={search} onChange={(event) => setSearch(event.target.value)} style={{ width: 320, maxWidth: "100%" }} />
-                        {selectedRowKeys.length > 0 && <Typography.Text>{selectedRowKeys.length} selected · bulk actions will be available with stock tools</Typography.Text>}
+                        {selectedRowKeys.length > 0 && <Space><Typography.Text>{selectedRowKeys.length} selected</Typography.Text><Button onClick={() => setAdjustingIds(selectedRowKeys)}>Adjust stock</Button></Space>}
                     </Space>
-                    <Table rowKey="id" size="middle" scroll={{ x: 1180 }} dataSource={rows} columns={columns} rowSelection={{ selectedRowKeys, onChange: setSelectedRowKeys }} expandable={{ expandedRowRender: (product) => <Space wrap><span>SKU: <strong>{product.sku}</strong></span><span>Supplier: <strong>{getSupplierName(suppliers, product.supplierId)}</strong></span><span>Warehouse: <strong>{getWarehouseName(warehouses, product.warehouseId)}</strong></span><span>Reorder threshold: <strong>{product.reorderLevel}</strong></span></Space> }} pagination={{ pageSize: 8, showSizeChanger: true, showTotal: (total) => `${total} products` }} />
+                    <Table rowKey="id" size="middle" scroll={{ x: 1180 }} dataSource={rows} columns={columns} rowSelection={{ selectedRowKeys, onChange: setSelectedRowKeys }} expandable={{ expandedRowRender: (product) => <Space wrap><span>SKU: <strong>{product.sku}</strong></span><span>Supplier: <strong>{getSupplierName(suppliers, product.supplierId)}</strong></span><span>Warehouse: <strong>{getWarehouseName(warehouses, product.warehouseId)}</strong></span><span>Reorder threshold: <strong>{product.reorderLevel}</strong></span><Button type="link" onClick={() => setAdjustingIds([product.id])}>Adjust stock</Button></Space> }} pagination={{ pageSize: 8, showSizeChanger: true, showTotal: (total) => `${total} products` }} />
                 </Space>
             </Card>
             <ProductDrawer open={drawerOpen} product={editingProduct} onClose={() => setDrawerOpen(false)} />
+            <StockAdjustmentDrawer open={Boolean(adjustingIds)} productIds={adjustingIds || []} onClose={() => { setAdjustingIds(null); setSelectedRowKeys([]); }} />
         </>
     );
 }
