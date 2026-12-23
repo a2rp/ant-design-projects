@@ -23,7 +23,7 @@ A multi-route Ant Design reference and showcase with foundations, theming, pract
 - **Live site:** [01-ant-design-only-complete-project.vercel.app](https://01-ant-design-only-complete-project.vercel.app)
 - **Project README:** [Read setup and coverage](projects/01-ant-design-only-complete-project/README.md)
 
-![Ant Design Only Complete Project homepage](projects/01-ant-design-only-complete-project/docs/screenshots/home.png)
+![Ant Design Only Complete Project homepage](projects/01-ant-design-only-complete-project/screenshot.png)
 
 ### 02 - SaaS Product Landing and Pricing
 
@@ -33,7 +33,7 @@ A responsive, single-page Taskflow SaaS marketing demo with feature sections, mo
 - **Live site:** [02-saas-product-landing-and-pricing.vercel.app](https://02-saas-product-landing-and-pricing.vercel.app)
 - **Project README:** [Read setup and features](projects/02-saas-product-landing-and-pricing/README.md)
 
-![Taskflow SaaS landing page](projects/02-saas-product-landing-and-pricing/docs/screenshots/home.png)
+![Taskflow SaaS landing page](projects/02-saas-product-landing-and-pricing/screenshot.png)
 
 ### 03 - Personal Portfolio and Resume Hub
 
@@ -44,7 +44,7 @@ A responsive, single-page portfolio for Ashish Ranjan, with a filterable project
 - **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/03-personal-portfolio-and-resume-hub)
 - **Project README:** [Read setup and features](projects/03-personal-portfolio-and-resume-hub/README.md)
 
-![Full-page Personal Portfolio and Resume Hub preview](projects/03-personal-portfolio-and-resume-hub/docs/screenshots/full-page.png)
+![Full-page Personal Portfolio and Resume Hub preview](projects/03-personal-portfolio-and-resume-hub/screenshot.png)
 
 ### 04 - Multi-Step Onboarding and KYC Registration Wizard
 
@@ -54,7 +54,7 @@ A responsive, single-page onboarding demo with four validated steps for fictiona
 - **Live deployment:** [04-multi-step-onboarding-and-kyc-re.vercel.app](https://04-multi-step-onboarding-and-kyc-re.vercel.app) (Vercel sign-in currently required)
 - **Project README:** [Read setup and coverage](projects/04-multi-step-onboarding-and-kyc-registration-wizard/README.md)
 
-![Multi-step onboarding wizard](projects/04-multi-step-onboarding-and-kyc-registration-wizard/docs/screenshots/wizard.png)
+![Multi-step onboarding wizard](projects/04-multi-step-onboarding-and-kyc-registration-wizard/screenshot.png)
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
