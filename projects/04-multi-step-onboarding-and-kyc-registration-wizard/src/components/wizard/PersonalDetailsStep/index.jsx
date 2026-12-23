@@ -1,4 +1,4 @@
-﻿import { Checkbox, DatePicker, Form, Input, InputNumber, Select } from "antd";
+﻿import { Checkbox, DatePicker, Form, Input, InputNumber, Select, Space, Typography } from "antd";
 import { emailRules, phoneRule, requiredRule } from "../../../utils/validationRules.js";
 import styles from "./styles.module.css";
 
@@ -31,8 +31,13 @@ const PersonalDetailsStep = () => (
                 ]}
             />
         </Form.Item>
-        <Form.Item label="Approx. monthly income (optional)" name="monthlyIncome" extra="Sample amount only; no currency conversion is performed.">
-            <InputNumber className={styles.fullWidth} min={0} max={100000000} precision={0} placeholder="e.g. 5000" addonAfter="USD" />
+        <Form.Item label="Approx. monthly income (optional)" extra="Sample amount only; no currency conversion is performed.">
+            <Space.Compact className={styles.incomeField}>
+                <Form.Item name="monthlyIncome" noStyle>
+                    <InputNumber className={styles.incomeNumber} min={0} max={100000000} precision={0} placeholder="e.g. 5000" />
+                </Form.Item>
+                <Typography.Text className={styles.currency}>USD</Typography.Text>
+            </Space.Compact>
         </Form.Item>
         <Form.Item name="termsAccepted" valuePropName="checked" rules={[{ validator: (_, value) => value ? Promise.resolve() : Promise.reject(new Error("Please confirm to continue.")) }]} className={styles.consent}>
             <Checkbox>I’m using fictional information for this demonstration.</Checkbox>

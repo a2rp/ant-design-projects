@@ -69,7 +69,7 @@ const OnboardingWizard = () => {
                             <Typography.Title level={2}>{step.title}</Typography.Title>
                             <Typography.Paragraph>{step.description}</Typography.Paragraph>
                         </div>
-                        <Alert className={styles.demoAlert} type="info" showIcon message="Demo only: use fictional details. Files stay in your browser and are never uploaded or saved." />
+                        <Alert className={styles.demoAlert} type="info" showIcon title="Demo only: use fictional details. Files stay in your browser and are never uploaded or saved." />
                         <Form form={form} layout="vertical" preserve className={styles.form}>
                             {currentStep === 0 ? <PersonalDetailsStep /> : null}
                             {currentStep === 1 ? <AddressStep /> : null}
@@ -90,3 +90,4 @@ const OnboardingWizard = () => {
 };
 
 export default OnboardingWizard;
+
