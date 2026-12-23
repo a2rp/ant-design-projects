@@ -50,6 +50,23 @@ npm run build
 npm run preview
 ```
 
+## Screenshots and image assets
+
+### Landing page
+
+[<img src="docs/screenshots/home.png" alt="Taskflow landing page with the product hero, workspace preview, and feature introduction" width="840" />](docs/screenshots/home.png)
+
+### Public image assets
+
+| Asset | Preview |
+| --- | --- |
+| `public/favicon.ico` | [<img src="public/favicon.ico" alt="Taskflow site favicon" width="40" />](public/favicon.ico) |
+| `public/logo.png` | [<img src="public/logo.png" alt="Taskflow header logo asset" width="64" />](public/logo.png) |
+| `public/preview.png` | [<img src="public/preview.png" alt="Social sharing preview image configured for the project" width="320" />](public/preview.png) |
+| `public/profile.png` | [<img src="public/profile.png" alt="Profile image asset included with the project" width="160" />](public/profile.png) |
+
+The profile image is included in `public/` but is not currently used by the landing page.
+
 ## Project structure
 
 ```text
