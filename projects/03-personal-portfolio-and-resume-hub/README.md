@@ -74,6 +74,7 @@ public/
 
 ## Links
 
+- Live site: [03-personal-portfolio-and-resume-hu.vercel.app](https://03-personal-portfolio-and-resume-hu.vercel.app)
 - Email: [ash.ranjan09@gmail.com](mailto:ash.ranjan09@gmail.com)
 - Portfolio: [ashishranjan.net](https://www.ashishranjan.net/)
 - GitHub: [a2rp](https://github.com/a2rp)

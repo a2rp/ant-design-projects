@@ -40,6 +40,7 @@ A responsive, single-page Taskflow SaaS marketing demo with feature sections, mo
 A responsive, single-page portfolio for Ashish Ranjan, with a filterable project collection, skills, project journey, light and dark themes, resume links, and a validated email-draft contact form.
 
 - **Project directory:** `projects/03-personal-portfolio-and-resume-hub`
+- **Live site:** [03-personal-portfolio-and-resume-hu.vercel.app](https://03-personal-portfolio-and-resume-hu.vercel.app)
 - **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/03-personal-portfolio-and-resume-hub)
 - **Project README:** [Read setup and features](projects/03-personal-portfolio-and-resume-hub/README.md)
 
