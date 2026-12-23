@@ -37,3 +37,14 @@
         padding-top: 22px;
     }
 }
+
+.filters {
+    justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+    .filters {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}

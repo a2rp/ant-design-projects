@@ -1,5 +1,6 @@
 ﻿import { useMemo, useState } from "react";
-import { Alert, Card, Col, DatePicker, Empty, Flex, Progress, Row, Space, Typography } from "antd";
+import dayjs from "dayjs";
+import { Alert, Card, Col, DatePicker, Empty, Flex, Progress, Row, Segmented, Space, Typography } from "antd";
 import { Column } from "@ant-design/charts";
 
 import SummaryCard from "../../components/summaryCard";
@@ -10,7 +11,21 @@ import styles from "./styles.module.css";
 
 const Reports = () => {
     const { transactions } = useFinance();
-    const [dateRange, setDateRange] = useState(null);
+    const [period, setPeriod] = useState("6m");
+    const [dateRange, setDateRange] = useState(() => {
+        const end = dayjs().endOf("day");
+        return [end.subtract(5, "month").startOf("month"), end];
+    });
+    const applyPreset = (value) => {
+        setPeriod(value);
+        const end = dayjs().endOf("day");
+        const start = value === "30d"
+            ? end.subtract(29, "day").startOf("day")
+            : value === "90d"
+                ? end.subtract(89, "day").startOf("day")
+                : end.subtract(5, "month").startOf("month");
+        setDateRange([start, end]);
+    };
     const startDate = dateRange?.[0]?.format("YYYY-MM-DD");
     const endDate = dateRange?.[1]?.format("YYYY-MM-DD");
     const reportTransactions = useMemo(() => filterTransactions(transactions, { startDate, endDate }), [endDate, startDate, transactions]);
@@ -52,7 +67,10 @@ const Reports = () => {
                     <Typography.Title level={1}>Reports</Typography.Title>
                     <Typography.Paragraph type="secondary">A simple view of sample cash flow and where expenses go.</Typography.Paragraph>
                 </div>
-                <DatePicker.RangePicker aria-label="Choose report date range" value={dateRange} onChange={setDateRange} />
+                <Space wrap size={[10, 10]} className={styles.filters}>
+                    <Segmented aria-label="Report date preset" value={period} options={[{ label: "30 days", value: "30d" }, { label: "90 days", value: "90d" }, { label: "6 months", value: "6m" }]} onChange={applyPreset} />
+                    <DatePicker.RangePicker aria-label="Choose custom report date range" value={period === "custom" ? dateRange : null} onChange={(dates) => { setPeriod("custom"); setDateRange(dates); }} />
+                </Space>
             </Flex>
             <Alert type="info" showIcon message={demoNotice} />
 
