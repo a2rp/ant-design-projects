@@ -1,0 +1,104 @@
+﻿.wizard {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+}
+
+.intro {
+    max-width: 660px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #3157d5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.intro h1 {
+    margin: 10px 0 8px;
+    letter-spacing: -0.04em;
+}
+
+.intro p,
+.stepHeading p {
+    color: #68707c;
+}
+
+.card {
+    box-shadow: 0 16px 44px rgb(27 39 61 / 7%);
+}
+
+.stepHeading {
+    margin: 36px 0 18px;
+}
+
+.stepHeading h2 {
+    margin-bottom: 5px;
+}
+
+.demoAlert {
+    margin-bottom: 24px;
+}
+
+.form {
+    margin-top: 28px;
+}
+
+.placeholder {
+    min-height: 220px;
+    padding: 28px;
+    border: 1px dashed #cfd5de;
+    border-radius: 12px;
+    background: #fafbfc;
+}
+
+.placeholder h3 {
+    margin-top: 0;
+}
+
+.placeholder p {
+    color: #68707c;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+    .intro {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .card :global(.ant-card-body) {
+        padding: 20px 16px;
+    }
+
+    .card :global(.ant-steps-item-title) {
+        font-size: 11px;
+    }
+
+    .stepHeading {
+        margin-top: 28px;
+    }
+
+    .placeholder {
+        min-height: 180px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card :global(.ant-steps-item-title) {
+        max-width: 72px;
+        white-space: normal;
+        line-height: 1.2;
+    }
+}
