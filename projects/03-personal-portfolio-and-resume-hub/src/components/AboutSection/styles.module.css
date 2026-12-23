@@ -1,0 +1,87 @@
+.section {
+    padding: clamp(64px, 9vw, 112px) 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.profileCard {
+    overflow: hidden;
+    border-color: var(--color-border);
+    border-radius: 22px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.profileCard :global(.ant-card-body) {
+    padding: clamp(26px, 4vw, 40px);
+}
+
+.avatar {
+    margin-bottom: 25px;
+    border: 1px solid var(--color-border);
+    background: #090909;
+}
+
+.name {
+    margin: 0 0 5px !important;
+    font-size: 25px !important;
+}
+
+.role {
+    color: var(--color-text-muted);
+}
+
+.divider {
+    height: 1px;
+    margin: 26px 0;
+    background: var(--color-border);
+}
+
+.focusLabel {
+    margin-bottom: 7px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.focus {
+    margin-bottom: 22px;
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.resumeButton {
+    width: 100%;
+    justify-content: center;
+}
+
+.copy {
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.copy p + p {
+    margin-top: 14px;
+}
+
+.tags {
+    margin: 11px 0 16px;
+}
+
+.tags :global(.ant-tag) {
+    margin-inline-end: 0;
+    padding: 5px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.workLink {
+    padding-inline: 0;
+    color: var(--color-primary-strong);
+    font-weight: 700;
+}
