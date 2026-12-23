@@ -1,0 +1,107 @@
+:root {
+    color-scheme: light;
+
+    /* Colors */
+    --color-primary: #1677ff;
+    --color-secondary: #475467;
+    --color-background: #ffffff;
+    --color-surface: #f5f5f5;
+    --color-text: #1f2937;
+    --color-text-muted: #667085;
+    --color-border: #e5e7eb;
+    --color-on-primary: #ffffff;
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    /* Typography */
+    --font-family: Arial, Helvetica, sans-serif;
+    --font-size: 16px;
+    --line-height: 1.6;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 30px;
+    --font-size-4xl: 36px;
+    --font-size-5xl: 48px;
+
+    --font-size-heading: clamp(28px, 4vw, 48px);
+    --font-size-title: clamp(24px, 3vw, 36px);
+    --font-size-subtitle: clamp(18px, 2vw, 24px);
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Spacing */
+    --spacing-0: 0;
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-8: 32px;
+    --spacing-10: 40px;
+    --spacing-12: 48px;
+    --spacing-16: 64px;
+    --spacing-20: 80px;
+    --spacing-24: 96px;
+
+    /* Layout */
+    --container-width: 1280px;
+    --container-padding: clamp(16px, 3vw, 24px);
+    --header-height: 72px;
+    --section-padding: clamp(32px, 6vw, 80px);
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px #0000000a;
+    --shadow-md: 0 4px 16px #00000014;
+    --shadow-lg: 0 8px 32px #0000001a;
+
+    --hover-shadow-sm: var(--shadow-sm);
+    --hover-shadow-md: var(--shadow-md);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* Z-index */
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+}
+
+/* Dark Theme */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #69b1ff;
+    --color-secondary: #d0d5dd;
+    --color-background: #141414;
+    --color-surface: #1f1f1f;
+    --color-text: #f0f0f0;
+    --color-text-muted: #b3b3b3;
+    --color-border: #424242;
+    --color-on-primary: #001529;
+
+    --shadow-sm: 0 2px 8px #00000040;
+    --shadow-md: 0 4px 16px #00000060;
+    --shadow-lg: 0 8px 32px #00000080;
+
+    --hover-shadow-sm: var(--shadow-sm), 0 0 8px #ffffff0d;
+
+    --hover-shadow-md: var(--shadow-md), 0 0 16px #ffffff14;
+}

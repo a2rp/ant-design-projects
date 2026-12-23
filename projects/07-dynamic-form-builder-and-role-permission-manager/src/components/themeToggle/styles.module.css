@@ -1,0 +1,4 @@
+.wrapper {
+    flex-shrink: 0;
+    min-width: 48px;
+}
