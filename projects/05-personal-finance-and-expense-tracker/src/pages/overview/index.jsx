@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 
 import { categories, demoNotice, sampleBudgets, sampleTransactions } from "../../data/financeData";
 import SummaryCard from "../../components/summaryCard";
+import SpendingSummary from "../../components/spendingSummary";
 import { calculateCategorySpend, formatCurrency, formatDate, getCurrentMonthKey, getMonthKey, summarizeTransactions } from "../../utils/finance";
 import styles from "./styles.module.css";
 
@@ -24,6 +25,7 @@ const Overview = () => {
     const monthTransactions = useMemo(() => sampleTransactions.filter((item) => getMonthKey(item.date) === month), [month]);
     const summary = useMemo(() => summarizeTransactions(monthTransactions), [monthTransactions]);
     const categorySpend = useMemo(() => calculateCategorySpend(monthTransactions), [monthTransactions]);
+    const monthLabel = monthOptions.find((option) => option.value === month)?.label ?? month;
     const totalBudget = sampleBudgets.reduce((total, item) => total + item.monthlyLimit, 0);
     const budgetLeft = totalBudget - summary.expenses;
     const recentTransactions = [...monthTransactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
@@ -91,6 +93,8 @@ const Overview = () => {
                     </Card>
                 </Col>
             </Row>
+
+            <SpendingSummary transactions={monthTransactions} categories={categories} monthLabel={monthLabel} />
 
             <Card className={styles.nextStep}>
                 <div>
