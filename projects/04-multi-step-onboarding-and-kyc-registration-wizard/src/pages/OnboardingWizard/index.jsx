@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Alert, Button, Card, Form, Result, Steps, Typography } from "antd";
+import { Alert, App as AntdApp, Button, Card, Form, Result, Steps, Typography } from "antd";
 import wizardSteps from "../../data/wizardSteps.js";
 import PersonalDetailsStep from "../../components/wizard/PersonalDetailsStep/index.jsx";
 import AddressStep from "../../components/wizard/AddressStep/index.jsx";
@@ -9,17 +9,27 @@ import styles from "./styles.module.css";
 
 const OnboardingWizard = () => {
     const [form] = Form.useForm();
+    const { message } = AntdApp.useApp();
     const [currentStep, setCurrentStep] = useState(0);
     const [isComplete, setIsComplete] = useState(false);
+    const [isAdvancing, setIsAdvancing] = useState(false);
     const step = wizardSteps[currentStep];
 
     const goForward = async () => {
-        await form.validateFields(step.fields);
-        if (currentStep === wizardSteps.length - 1) {
-            setIsComplete(true);
-            return;
+        if (isAdvancing) return;
+        setIsAdvancing(true);
+        try {
+            await form.validateFields(step.fields);
+            if (currentStep === wizardSteps.length - 1) {
+                setIsComplete(true);
+                return;
+            }
+            setCurrentStep((value) => value + 1);
+        } catch {
+            message.error("Please correct the fields marked above to continue.");
+        } finally {
+            setIsAdvancing(false);
         }
-        setCurrentStep((value) => value + 1);
     };
 
     const goBack = () => setCurrentStep((value) => Math.max(0, value - 1));
@@ -59,8 +69,8 @@ const OnboardingWizard = () => {
                             {currentStep === 2 ? <DocumentUploadStep /> : null}
                             {currentStep === 3 ? <ReviewStep form={form} onEdit={editStep} /> : null}
                             <div className={styles.actions}>
-                                <Button onClick={goBack} disabled={currentStep === 0}>Back</Button>
-                                <Button type="primary" onClick={goForward}>
+                                <Button onClick={goBack} disabled={currentStep === 0 || isAdvancing}>Back</Button>
+                                <Button type="primary" onClick={goForward} loading={isAdvancing}>
                                     {currentStep === wizardSteps.length - 1 ? "Complete demo" : currentStep === wizardSteps.length - 2 ? "Review details" : "Continue"}
                                 </Button>
                             </div>
