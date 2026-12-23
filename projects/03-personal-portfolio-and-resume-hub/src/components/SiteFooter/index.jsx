@@ -19,6 +19,8 @@ const icons = {
     facebook: FacebookOutlined,
 };
 
+const portfolioUrl = profile.links.find(({ id }) => id === "website")?.url;
+
 const SiteFooter = () => (
     <footer className={styles.footer}>
         <div className={styles.inner}>
@@ -48,6 +50,12 @@ const SiteFooter = () => (
             <a className={styles.backToTop} href="#home">
                 Back to top ↑
             </a>
+            <Typography.Text className={styles.credit}>
+                Built by{" "}
+                <a href={portfolioUrl} target="_blank" rel="noreferrer">
+                    {profile.name}
+                </a>
+            </Typography.Text>
         </div>
     </footer>
 );

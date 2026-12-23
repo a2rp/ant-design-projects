@@ -51,6 +51,19 @@
     font-weight: 600;
 }
 
+.credit {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.credit a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 @media (max-width: 700px) {
     .inner {
         width: min(100% - 36px, 1180px);
@@ -61,6 +74,10 @@
     }
 
     .copyright {
+        flex-basis: 100%;
+    }
+
+    .credit {
         flex-basis: 100%;
     }
 }
