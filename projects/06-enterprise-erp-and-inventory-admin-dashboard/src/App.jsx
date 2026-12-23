@@ -35,12 +35,34 @@ const toMenuItems = (items) => items.map((item) => ({
     children: item.children ? toMenuItems(item.children) : undefined,
 }));
 
+const getNavigationPaths = (items) => items.flatMap((item) => [
+    ...(item.path ? [item.path] : []),
+    ...(item.children ? getNavigationPaths(item.children) : []),
+]);
+
+const getOpenKeysForSelection = (items, selectedKey) => {
+    for (const item of items) {
+        if (!item.children) continue;
+
+        if (item.children.some((child) => child.path === selectedKey
+            || (child.children && getOpenKeysForSelection(child.children, selectedKey).length > 0))) {
+            return [item.path || item.label, ...getOpenKeysForSelection(item.children, selectedKey)];
+        }
+    }
+
+    return [];
+};
+
 const App = () => {
     const { pathname } = useLocation();
     const { mode } = useTheme();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menuItems = useMemo(() => toMenuItems(config.navigation), []);
-    const selectedKey = config.routes.find((route) => route.path === pathname)?.path || "/";
+    const navigationPaths = useMemo(() => getNavigationPaths(config.navigation), []);
+    const selectedKey = navigationPaths
+        .filter((path) => pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)))
+        .sort((a, b) => b.length - a.length)[0] || "/";
+    const openKeys = getOpenKeysForSelection(config.navigation, selectedKey);
     return (
         <Layout className={styles.wrapper}>
             <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} trigger={null} theme={mode}>
@@ -49,7 +71,7 @@ const App = () => {
                     <span>{config.website.name}</span>
                 </NavLink>
                 <Typography.Text className={styles.navLabel}>WORKSPACE</Typography.Text>
-                <Menu mode="inline" selectedKeys={[selectedKey]} items={menuItems} />
+                <Menu mode="inline" selectedKeys={[selectedKey]} defaultOpenKeys={openKeys} items={menuItems} />
                 <div className={styles.siderFoot}>Northstar Operations · Demo</div>
             </Layout.Sider>
             <Layout className={styles.mainLayout}>
@@ -82,6 +104,7 @@ const App = () => {
                 <Menu
                     mode="inline"
                     selectedKeys={[selectedKey]}
+                    defaultOpenKeys={openKeys}
                     items={menuItems}
                     onClick={() => setMobileMenuOpen(false)}
                 />
