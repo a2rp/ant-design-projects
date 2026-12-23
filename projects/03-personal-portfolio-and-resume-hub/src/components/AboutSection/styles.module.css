@@ -21,6 +21,11 @@
     background: #090909;
 }
 
+.avatar :global(img) {
+    padding: 6px;
+    object-fit: contain !important;
+}
+
 .name {
     margin: 0 0 5px !important;
     font-size: 25px !important;
