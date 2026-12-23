@@ -1,70 +1,63 @@
+const routePlaceholder = () => import("./pages/comingSoon");
+
 const navigation = [
-    {
-        path: "/",
-        label: "Home",
-        load: () => import("./pages/home"),
-    },
-    {
-        path: "/about",
-        label: "About",
-        load: () => import("./pages/about"),
-    },
-    {
-        path: "/services",
-        label: "Services",
-        load: () => import("./pages/services"),
-
-        children: [
-            {
-                path: "/services/web-development",
-                label: "Web Development",
-                load: () => import("./pages/serviceDetails"),
-
-                children: [
-                    {
-                        path: "/services/web-development/frontend",
-                        label: "Frontend",
-                        load: () => import("./pages/serviceDetails"),
-
-                        children: [
-                            {
-                                path: "/services/web-development/frontend/react",
-                                label: "React",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                            {
-                                path: "/services/web-development/frontend/css",
-                                label: "CSS",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                        ],
-                    },
-                    {
-                        path: "/services/web-development/backend",
-                        label: "Backend",
-                        load: () => import("./pages/serviceDetails"),
-                    },
-                ],
-            },
-            {
-                path: "/services/mobile-development",
-                label: "Mobile Development",
-                load: () => import("./pages/serviceDetails"),
-            },
-        ],
-    },
-    {
-        path: "/contact",
-        label: "Contact",
-        load: () => import("./pages/contact"),
-    },
+    { path: "/", label: "Overview", icon: "overview" },
+    { path: "/forms", label: "Forms", icon: "forms" },
+    { path: "/roles", label: "Roles", icon: "roles" },
+    { path: "/permissions", label: "Permissions", icon: "permissions" },
+    { path: "/settings", label: "Settings", icon: "settings" },
 ];
 
-const flattenRoutes = (items) =>
-    items.flatMap(({ children = [], ...item }) => [
-        ...(item.path && item.load ? [item] : []),
-        ...flattenRoutes(children),
-    ]);
+const routes = [
+    {
+        path: "/",
+        label: "Overview",
+        description: "A summary of form activity, roles, and access assignments.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/forms",
+        label: "Forms",
+        description: "Browse and manage reusable form templates.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/forms/new",
+        label: "Create form",
+        description: "Create a form and build its fields.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/forms/:formId",
+        label: "Edit form",
+        description: "Edit and preview a saved form template.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/roles",
+        label: "Roles",
+        description: "Manage role names, descriptions, and members.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/roles/:roleId",
+        label: "Role details",
+        description: "Review role details and assigned access.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/permissions",
+        label: "Permissions",
+        description: "Browse permission groups and assign access to roles.",
+        load: routePlaceholder,
+    },
+    {
+        path: "/settings",
+        label: "Settings",
+        description: "Manage appearance and restore demo data.",
+        load: routePlaceholder,
+    },
+];
 
 export const config = {
     website: {
@@ -103,10 +96,9 @@ export const config = {
 
     navigation,
 
-    routes: flattenRoutes(navigation),
+    routes,
 
     settings: {
         goTopThreshold: 300,
-        headerScrollThreshold: 72,
     },
 };

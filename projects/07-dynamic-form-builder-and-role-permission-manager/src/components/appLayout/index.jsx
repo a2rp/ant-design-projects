@@ -16,49 +16,25 @@ import styles from "./styles.module.css";
 
 const { Header, Sider, Content, Footer } = Layout;
 
-const navigation = [
-    {
-        key: "overview",
-        path: "/",
-        label: "Overview",
-        icon: <AppstoreOutlined />,
-    },
-    {
-        key: "forms",
-        path: "/forms",
-        label: "Forms",
-        icon: <FileTextOutlined />,
-    },
-    {
-        key: "roles",
-        path: "/roles",
-        label: "Roles",
-        icon: <TeamOutlined />,
-    },
-    {
-        key: "permissions",
-        path: "/permissions",
-        label: "Permissions",
-        icon: <SafetyCertificateOutlined />,
-    },
-    {
-        key: "settings",
-        path: "/settings",
-        label: "Settings",
-        icon: <SettingOutlined />,
-    },
-];
+const icons = {
+    overview: <AppstoreOutlined />,
+    forms: <FileTextOutlined />,
+    roles: <TeamOutlined />,
+    permissions: <SafetyCertificateOutlined />,
+    settings: <SettingOutlined />,
+};
 
 const getActiveKey = (pathname) => {
     if (pathname === "/") return "overview";
-    return navigation.find(({ path }) => path !== "/" && pathname.startsWith(path))
-        ?.key;
+    return config.navigation.find(
+        ({ path }) => path !== "/" && pathname.startsWith(path),
+    )?.path;
 };
 
 const getMenuItems = () =>
-    navigation.map(({ key, path, label, icon }) => ({
-        key,
-        icon,
+    config.navigation.map(({ path, label, icon }) => ({
+        key: path,
+        icon: icons[icon],
         label: (
             <NavLink to={path} end={path === "/"}>
                 {label}
@@ -79,7 +55,7 @@ const NavigationMenu = ({ selectedKey, onNavigate }) => (
 const AppLayout = ({ children }) => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const { pathname } = useLocation();
-    const activeKey = getActiveKey(pathname);
+    const activePath = getActiveKey(pathname);
 
     return (
         <Layout className={styles.root}>
@@ -105,7 +81,7 @@ const AppLayout = ({ children }) => {
                 <Typography.Text className={styles.sectionLabel}>
                     WORKSPACE
                 </Typography.Text>
-                <NavigationMenu selectedKey={activeKey} />
+                <NavigationMenu selectedKey={activePath} />
             </Sider>
 
             <Layout className={styles.mainLayout}>
@@ -163,7 +139,7 @@ const AppLayout = ({ children }) => {
                 className={styles.mobileDrawer}
             >
                 <NavigationMenu
-                    selectedKey={activeKey}
+                    selectedKey={activePath}
                     onNavigate={() => setMobileOpen(false)}
                 />
             </Drawer>
