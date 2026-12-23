@@ -7,20 +7,5 @@ export default defineConfig({
     build: {
         target: "es2019",
         sourcemap: false,
-        rolldownOptions: {
-            output: {
-                codeSplitting: {
-                    groups: [
-                        {
-                            name: "vendor",
-                            test: /[\\/]node_modules[\\/]/,
-                            minSize: 20000,
-                            maxSize: 450000,
-                            priority: 1,
-                        },
-                    ],
-                },
-            },
-        },
     },
 });
