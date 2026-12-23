@@ -1,0 +1,26 @@
+.intro {
+    margin-block: 18px 22px;
+}
+
+.intro p {
+    margin-bottom: 8px !important;
+    color: #454953;
+    line-height: 1.65;
+}
+
+.intro span {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form {
+    margin-top: 4px;
+}
+
+.form :global(.ant-form-item) {
+    margin-bottom: 18px;
+}
+
+.form button {
+    margin-top: 4px;
+}
