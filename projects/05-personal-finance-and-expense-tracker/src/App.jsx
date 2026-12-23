@@ -1,4 +1,4 @@
-﻿import { createContext, useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { App as AntDesignApp, ConfigProvider } from "antd";
 
 import Header from "./components/header";
@@ -8,10 +8,11 @@ import GoTop from "./components/goTop";
 import DocumentTitle from "./components/documentTitle";
 import AppRoutes from "./AppRoutes";
 import { createAntDesignTheme } from "./theme/antdTheme";
+import { ThemeContext } from "./theme/ThemeContext";
 
 import styles from "./App.module.css";
 
-export const ThemeContext = createContext({ theme: "light", setTheme: () => {} });
+
 
 const getInitialTheme = () => {
     const currentTheme = document.documentElement.dataset.theme;
@@ -49,7 +50,7 @@ const App = () => {
                         <ScrollToTop />
                         <DocumentTitle />
 
-                        <Header />
+                        <Header theme={theme} onThemeChange={setTheme} />
 
                         <main className={styles.main}>
                             <AppRoutes />

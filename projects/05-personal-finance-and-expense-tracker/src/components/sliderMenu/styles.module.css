@@ -1,0 +1,40 @@
+﻿.title {
+    display: grid;
+    gap: 2px;
+}
+
+.title strong {
+    font-size: 16px;
+}
+
+.search {
+    margin-bottom: 20px;
+}
+
+.menu {
+    padding: 0;
+    border-inline-end: 0 !important;
+}
+
+.menu :global(.ant-menu-item) {
+    height: auto;
+    min-height: 56px;
+    padding-block: 8px;
+}
+
+.menu :global(.ant-menu-title-content a) {
+    display: grid;
+    gap: 3px;
+    padding-block: 7px;
+}
+
+.label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.description {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.35;
+}

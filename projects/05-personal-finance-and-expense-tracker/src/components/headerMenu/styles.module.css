@@ -1,0 +1,21 @@
+﻿.wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu {
+    justify-content: center;
+    min-width: 0;
+    border-bottom: 0 !important;
+    background: transparent !important;
+}
+
+.menu :global(.ant-menu-item) {
+    padding-inline: 13px;
+}
+
+@media (max-width: 880px) {
+    .wrapper {
+        display: none;
+    }
+}
