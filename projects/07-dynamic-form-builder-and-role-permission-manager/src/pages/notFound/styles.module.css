@@ -1,0 +1,6 @@
+.wrapper {
+    display: grid;
+    width: 100%;
+    min-height: 60vh;
+    place-items: center;
+}

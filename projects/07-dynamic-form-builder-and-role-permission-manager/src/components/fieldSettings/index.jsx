@@ -60,7 +60,29 @@ const FieldSettings = ({ form, fieldName }) => (
                             </Form.Item>
                             <Form.Item
                                 name={[fieldName, "max"]}
-                                rules={[{ required: true, message: "Set a maximum." }]}
+                                dependencies={[["fields", fieldName, "min"]]}
+                                rules={[
+                                    { required: true, message: "Set a maximum." },
+                                    {
+                                        validator: async (_, value) => {
+                                            const minimum = form.getFieldValue([
+                                                "fields",
+                                                fieldName,
+                                                "min",
+                                            ]);
+                                            if (
+                                                value === undefined ||
+                                                minimum === undefined ||
+                                                value > minimum
+                                            ) {
+                                                return;
+                                            }
+                                            throw new Error(
+                                                "Maximum must be greater than minimum.",
+                                            );
+                                        },
+                                    },
+                                ]}
                             >
                                 <InputNumber aria-label="Slider maximum" />
                             </Form.Item>

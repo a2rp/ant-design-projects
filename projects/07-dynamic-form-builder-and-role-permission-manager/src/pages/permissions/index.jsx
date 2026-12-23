@@ -63,13 +63,12 @@ const Permissions = () => {
         setSearchParams(roleId ? { role: roleId } : {});
     };
 
-    const selectedGroupKeys = new Set(
-        scopeValues.map((value) => String(value).split(".")[0]),
-    );
+    const selectedScopeKeys = new Set(scopeValues.map(String));
     const visibleData = dataSource.filter(
         (permission) =>
-            selectedGroupKeys.size === 0 ||
-            selectedGroupKeys.has(permission.key.split(".")[0]),
+            selectedScopeKeys.size === 0 ||
+            selectedScopeKeys.has(permission.key) ||
+            selectedScopeKeys.has(permission.key.split(".")[0]),
     );
     const visibleKeys = new Set(visibleData.map((permission) => permission.key));
     const selectedCount = selectedRole?.permissions.length ?? 0;
@@ -308,7 +307,12 @@ const Permissions = () => {
 };
 
 const InputWithTeamIcon = (props) => (
-    <Input {...props} prefix={<TeamOutlined />} placeholder="Search a role" />
+    <Input
+        {...props}
+        prefix={<TeamOutlined />}
+        placeholder="Search a role"
+        aria-label="Search a role"
+    />
 );
 
 export default Permissions;
