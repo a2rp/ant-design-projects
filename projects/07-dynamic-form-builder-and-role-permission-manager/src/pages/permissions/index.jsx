@@ -103,6 +103,7 @@ const Permissions = () => {
             </Typography.Paragraph>
             <Transfer
                 className={styles.transfer}
+                style={{ width: "100%" }}
                 dataSource={visibleData}
                 targetKeys={targetKeys.filter((key) => visibleKeys.has(key))}
                 disabled={assignmentDisabled}

@@ -67,6 +67,10 @@
     height: 460px;
 }
 
+.transfer {
+    width: 100%;
+}
+
 .transfer :global(.ant-transfer-list-content-item) {
     height: auto;
     min-height: 48px;
@@ -81,6 +85,7 @@
 }
 
 .transfer small {
+    display: block;
     color: var(--color-text-muted);
     font-size: 12px;
 }

@@ -4,9 +4,16 @@ Form & Access Studio is a responsive, multi-route React workspace for building r
 
 ## Screenshots
 
-The screenshot below shows the finished workspace overview. More focused screenshots can be added alongside future updates to the interactive workflows.
+The root [`screenshot.png`](screenshot.png) shows the workspace overview. These captures cover the main working screens:
 
-![Form & Access Studio overview](screenshot.png)
+| Workflow | Screenshot |
+| --- | --- |
+| Form library: search, status/category filters, sorting, and template actions | ![Forms library](screenshots/forms.png) |
+| Form builder: edit details, configure fields, save a draft, and publish | ![Form builder](screenshots/form-editor.png) |
+| Role management: search, review status, and open role records | ![Role management](screenshots/roles.png) |
+| Role details: edit status/description and inspect member and access summaries | ![Role details](screenshots/role-details.png) |
+| Permission assignment: available and assigned actions for the Form designer role | ![Permission assignment](screenshots/permissions.png) |
+| Settings: switch theme and reset browser-local demo data | ![Settings](screenshots/settings.png) |
 
 ## Routes and features
 
