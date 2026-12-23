@@ -8,10 +8,32 @@ This repository contains Ant Design learning projects, component examples, and f
 
 A multi-route React learning workspace covering Ant Design foundations, themes, components, utilities, and Pro Components. It includes beginner-friendly lessons, practical examples, and dedicated routes for 73 Ant Design component details.
 
-- **Source:** [Browse the Ant Design Learning Hub on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/00-ant-design-learning-hub)
+- **Project directory:** `projects/00-ant-design-learning-hub`
+- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/00-ant-design-learning-hub)
+- **Live site:** [00-ant-design-learning-hub.vercel.app](https://00-ant-design-learning-hub.vercel.app)
 - **Project README:** [Read setup and coverage](projects/00-ant-design-learning-hub/README.md)
 
 ![Ant Design Learning Hub homepage](projects/00-ant-design-learning-hub/screenshot.png)
+
+### 01 - Ant Design Only Complete Project
+
+A multi-route Ant Design reference and showcase with foundations, theming, practical guides, and interactive examples across the component categories.
+
+- **Project directory:** `projects/01-ant-design-only-complete-project`
+- **Live site:** [01-ant-design-only-complete-project.vercel.app](https://01-ant-design-only-complete-project.vercel.app)
+- **Project README:** [Read setup and coverage](projects/01-ant-design-only-complete-project/README.md)
+
+![Ant Design Only Complete Project homepage](projects/01-ant-design-only-complete-project/docs/screenshots/home.png)
+
+### 02 - SaaS Product Landing and Pricing
+
+A responsive, single-page Taskflow SaaS marketing demo with feature sections, monthly and annual pricing, FAQ, and an interactive walkthrough request form.
+
+- **Project directory:** `projects/02-saas-product-landing-and-pricing`
+- **Live site:** [02-saas-product-landing-and-pricing.vercel.app](https://02-saas-product-landing-and-pricing.vercel.app)
+- **Project README:** [Read setup and features](projects/02-saas-product-landing-and-pricing/README.md)
+
+![Taskflow SaaS landing page](projects/02-saas-product-landing-and-pricing/docs/screenshots/home.png)
 
 ## Run a project locally
 

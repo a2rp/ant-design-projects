@@ -2,6 +2,8 @@
 
 A responsive, single-page SaaS marketing site built with React, Vite, and Ant Design. The fictional Taskflow product is used to demonstrate a complete landing page, feature presentation, plan comparison, FAQ, and a validated walkthrough request form.
 
+**Live site:** [https://02-saas-product-landing-and-pricing.vercel.app](https://02-saas-product-landing-and-pricing.vercel.app)
+
 ## What the page includes
 
 - A sticky header with section navigation and a mobile drawer menu

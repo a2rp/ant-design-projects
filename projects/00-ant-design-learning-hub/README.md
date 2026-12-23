@@ -2,6 +2,8 @@
 
 A responsive React learning workspace for understanding Ant Design, trying its components, and building a calm, consistent interface system. The site includes 115 routed learning pages, interactive examples, beginner-friendly explanations, and links to the official documentation.
 
+**Live site:** [https://00-ant-design-learning-hub.vercel.app](https://00-ant-design-learning-hub.vercel.app)
+
 ## What you can learn
 
 - **Foundations:** design values, color roles, typography, responsive grid, icon usage, motion, and accessibility.

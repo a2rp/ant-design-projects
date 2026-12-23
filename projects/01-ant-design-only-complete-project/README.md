@@ -4,6 +4,8 @@ A route-based learning and reference application for Ant Design. It brings found
 
 This is the hands-on showcase in the Ant Design projects collection. The [Ant Design Learning Hub](../00-ant-design-learning-hub/README.md) contains the broader guided course, while this project focuses on browsable component and pattern pages.
 
+**Live site:** [https://01-ant-design-only-complete-project.vercel.app](https://01-ant-design-only-complete-project.vercel.app)
+
 ## What is included
 
 - A shared application shell with a responsive header, footer, theme switch, and floating back-to-top button.
