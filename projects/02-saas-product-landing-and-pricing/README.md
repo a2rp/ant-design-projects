@@ -56,6 +56,32 @@ npm run preview
 
 [<img src="docs/screenshots/home.png" alt="Taskflow landing page with the product hero, workspace preview, and feature introduction" width="840" />](docs/screenshots/home.png)
 
+### Pricing selector
+
+The billing control switches between the monthly prices and the lower annual monthly-equivalent prices.
+
+| Monthly billing | Annual billing |
+| --- | --- |
+| [<img src="docs/screenshots/pricing-monthly.png" alt="Pricing cards with monthly prices selected" width="420" />](docs/screenshots/pricing-monthly.png) | [<img src="docs/screenshots/pricing-annual.png" alt="Pricing cards with annual billing selected and lower prices" width="420" />](docs/screenshots/pricing-annual.png) |
+
+### Walkthrough request form
+
+The modal validates required name and email fields, then shows an on-page confirmation. The demo does not send or store the entered details.
+
+| Request form | Plan preselected from a pricing card |
+| --- | --- |
+| [<img src="docs/screenshots/walkthrough-form.png" alt="Walkthrough request form with name, email, and plan fields" width="420" />](docs/screenshots/walkthrough-form.png) | [<img src="docs/screenshots/walkthrough-team-plan.png" alt="Walkthrough form with Team preselected after choosing its pricing card" width="420" />](docs/screenshots/walkthrough-team-plan.png) |
+
+| Required-field validation | Successful submission feedback |
+| --- | --- |
+| [<img src="docs/screenshots/walkthrough-validation.png" alt="Walkthrough form showing required name and email validation messages" width="420" />](docs/screenshots/walkthrough-validation.png) | [<img src="docs/screenshots/walkthrough-confirmation.png" alt="Success notification after submitting the walkthrough demonstration form" width="420" />](docs/screenshots/walkthrough-confirmation.png) |
+
+### FAQ and mobile navigation
+
+| Expanded FAQ answer | Mobile navigation drawer |
+| --- | --- |
+| [<img src="docs/screenshots/faq-expanded.png" alt="FAQ section with an answer expanded" width="420" />](docs/screenshots/faq-expanded.png) | [<img src="docs/screenshots/mobile-navigation.png" alt="Taskflow mobile navigation drawer with page links and request button" width="220" />](docs/screenshots/mobile-navigation.png) |
+
 ### Public image assets
 
 | Asset | Preview |
