@@ -2,6 +2,7 @@ import { ArrowLeftOutlined, ArrowRightOutlined, ExportOutlined } from "@ant-desi
 import { Breadcrumb, Button, Card, Col, Divider, Row, Tag, Typography } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
 import ComponentPreview from "../../components/componentPreview";
+import componentLessons from "../../data/componentLessons";
 import siteData from "../../data/siteData.json";
 import styles from "./styles.module.css";
 
@@ -23,31 +24,6 @@ const findRoute = (items, pathname, parents = []) => {
     return null;
 };
 
-const toCodeName = (name) =>
-    name
-        .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-        .toLowerCase();
-
-const getCodeExample = (name) => {
-    if (name === "Message") {
-        return "import { message } from \"antd\";\n\nmessage.success(\"Changes saved\");";
-    }
-
-    if (name === "Notification") {
-        return "import { notification } from \"antd\";\n\nnotification.info({\n  message: \"Report ready\",\n  description: \"Your report has finished generating.\",\n});";
-    }
-
-    if (name === "Icon") {
-        return "import { QuestionCircleOutlined } from \"@ant-design/icons\";\n\n<QuestionCircleOutlined aria-label=\"Help\" />";
-    }
-
-    if (name === "Util") {
-        return "import { ConfigProvider } from \"antd\";\n\n<ConfigProvider theme={{ token: { colorPrimary: \"#595959\" } }}>\n  <App />\n</ConfigProvider>";
-    }
-
-    return `import { ${name} } from "antd";\n\n<${name}>Example content</${name}>`;
-};
-
 const ComponentTopicPage = () => {
     const location = useLocation();
     const match = findRoute(siteData.navigation, location.pathname);
@@ -57,7 +33,8 @@ const ComponentTopicPage = () => {
     const currentIndex = componentList.findIndex((item) => item.path === location.pathname);
     const previous = currentIndex > 0 ? componentList[currentIndex - 1] : null;
     const next = currentIndex >= 0 ? componentList[currentIndex + 1] : null;
-    const documentationHref = `https://ant.design/components/${toCodeName(topic?.label ?? "")}`;
+    const lesson = componentLessons[topic?.label];
+    const documentationHref = `https://ant.design/components/${topic?.path.split("/").at(-1)}`;
 
     if (!topic || !category) {
         return <Typography.Paragraph>Component topic not found.</Typography.Paragraph>;
@@ -77,7 +54,7 @@ const ComponentTopicPage = () => {
             <header className={styles.heading}>
                 <Tag bordered={false}>{category.label}</Tag>
                 <Typography.Title level={1}>{topic.label}</Typography.Title>
-                <Typography.Paragraph>{topic.description}</Typography.Paragraph>
+                <Typography.Paragraph>{lesson?.purpose ?? topic.description}</Typography.Paragraph>
                 <Button
                     href={documentationHref}
                     icon={<ExportOutlined />}
@@ -103,18 +80,13 @@ const ComponentTopicPage = () => {
                 <Typography.Title id="usage-title" level={2}>
                     When to use {topic.label}
                 </Typography.Title>
-                <Typography.Paragraph>{topic.description}</Typography.Paragraph>
-                <Typography.Paragraph>
-                    Give the component a clear label and a predictable place in the page.
-                    Keep its state and feedback understandable, and choose the smallest
-                    pattern that supports the task.
-                </Typography.Paragraph>
+                <Typography.Paragraph>{lesson?.purpose ?? topic.description}</Typography.Paragraph>
             </section>
 
             <Row gutter={[16, 16]}>
                 <Col xs={24} lg={14}>
                     <Card className={styles.codeCard} title="Usage example">
-                        <pre><code>{getCodeExample(topic.label)}</code></pre>
+                        <pre><code>{lesson?.example ?? `import { ${topic.label} } from "antd";`}</code></pre>
                     </Card>
                 </Col>
                 <Col xs={24} lg={10}>
@@ -128,6 +100,17 @@ const ComponentTopicPage = () => {
                     </Card>
                 </Col>
             </Row>
+
+            {lesson && (
+                <Card className={styles.codeCard} title="Practice task and answer">
+                    <Typography.Paragraph>
+                        <Typography.Text strong>Task: </Typography.Text>{lesson.practice}
+                    </Typography.Paragraph>
+                    <Typography.Paragraph>
+                        <Typography.Text strong>Answer: </Typography.Text>{lesson.answer}
+                    </Typography.Paragraph>
+                </Card>
+            )}
 
             <Divider />
             <nav className={styles.topicNavigation} aria-label="Component pages">
