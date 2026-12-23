@@ -34,7 +34,10 @@ const ComponentTopicPage = () => {
     const previous = currentIndex > 0 ? componentList[currentIndex - 1] : null;
     const next = currentIndex >= 0 ? componentList[currentIndex + 1] : null;
     const lesson = componentLessons[topic?.label];
-    const documentationHref = `https://ant.design/components/${topic?.path.split("/").at(-1)}`;
+    const documentationSlug = topic?.label === "Util"
+        ? "_util"
+        : topic?.path.split("/").at(-1);
+    const documentationHref = `https://ant.design/components/${documentationSlug}`;
 
     if (!topic || !category) {
         return <Typography.Paragraph>Component topic not found.</Typography.Paragraph>;
