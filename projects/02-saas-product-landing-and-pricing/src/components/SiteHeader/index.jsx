@@ -8,6 +8,10 @@ const SiteHeader = ({ onRequestDemo }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const closeMenu = () => setIsMenuOpen(false);
+    const handleRequestDemo = () => {
+        closeMenu();
+        onRequestDemo();
+    };
 
     return (
         <header className={styles.header} id="top">
@@ -26,7 +30,7 @@ const SiteHeader = ({ onRequestDemo }) => {
                 </nav>
 
                 <Space className={styles.actions} size="middle">
-                    <Button className={styles.desktopAction} onClick={onRequestDemo}>
+                    <Button className={styles.desktopAction} onClick={handleRequestDemo}>
                         Request a walkthrough
                         <ArrowRightOutlined />
                     </Button>
@@ -60,7 +64,7 @@ const SiteHeader = ({ onRequestDemo }) => {
                             <ArrowRightOutlined aria-hidden="true" />
                         </a>
                     ))}
-                    <Button type="primary" block onClick={onRequestDemo}>
+                    <Button type="primary" block onClick={handleRequestDemo}>
                         Request a walkthrough
                     </Button>
                 </nav>
