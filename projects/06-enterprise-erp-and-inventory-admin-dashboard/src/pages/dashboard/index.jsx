@@ -22,13 +22,13 @@ export default function DashboardPage() {
         <>
             <PageHeader title="Operations overview" description="A live snapshot of inventory health, orders, and fulfillment activity." />
             {needsAttention.length > 0 && (
-                <Alert showIcon type="warning" className="dashboard-alert" message={`${needsAttention.length} products need attention`} description="Review low-stock and unavailable items before the next replenishment cycle." action={<NavLink to="/inventory/products">Review inventory</NavLink>} />
+                <Alert showIcon type="warning" className="dashboard-alert" title={`${needsAttention.length} products need attention`} description="Review low-stock and unavailable items before the next replenishment cycle." action={<NavLink to="/inventory/products">Review inventory</NavLink>} />
             )}
             <Row gutter={[16, 16]} className="dashboard-stats">
-                <Col xs={24} sm={12} xl={6}><Card><Statistic title="Revenue in orders" value={orderMetrics.revenue} formatter={(value) => formatCurrency(value)} prefix={<ArrowUpOutlined />} valueStyle={{ color: "#16865a" }} /><Typography.Text type="secondary">All non-cancelled orders</Typography.Text></Card></Col>
+                <Col xs={24} sm={12} xl={6}><Card><Statistic title="Revenue in orders" value={orderMetrics.revenue} formatter={(value) => formatCurrency(value)} prefix={<ArrowUpOutlined />} styles={{ content: { color: "#16865a" } }} /><Typography.Text type="secondary">All non-cancelled orders</Typography.Text></Card></Col>
                 <Col xs={24} sm={12} xl={6}><Card><Statistic title="Open orders" value={orderMetrics.pendingCount} prefix={<ShoppingCartOutlined />} /><Typography.Text type="secondary">Pending or processing</Typography.Text></Card></Col>
                 <Col xs={24} sm={12} xl={6}><Card><Statistic title="Inventory value" value={inventory.inventoryValue} formatter={(value) => formatCurrency(value)} prefix={<InboxOutlined />} /><Typography.Text type="secondary">Based on current stock</Typography.Text></Card></Col>
-                <Col xs={24} sm={12} xl={6}><Card><Statistic title="Low or out of stock" value={inventory.lowStockCount + inventory.outOfStockCount} prefix={<ArrowDownOutlined />} valueStyle={{ color: "#cf4b43" }} /><Progress percent={products.length ? Math.round((inventory.totalUnits / (products.length * 100)) * 100) : 0} showInfo={false} size="small" /></Card></Col>
+                <Col xs={24} sm={12} xl={6}><Card><Statistic title="Low or out of stock" value={inventory.lowStockCount + inventory.outOfStockCount} prefix={<ArrowDownOutlined />} styles={{ content: { color: "#cf4b43" } }} /><Progress percent={products.length ? Math.round((inventory.totalUnits / (products.length * 100)) * 100) : 0} showInfo={false} size="small" /></Card></Col>
             </Row>
             <Row gutter={[16, 16]}>
                 <Col xs={24} xl={16}>
