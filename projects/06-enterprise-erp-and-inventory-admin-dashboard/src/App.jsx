@@ -91,7 +91,15 @@ const App = () => {
                     </div>
                 </Layout.Header>
                 <Layout.Content className={styles.content}><AppRoutes /></Layout.Content>
-                <Layout.Footer className={styles.footer}>© 2026 Northstar ERP · Demo workspace</Layout.Footer>
+                <Layout.Footer className={styles.footer}>
+                    <span>© 2026 Northstar ERP · Demo workspace</span>
+                    <span>
+                        Built by{" "}
+                        <a href={config.developer.links.portfolio} target="_blank" rel="noreferrer">
+                            {config.developer.name}
+                        </a>
+                    </span>
+                </Layout.Footer>
             </Layout>
             <Drawer
                 title="Workspace navigation"

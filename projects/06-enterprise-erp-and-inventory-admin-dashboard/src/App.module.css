@@ -90,6 +90,10 @@
 }
 
 .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 16px clamp(18px, 3vw, 32px);
     color: var(--color-text-muted);
     background: var(--color-background) !important;
@@ -97,11 +101,18 @@
     font-size: 12px;
 }
 
+.footer a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 @media (max-width: 767px) {
     .brand { min-height: 64px; }
     .header { height: 60px; }
     .headerActions { gap: 10px; }
     .content { padding: 16px; }
+    .footer { flex-wrap: wrap; }
 }
 
 @media (max-width: 991px) {
