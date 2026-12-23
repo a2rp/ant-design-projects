@@ -1,0 +1,66 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.pageHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pageHeading h2 {
+    margin: 0 0 4px !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0;
+}
+
+.tableCard :global(.ant-card-body) {
+    padding: 20px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 180px;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.roleName {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 180px;
+}
+
+.tipCard :global(.ant-card-body) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .pageHeading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .tipCard :global(.ant-card-body) {
+        align-items: flex-start;
+    }
+
+    .tipCard :global(.ant-space-item) {
+        flex-wrap: wrap;
+    }
+}

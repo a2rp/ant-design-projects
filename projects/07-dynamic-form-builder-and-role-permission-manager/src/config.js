@@ -37,13 +37,13 @@ const routes = [
         path: "/roles",
         label: "Roles",
         description: "Manage role names, descriptions, and members.",
-        load: routePlaceholder,
+        load: () => import("./pages/roles"),
     },
     {
         path: "/roles/:roleId",
         label: "Role details",
         description: "Review role details and assigned access.",
-        load: routePlaceholder,
+        load: () => import("./pages/roleDetails"),
     },
     {
         path: "/permissions",
