@@ -169,7 +169,8 @@
 }
 
 .workflowSection {
-    margin-inline: calc((1180px - 100vw) / 2);
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
     padding-inline: max(24px, calc((100vw - 1180px) / 2));
     background: #f7f8fa;
 }
