@@ -86,3 +86,15 @@
         flex-direction: column;
     }
 }
+
+@media (max-width: 420px) {
+    .monthSelect {
+        width: 100%;
+    }
+
+    .panel :global(.ant-card-extra) {
+        max-width: 50%;
+        white-space: normal;
+        text-align: right;
+    }
+}

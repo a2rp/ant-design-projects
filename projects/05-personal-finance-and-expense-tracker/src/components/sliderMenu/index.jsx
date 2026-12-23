@@ -28,7 +28,7 @@ const SliderMenu = ({ open, onClose }) => {
         <Drawer
             title={<div className={styles.title}><strong>Pages</strong><Typography.Text type="secondary">Choose an area to explore</Typography.Text></div>}
             placement="right"
-            width={360}
+            width="min(360px, 100vw)"
             open={open}
             onClose={onClose}
             destroyOnHidden

@@ -52,3 +52,13 @@
 }
 
 .editButton { margin-top: 16px; }
+@media (max-width: 380px) {
+    .budgetCard :global(.ant-card-body) {
+        padding: 16px;
+    }
+
+    .details {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -39,7 +39,7 @@ const TransactionDrawer = ({ open, transaction, categories, onClose, onSave }) =
             title={transaction ? "Edit transaction" : "Add transaction"}
             open={open}
             onClose={handleClose}
-            width={440}
+            width="min(440px, 100vw)"
             destroyOnHidden
             footer={
                 <Space className={styles.footer}>

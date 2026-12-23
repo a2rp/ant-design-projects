@@ -48,3 +48,12 @@
         width: 100%;
     }
 }
+@media (max-width: 480px) {
+    .filters :global(.ant-segmented) {
+        width: 100%;
+    }
+
+    .filters :global(.ant-picker) {
+        width: 100%;
+    }
+}
