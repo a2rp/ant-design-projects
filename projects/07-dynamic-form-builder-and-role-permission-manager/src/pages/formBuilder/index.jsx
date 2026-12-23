@@ -1,10 +1,16 @@
-import { useEffect } from "react";
-import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import {
+    NavLink,
+    useNavigate,
+    useParams,
+    useSearchParams,
+} from "react-router-dom";
 import {
     ArrowDownOutlined,
     ArrowLeftOutlined,
     ArrowUpOutlined,
     DeleteOutlined,
+    EyeOutlined,
     PlusOutlined,
 } from "@ant-design/icons";
 import {
@@ -21,6 +27,8 @@ import {
 } from "antd";
 
 import { useAppData } from "../../context/appDataContext";
+import FieldSettings from "../../components/fieldSettings";
+import FormPreview from "../../components/formPreview";
 import { createId } from "../../utils/storage";
 import styles from "./styles.module.css";
 
@@ -42,10 +50,13 @@ const fieldTypes = [
 const FormBuilder = () => {
     const { formId } = useParams();
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
     const { message } = AntdApp.useApp();
     const { forms, createForm, updateForm } = useAppData();
     const [form] = Form.useForm();
     const existingForm = forms.find((item) => item.id === formId);
+    const [draftValues, setDraftValues] = useState(null);
+    const previewOpen = searchParams.get("preview") === "1";
 
     useEffect(() => {
         if (existingForm) {
@@ -126,6 +137,15 @@ const FormBuilder = () => {
                     </Typography.Paragraph>
                 </div>
                 <Space wrap>
+                    {existingForm && (
+                        <NavLink
+                            to={`/forms/${existingForm.id}?preview=1`}
+                            className={`ant-btn ${styles.previewButton}`}
+                        >
+                            <EyeOutlined />
+                            Preview
+                        </NavLink>
+                    )}
                     <Button onClick={() => navigate("/forms")}>Cancel</Button>
                     <Button onClick={() => submitWithStatus("Draft")}>
                         Save draft
@@ -143,6 +163,7 @@ const FormBuilder = () => {
                 form={form}
                 layout="vertical"
                 onFinish={handleFinish}
+                onValuesChange={(_, values) => setDraftValues(values)}
                 initialValues={
                     existingForm ?? {
                         status: "Draft",
@@ -298,12 +319,10 @@ const FormBuilder = () => {
                                             >
                                                 <Switch />
                                             </Form.Item>
-                                            <Form.Item
-                                                label="Options (comma-separated)"
-                                                name={[field.name, "options"]}
-                                            >
-                                                <Input placeholder="Option one, Option two" />
-                                            </Form.Item>
+                                            <FieldSettings
+                                                form={form}
+                                                fieldName={field.name}
+                                            />
                                         </div>
                                     </Card>
                                 ))}
@@ -328,7 +347,9 @@ const FormBuilder = () => {
                                             label: "",
                                             required: false,
                                             placeholder: "",
-                                            options: "",
+                                            options: [],
+                                            min: 0,
+                                            max: 5,
                                         })
                                     }
                                 >
@@ -339,6 +360,18 @@ const FormBuilder = () => {
                     </Form.List>
                 </Card>
             </Form>
+
+            {existingForm && (
+                <FormPreview
+                    form={{
+                        ...existingForm,
+                        ...(draftValues ?? {}),
+                        fields: draftValues?.fields ?? existingForm.fields,
+                    }}
+                    open={previewOpen}
+                    onClose={() => setSearchParams({})}
+                />
+            )}
         </div>
     );
 };

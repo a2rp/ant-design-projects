@@ -1,0 +1,10 @@
+.rangeInputs {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.rangeInputs > :global(.ant-form-item) {
+    flex: 1;
+    min-width: 0;
+}
