@@ -82,7 +82,7 @@ const Overview = () => {
                                             <Typography.Text strong>{category?.label ?? "Other"}</Typography.Text>
                                             <Tag>{formatCurrency(spent)} / {formatCurrency(budget.monthlyLimit)}</Tag>
                                         </Flex>
-                                        <Progress percent={percent} showInfo={false} strokeColor={percent >= 90 ? "#8b5e5e" : undefined} />
+                                        <Progress percent={percent} showInfo={false} strokeColor="var(--color-text-muted)" />
                                     </div>
                                 );
                             })}

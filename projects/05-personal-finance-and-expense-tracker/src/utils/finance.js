@@ -101,7 +101,8 @@ export const getMonthlyTrend = (transactions, monthCount = 6) => {
     transactions.forEach((item) => {
         const month = byMonth.get(getMonthKey(item.date));
         if (!month) return;
-        month[item.type] += Number(item.amount);
+        const key = item.type === "expense" ? "expenses" : "income";
+        month[key] += Number(item.amount);
     });
 
     return months;

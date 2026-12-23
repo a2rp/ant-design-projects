@@ -126,7 +126,7 @@ const Reports = () => {
                                             <Typography.Text strong>{category.label}</Typography.Text>
                                             <Typography.Text>{formatCurrency(category.amount)}</Typography.Text>
                                         </Flex>
-                                        <Progress percent={Math.round((category.amount / maxCategoryAmount) * 100)} showInfo={false} />
+                                        <Progress percent={Math.round((category.amount / maxCategoryAmount) * 100)} showInfo={false} strokeColor="var(--color-text-muted)" />
                                     </div>
                                 ))}
                             </Space>

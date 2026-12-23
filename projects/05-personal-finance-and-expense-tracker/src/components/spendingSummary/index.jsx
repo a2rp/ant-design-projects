@@ -39,7 +39,7 @@ const SpendingSummary = ({ transactions, categories, monthLabel }) => {
         tooltip: { items: [{ channel: "y", valueFormatter: (value) => formatCurrency(Number(value)) }] },
         style: { radius: 5 },
         height: Math.max(210, data.length * 44),
-        padding: [12, 24, 30, 118],
+        padding: [12, 24, 30, 180],
     };
 
     return (

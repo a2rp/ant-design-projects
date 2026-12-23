@@ -62,7 +62,7 @@ const Budgets = () => {
                             </Flex>
                             <Typography.Text type="secondary">Monthly limit</Typography.Text>
                             <Typography.Title level={3} className={styles.limit}>{formatCurrency(budget.monthlyLimit)}</Typography.Title>
-                            <Progress percent={Math.min(100, percent)} status={overBudget ? "exception" : "normal"} />
+                            <Progress percent={Math.min(100, percent)} strokeColor="var(--color-text-muted)" />
                             <Flex justify="space-between" gap={12} className={styles.details}>
                                 <Typography.Text type="secondary">Spent {formatCurrency(spent)}</Typography.Text>
                                 <Typography.Text type={remaining < 0 ? "danger" : "secondary"}>{remaining < 0 ? "Over " : "Left "}{formatCurrency(Math.abs(remaining))}</Typography.Text>
