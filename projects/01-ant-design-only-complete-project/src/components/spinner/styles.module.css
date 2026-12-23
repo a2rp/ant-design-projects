@@ -1,0 +1,26 @@
+.spinner {
+    display: grid;
+    min-height: 16rem;
+    place-items: center;
+
+    .spinnerIndicator {
+        width: 2.5rem;
+        aspect-ratio: 1;
+        border: 0.2rem solid var(--color-border);
+        border-top-color: var(--color-primary);
+        border-radius: 50%;
+        animation: spinner-rotate 0.75s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .spinnerIndicator {
+            animation-duration: 1.5s;
+        }
+    }
+}
+
+@keyframes spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
