@@ -34,9 +34,16 @@ import styles from "./styles.module.css";
 const Home = () => {
     const [billingCycle, setBillingCycle] = useState("monthly");
     const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+    const [selectedPlan, setSelectedPlan] = useState();
 
-    const openDemoModal = () => setIsDemoModalOpen(true);
-    const closeDemoModal = () => setIsDemoModalOpen(false);
+    const openDemoModal = (planName) => {
+        setSelectedPlan(planName);
+        setIsDemoModalOpen(true);
+    };
+    const closeDemoModal = () => {
+        setIsDemoModalOpen(false);
+        setSelectedPlan(undefined);
+    };
 
     return (
         <div className={styles.page}>
@@ -224,7 +231,11 @@ const Home = () => {
             </main>
 
             <SiteFooter />
-            <DemoRequestModal open={isDemoModalOpen} onClose={closeDemoModal} />
+            <DemoRequestModal
+                open={isDemoModalOpen}
+                onClose={closeDemoModal}
+                planName={selectedPlan}
+            />
         </div>
     );
 };
