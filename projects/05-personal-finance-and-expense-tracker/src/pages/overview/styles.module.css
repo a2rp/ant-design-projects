@@ -1,7 +1,99 @@
 ﻿.wrapper {
+    display: grid;
+    gap: 22px;
     width: 100%;
     max-width: var(--container-width);
     min-height: 60vh;
     margin: 0 auto;
-    padding: 32px var(--container-padding) 56px;
+    padding: 30px var(--container-padding) 56px;
+}
+
+.pageHeading h1 {
+    margin-bottom: 7px !important;
+    font-size: clamp(25px, 3vw, 34px) !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0 !important;
+}
+
+.monthSelect {
+    min-width: 190px;
+}
+
+.notice {
+    border-radius: var(--radius-md);
+}
+
+.summaryGrid {
+    margin-top: 0;
+}
+
+.summaryCard {
+    height: 100%;
+}
+
+.summaryCard :global(.ant-statistic-title) {
+    color: var(--color-text-muted);
+}
+
+.summaryCard :global(.ant-statistic-content) {
+    font-size: clamp(20px, 2.3vw, 28px);
+}
+
+.contentGrid {
+    align-items: stretch;
+}
+
+.panel {
+    height: 100%;
+}
+
+.panel :global(.ant-card-head-title) {
+    font-size: 16px;
+}
+
+.panel :global(.ant-card-extra) {
+    font-size: 13px;
+}
+
+.panel :global(.ant-list-item-meta-title) {
+    margin-bottom: 2px !important;
+}
+
+.income {
+    color: #47785a;
+}
+
+.budgetList {
+    width: 100%;
+}
+
+.budgetItem {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+}
+
+.nextStep {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nextStep h3 {
+    margin-bottom: 6px !important;
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        gap: 16px;
+        padding-top: 22px;
+    }
+
+    .nextStep {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
