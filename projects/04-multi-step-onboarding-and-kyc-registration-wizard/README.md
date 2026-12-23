@@ -29,6 +29,11 @@ The four-step progress indicator uses `Steps` on wider layouts and a compact pro
 
 The file picker accepts PDF, PNG, and JPG files up to 5 MB. Ant Design's `beforeUpload` hook prevents network uploads; selected files remain only in the page's in-memory form state. They are cleared when the page is refreshed or the demo is restarted. Use fictional sample files only.
 
+## Deployment
+
+- Production URL: [04-multi-step-onboarding-and-kyc-re.vercel.app](https://04-multi-step-onboarding-and-kyc-re.vercel.app)
+- **Access note:** Vercel Authentication is currently enabled, so visitors need an authorized Vercel account to open the deployment.
+- Deployment is managed from this project directory with the Vercel CLI.
 ## Run locally
 
 Requirements: Node.js and npm.
@@ -81,3 +86,4 @@ This project is a frontend learning example, not a real identity-verification se
 ## License
 
 MIT. See the repository's [LICENSE](../../LICENSE).
+

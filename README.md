@@ -1,4 +1,4 @@
-# Ant Design Projects
+﻿# Ant Design Projects
 
 This repository contains Ant Design learning projects, component examples, and frontend demos. Projects range from guided lessons and design-system references to complete React interfaces built with Ant Design.
 
@@ -46,6 +46,15 @@ A responsive, single-page portfolio for Ashish Ranjan, with a filterable project
 
 ![Full-page Personal Portfolio and Resume Hub preview](projects/03-personal-portfolio-and-resume-hub/docs/screenshots/full-page.png)
 
+### 04 - Multi-Step Onboarding and KYC Registration Wizard
+
+A responsive, single-page onboarding demo with four validated steps for fictional personal details, sample address, local document selection, and review. It does not upload or persist form data.
+
+- **Project directory:** `projects/04-multi-step-onboarding-and-kyc-registration-wizard`
+- **Live deployment:** [04-multi-step-onboarding-and-kyc-re.vercel.app](https://04-multi-step-onboarding-and-kyc-re.vercel.app) (Vercel sign-in currently required)
+- **Project README:** [Read setup and coverage](projects/04-multi-step-onboarding-and-kyc-registration-wizard/README.md)
+
+![Multi-step onboarding wizard](projects/04-multi-step-onboarding-and-kyc-registration-wizard/docs/screenshots/wizard.png)
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
@@ -61,3 +70,4 @@ Run `npm run lint` and `npm run build` from a project's directory to check it an
 ## License
 
 This repository is released under the MIT License. See [LICENSE](LICENSE) for the full terms.
+
