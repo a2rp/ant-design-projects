@@ -1,0 +1,45 @@
+﻿.app {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.main {
+    display: grid;
+    width: min(100% - 40px, 1120px);
+    flex: 1;
+    align-content: center;
+    margin-inline: auto;
+    padding-block: 64px;
+}
+
+.placeholder {
+    max-width: 620px;
+}
+
+.eyebrow {
+    color: #3157d5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.placeholder h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.placeholder p {
+    color: #68707c;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .main {
+        width: min(100% - 32px, 1120px);
+        padding-block: 40px;
+    }
+}
