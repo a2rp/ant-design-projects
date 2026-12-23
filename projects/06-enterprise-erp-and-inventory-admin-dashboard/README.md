@@ -12,11 +12,43 @@ Explore Northstar ERP at [06-enterprise-erp-and-inventory-adm.vercel.app](https:
 
 ## Screenshots
 
-![Northstar ERP operations overview](screenshot.png)
+The gallery below covers the overview, every route, and the main product and stock workflows. Each image is stored in the project so the screenshots render on GitHub and in the deployed source repository.
 
-The overview screenshot includes the latest footer credit. The mobile screenshot shows the hamburger navigation open on the Products route, with Inventory expanded and Products highlighted after a direct page load.
+### Overview and responsive navigation
 
-![Northstar ERP mobile navigation with Products selected](screenshots/mobile-navigation.png)
+![Overview dashboard with inventory health, order status, and footer author credit](screenshot.png)
+
+![Mobile navigation drawer open with Inventory expanded and Products selected](screenshots/mobile-navigation.png)
+
+### Inventory and stock workflows
+
+The product list screenshot shows the catalog table and its search, sorting, selection, and row actions. The next two captures show the create-product drawer and the stock adjustment flow.
+
+![Product catalog with search, sortable columns, row selection, and product actions](screenshots/products.png)
+
+![Add product drawer with the product form](screenshots/product-form.png)
+
+![Stock adjustment drawer for receiving or removing inventory](screenshots/stock-adjustment.png)
+
+![Product details with stock, reorder information, supplier, warehouse, and related orders](screenshots/product-details.png)
+
+![Category inventory table with product counts, units, and inventory value](screenshots/categories.png)
+
+![Warehouse capacity, product lines, unit allocation, and stock value](screenshots/warehouses.png)
+
+### Orders, suppliers, and reporting
+
+![Orders table with status, dates, totals, and order actions](screenshots/orders.png)
+
+![Order details with line items, totals, fulfillment progress, and status controls](screenshots/order-details.png)
+
+![Supplier directory with contacts, ratings, status, and product coverage](screenshots/suppliers.png)
+
+![Reports with date controls, revenue chart, order rows, and CSV export action](screenshots/reports.png)
+
+### Settings
+
+![Settings with appearance preference and demo data reset controls](screenshots/settings.png)
 
 ## Pages
 
@@ -63,6 +95,7 @@ Open the local address Vite prints, usually `http://localhost:5173`.
 
 ```text
 public/                 Favicon and social preview image
+screenshots/            Route and workflow screenshots shown in this README
 src/components/         Shared page header, product form, and stock adjustment drawer
 src/context/            Theme and browser-local ERP data providers
 src/data/               Fictional categories, products, suppliers, warehouses, and orders
