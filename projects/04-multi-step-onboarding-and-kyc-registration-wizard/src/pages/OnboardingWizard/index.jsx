@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import { Alert, Button, Card, Form, Steps, Typography } from "antd";
 import wizardSteps from "../../data/wizardSteps.js";
+import PersonalDetailsStep from "../../components/wizard/PersonalDetailsStep/index.jsx";
 import styles from "./styles.module.css";
 
 const OnboardingWizard = () => {
@@ -25,9 +26,7 @@ const OnboardingWizard = () => {
             <div className={styles.intro}>
                 <span className={styles.eyebrow}>Guided setup · 4 steps</span>
                 <Typography.Title level={1} id="wizard-title">Create your profile</Typography.Title>
-                <Typography.Paragraph>
-                    Follow each step, then review the sample information before finishing.
-                </Typography.Paragraph>
+                <Typography.Paragraph>Follow each step, then review the sample information before finishing.</Typography.Paragraph>
             </div>
 
             <Card className={styles.card}>
@@ -36,7 +35,6 @@ const OnboardingWizard = () => {
                     <Typography.Title level={2}>{isComplete ? "Demo complete" : step.title}</Typography.Title>
                     <Typography.Paragraph>{isComplete ? "Your sample registration has been completed in this browser only." : step.description}</Typography.Paragraph>
                 </div>
-
                 <Alert
                     className={styles.demoAlert}
                     type="info"
@@ -53,10 +51,14 @@ const OnboardingWizard = () => {
                     </div>
                 ) : (
                     <Form form={form} layout="vertical" preserve className={styles.form}>
-                        <div className={styles.placeholder}>
-                            <Typography.Title level={3}>{step.title}</Typography.Title>
-                            <Typography.Paragraph>Form fields for this step are being added.</Typography.Paragraph>
-                        </div>
+                        {currentStep === 0 ? (
+                            <PersonalDetailsStep />
+                        ) : (
+                            <div className={styles.placeholder}>
+                                <Typography.Title level={3}>{step.title}</Typography.Title>
+                                <Typography.Paragraph>Form fields for this step are being added.</Typography.Paragraph>
+                            </div>
+                        )}
                         <div className={styles.actions}>
                             <Button onClick={goBack} disabled={currentStep === 0}>Back</Button>
                             <Button type="primary" onClick={goForward}>
