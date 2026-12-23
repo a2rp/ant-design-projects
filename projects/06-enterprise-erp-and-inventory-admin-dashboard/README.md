@@ -4,6 +4,10 @@ Northstar ERP is a responsive, multi-route operations dashboard built with React
 
 > **Demo workspace:** records are sample data stored in this browser’s local storage. There is no backend, authentication, or shared server database. Use **Settings → Reset demo data** to restore the original examples.
 
+## Live demo
+
+Explore Northstar ERP at [06-enterprise-erp-and-inventory-adm.vercel.app](https://06-enterprise-erp-and-inventory-adm.vercel.app). The overview and nested routes are configured to load directly.
+
 ## Screenshot
 
 ![Northstar ERP operations overview](screenshot.png)
