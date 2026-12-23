@@ -14,6 +14,7 @@ export const createAntDesignTheme = (mode) => ({
         controlHeight: 40,
     },
     components: {
+        Button: mode === "dark" ? { primaryColor: "#111318" } : {},
         Layout: {
             headerBg: "transparent",
             bodyBg: "transparent",
