@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+﻿import { useContext, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { Alert, Card, Col, DatePicker, Empty, Flex, Progress, Row, Segmented, Space, Typography } from "antd";
 import { Column } from "@ant-design/charts";
@@ -6,11 +6,13 @@ import { Column } from "@ant-design/charts";
 import SummaryCard from "../../components/summaryCard";
 import PageHeader from "../../components/pageHeader";
 import { categories, demoNotice } from "../../data/financeData";
+import { ThemeContext } from "../../theme/ThemeContext";
 import useFinance from "../../state/useFinance";
 import { calculateCategorySpend, filterTransactions, formatCurrency, getMonthlyTrend, summarizeTransactions } from "../../utils/finance";
 import styles from "./styles.module.css";
 
 const Reports = () => {
+    const { theme } = useContext(ThemeContext);
     const { transactions } = useFinance();
     const [period, setPeriod] = useState("6m");
     const [dateRange, setDateRange] = useState(() => {
@@ -58,7 +60,7 @@ const Reports = () => {
         tooltip: { items: [{ channel: "y", valueFormatter: (value) => formatCurrency(Number(value)) }] },
         height: 300,
         padding: [18, 20, 44, 72],
-    }), [chartData]);
+    }), [chartData, theme]);
     const maxCategoryAmount = categoryRows[0]?.amount ?? 0;
 
     return (

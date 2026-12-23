@@ -1,11 +1,13 @@
-﻿import { useMemo } from "react";
+﻿import { useContext, useMemo } from "react";
 import { Bar } from "@ant-design/charts";
 import { Card, Empty, Typography } from "antd";
 
 import { calculateCategorySpend, formatCurrency } from "../../utils/finance";
+import { ThemeContext } from "../../theme/ThemeContext";
 import styles from "./styles.module.css";
 
 const SpendingSummary = ({ transactions, categories, monthLabel }) => {
+    const { theme } = useContext(ThemeContext);
     const data = useMemo(() => {
         const totals = calculateCategorySpend(transactions);
         return categories
@@ -29,12 +31,12 @@ const SpendingSummary = ({ transactions, categories, monthLabel }) => {
             y: { title: false },
         },
         tooltip: {
-            items: [{ channel: "x", valueFormatter: (value) => formatCurrency(Number(value)) }],
+            items: [{ channel: "y", valueFormatter: (value) => formatCurrency(Number(value)) }],
         },
         style: { radius: 5 },
         height: Math.max(210, data.length * 44),
         padding: [12, 24, 30, 118],
-    }), [data]);
+    }), [data, theme]);
 
     return (
         <Card
