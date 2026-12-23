@@ -1,7 +1,52 @@
 ﻿.wrapper {
+    display: grid;
+    gap: 20px;
     width: 100%;
     max-width: var(--container-width);
     min-height: 60vh;
     margin: 0 auto;
-    padding: 32px var(--container-padding) 56px;
+    padding: 30px var(--container-padding) 56px;
+}
+
+.wrapper h1 {
+    margin-bottom: 7px !important;
+    font-size: clamp(25px, 3vw, 34px) !important;
+}
+
+.wrapper p {
+    margin-bottom: 0 !important;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+}
+
+.budgetCard {
+    min-width: 0;
+}
+
+.budgetCard h4 {
+    margin-bottom: 0 !important;
+}
+
+.limit {
+    margin: 3px 0 10px !important;
+    font-size: 25px !important;
+}
+
+.details {
+    margin-top: 8px;
+}
+
+.note h4 {
+    margin-bottom: 8px !important;
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        gap: 16px;
+        padding-top: 22px;
+    }
 }
