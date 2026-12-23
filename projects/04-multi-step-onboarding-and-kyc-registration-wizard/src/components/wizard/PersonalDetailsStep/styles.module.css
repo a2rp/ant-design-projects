@@ -8,6 +8,31 @@
     width: 100%;
 }
 
+.incomeField {
+    display: flex;
+    width: 100%;
+}
+
+.incomeNumber {
+    width: 100% !important;
+    min-width: 0;
+    flex: 1;
+}
+
+.currency {
+    display: inline-flex;
+    min-width: 56px;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 12px;
+    border: 1px solid #dfe3e8;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    background: #f5f6f8;
+    color: #59616d;
+    font-size: 13px;
+}
+
 .consent {
     grid-column: 1 / -1;
     margin-bottom: 0;
