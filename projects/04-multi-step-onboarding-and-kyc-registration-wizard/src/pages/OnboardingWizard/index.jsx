@@ -3,6 +3,7 @@ import { Alert, Button, Card, Form, Steps, Typography } from "antd";
 import wizardSteps from "../../data/wizardSteps.js";
 import PersonalDetailsStep from "../../components/wizard/PersonalDetailsStep/index.jsx";
 import AddressStep from "../../components/wizard/AddressStep/index.jsx";
+import DocumentUploadStep from "../../components/wizard/DocumentUploadStep/index.jsx";
 import styles from "./styles.module.css";
 
 const OnboardingWizard = () => {
@@ -29,7 +30,6 @@ const OnboardingWizard = () => {
                 <Typography.Title level={1} id="wizard-title">Create your profile</Typography.Title>
                 <Typography.Paragraph>Follow each step, then review the sample information before finishing.</Typography.Paragraph>
             </div>
-
             <Card className={styles.card}>
                 <Steps current={currentStep} items={wizardSteps.map(({ title }) => ({ title }))} />
                 <div className={styles.stepHeading} aria-live="polite">
@@ -37,7 +37,6 @@ const OnboardingWizard = () => {
                     <Typography.Paragraph>{isComplete ? "Your sample registration has been completed in this browser only." : step.description}</Typography.Paragraph>
                 </div>
                 <Alert className={styles.demoAlert} type="info" showIcon message="Demo only: use fictional details. Files stay in your browser and are never uploaded or saved." />
-
                 {isComplete ? (
                     <div className={styles.placeholder} role="status">
                         <Typography.Title level={3}>You’ve reached the end of the sample flow.</Typography.Title>
@@ -47,10 +46,11 @@ const OnboardingWizard = () => {
                     <Form form={form} layout="vertical" preserve className={styles.form}>
                         {currentStep === 0 ? <PersonalDetailsStep /> : null}
                         {currentStep === 1 ? <AddressStep /> : null}
-                        {currentStep >= 2 ? (
+                        {currentStep === 2 ? <DocumentUploadStep /> : null}
+                        {currentStep === 3 ? (
                             <div className={styles.placeholder}>
                                 <Typography.Title level={3}>{step.title}</Typography.Title>
-                                <Typography.Paragraph>Form fields for this step are being added.</Typography.Paragraph>
+                                <Typography.Paragraph>Review details will be added next.</Typography.Paragraph>
                             </div>
                         ) : null}
                         <div className={styles.actions}>

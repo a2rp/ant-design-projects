@@ -1,0 +1,43 @@
+﻿.content {
+    max-width: 680px;
+    margin-inline: auto;
+}
+
+.notice {
+    padding: 12px 14px;
+    border-left: 3px solid #3157d5;
+    border-radius: 4px 10px 10px 4px;
+    background: #f4f6ff;
+    color: #394767;
+    line-height: 1.6;
+}
+
+.dropArea {
+    border-radius: 12px;
+}
+
+.secondaryUpload {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #20242b;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondaryUpload:hover {
+    border-color: #3157d5;
+    color: #3157d5;
+}
+
+@media (max-width: 480px) {
+    .dropArea :global(.ant-upload-drag) {
+        padding-inline: 10px;
+    }
+
+    .dropArea :global(.ant-upload-text) {
+        font-size: 13px;
+    }
+}
