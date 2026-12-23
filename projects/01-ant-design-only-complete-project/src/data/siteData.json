@@ -1,0 +1,932 @@
+{
+    "site": {
+        "name": "Ant Design Only Complete Project",
+        "brandLabel": "Ant Design Showcase",
+        "description": "A route-based interactive showcase of Ant Design components, foundations, theming, and practical patterns.",
+        "logoPath": "/logo.png"
+    },
+    "navigation": [
+        {
+            "id": "home",
+            "label": "Home",
+            "path": "/",
+            "description": "Browse the complete Ant Design showcase.",
+            "icon": "grid"
+        },
+        {
+            "id": "foundations",
+            "label": "Foundations",
+            "path": "/foundations",
+            "description": "Learn the design foundations behind Ant Design.",
+            "icon": "sliders",
+            "children": [
+                {
+                    "id": "foundations-design-values",
+                    "label": "Design values",
+                    "path": "/foundations/design-values",
+                    "description": "Explore Design values examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-colors",
+                    "label": "Colors",
+                    "path": "/foundations/colors",
+                    "description": "Explore Colors examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-typography",
+                    "label": "Typography",
+                    "path": "/foundations/typography",
+                    "description": "Explore Typography examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-layout-and-grid",
+                    "label": "Layout and grid",
+                    "path": "/foundations/layout-and-grid",
+                    "description": "Explore Layout and grid examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-icons",
+                    "label": "Icons",
+                    "path": "/foundations/icons",
+                    "description": "Explore Icons examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-motion-and-transitions",
+                    "label": "Motion and transitions",
+                    "path": "/foundations/motion-and-transitions",
+                    "description": "Explore Motion and transitions examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "foundations-accessibility",
+                    "label": "Accessibility",
+                    "path": "/foundations/accessibility",
+                    "description": "Explore Accessibility examples and guidance.",
+                    "icon": "box"
+                }
+            ]
+        },
+        {
+            "id": "theming",
+            "label": "Theming",
+            "path": "/theming",
+            "description": "Understand tokens, algorithms, and theme configuration.",
+            "icon": "moon",
+            "children": [
+                {
+                    "id": "theming-config-provider",
+                    "label": "ConfigProvider",
+                    "path": "/theming/config-provider",
+                    "description": "Explore ConfigProvider examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-design-tokens",
+                    "label": "Design tokens",
+                    "path": "/theming/design-tokens",
+                    "description": "Explore Design tokens examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-theme-algorithms",
+                    "label": "Theme algorithms",
+                    "path": "/theming/theme-algorithms",
+                    "description": "Explore Theme algorithms examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-light-and-dark",
+                    "label": "Light and dark themes",
+                    "path": "/theming/light-and-dark",
+                    "description": "Explore Light and dark themes examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-component-tokens",
+                    "label": "Component tokens",
+                    "path": "/theming/component-tokens",
+                    "description": "Explore Component tokens examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-runtime-theme-switching",
+                    "label": "Runtime theme switching",
+                    "path": "/theming/runtime-theme-switching",
+                    "description": "Explore Runtime theme switching examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "theming-persistence-and-accessibility",
+                    "label": "Persistence and accessibility",
+                    "path": "/theming/persistence-and-accessibility",
+                    "description": "Explore Persistence and accessibility examples and guidance.",
+                    "icon": "box"
+                }
+            ]
+        },
+        {
+            "id": "components",
+            "label": "Components",
+            "path": "/components",
+            "description": "Browse Ant Design components by category.",
+            "icon": "box",
+            "children": [
+                {
+                    "id": "components-general",
+                    "label": "General",
+                    "path": "/components/general",
+                    "description": "Explore Ant Design general components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-button",
+                            "label": "Button",
+                            "path": "/components/general/button",
+                            "description": "Explore the Ant Design Button component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-float-button",
+                            "label": "FloatButton",
+                            "path": "/components/general/float-button",
+                            "description": "Explore the Ant Design FloatButton component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-icon",
+                            "label": "Icon",
+                            "path": "/components/general/icon",
+                            "description": "Explore the Ant Design Icon component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-typography",
+                            "label": "Typography",
+                            "path": "/components/general/typography",
+                            "description": "Explore the Ant Design Typography component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-layout",
+                    "label": "Layout",
+                    "path": "/components/layout",
+                    "description": "Explore Ant Design layout components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-divider",
+                            "label": "Divider",
+                            "path": "/components/layout/divider",
+                            "description": "Explore the Ant Design Divider component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-flex",
+                            "label": "Flex",
+                            "path": "/components/layout/flex",
+                            "description": "Explore the Ant Design Flex component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-grid",
+                            "label": "Grid",
+                            "path": "/components/layout/grid",
+                            "description": "Explore the Ant Design Grid component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-layout",
+                            "label": "Layout",
+                            "path": "/components/layout/layout",
+                            "description": "Explore the Ant Design Layout component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-masonry",
+                            "label": "Masonry",
+                            "path": "/components/layout/masonry",
+                            "description": "Explore the Ant Design Masonry component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-space",
+                            "label": "Space",
+                            "path": "/components/layout/space",
+                            "description": "Explore the Ant Design Space component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-splitter",
+                            "label": "Splitter",
+                            "path": "/components/layout/splitter",
+                            "description": "Explore the Ant Design Splitter component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-navigation",
+                    "label": "Navigation",
+                    "path": "/components/navigation",
+                    "description": "Explore Ant Design navigation components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-anchor",
+                            "label": "Anchor",
+                            "path": "/components/navigation/anchor",
+                            "description": "Explore the Ant Design Anchor component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-breadcrumb",
+                            "label": "Breadcrumb",
+                            "path": "/components/navigation/breadcrumb",
+                            "description": "Explore the Ant Design Breadcrumb component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-dropdown",
+                            "label": "Dropdown",
+                            "path": "/components/navigation/dropdown",
+                            "description": "Explore the Ant Design Dropdown component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-menu",
+                            "label": "Menu",
+                            "path": "/components/navigation/menu",
+                            "description": "Explore the Ant Design Menu component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-pagination",
+                            "label": "Pagination",
+                            "path": "/components/navigation/pagination",
+                            "description": "Explore the Ant Design Pagination component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-steps",
+                            "label": "Steps",
+                            "path": "/components/navigation/steps",
+                            "description": "Explore the Ant Design Steps component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tabs",
+                            "label": "Tabs",
+                            "path": "/components/navigation/tabs",
+                            "description": "Explore the Ant Design Tabs component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-data-entry",
+                    "label": "Data Entry",
+                    "path": "/components/data-entry",
+                    "description": "Explore Ant Design data entry components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-auto-complete",
+                            "label": "AutoComplete",
+                            "path": "/components/data-entry/auto-complete",
+                            "description": "Explore the Ant Design AutoComplete component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-cascader",
+                            "label": "Cascader",
+                            "path": "/components/data-entry/cascader",
+                            "description": "Explore the Ant Design Cascader component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-checkbox",
+                            "label": "Checkbox",
+                            "path": "/components/data-entry/checkbox",
+                            "description": "Explore the Ant Design Checkbox component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-color-picker",
+                            "label": "ColorPicker",
+                            "path": "/components/data-entry/color-picker",
+                            "description": "Explore the Ant Design ColorPicker component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-date-picker",
+                            "label": "DatePicker",
+                            "path": "/components/data-entry/date-picker",
+                            "description": "Explore the Ant Design DatePicker component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-form",
+                            "label": "Form",
+                            "path": "/components/data-entry/form",
+                            "description": "Explore the Ant Design Form component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-input",
+                            "label": "Input",
+                            "path": "/components/data-entry/input",
+                            "description": "Explore the Ant Design Input component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-input-number",
+                            "label": "InputNumber",
+                            "path": "/components/data-entry/input-number",
+                            "description": "Explore the Ant Design InputNumber component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-mentions",
+                            "label": "Mentions",
+                            "path": "/components/data-entry/mentions",
+                            "description": "Explore the Ant Design Mentions component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-radio",
+                            "label": "Radio",
+                            "path": "/components/data-entry/radio",
+                            "description": "Explore the Ant Design Radio component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-rate",
+                            "label": "Rate",
+                            "path": "/components/data-entry/rate",
+                            "description": "Explore the Ant Design Rate component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-select",
+                            "label": "Select",
+                            "path": "/components/data-entry/select",
+                            "description": "Explore the Ant Design Select component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-slider",
+                            "label": "Slider",
+                            "path": "/components/data-entry/slider",
+                            "description": "Explore the Ant Design Slider component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-switch",
+                            "label": "Switch",
+                            "path": "/components/data-entry/switch",
+                            "description": "Explore the Ant Design Switch component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-time-picker",
+                            "label": "TimePicker",
+                            "path": "/components/data-entry/time-picker",
+                            "description": "Explore the Ant Design TimePicker component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-transfer",
+                            "label": "Transfer",
+                            "path": "/components/data-entry/transfer",
+                            "description": "Explore the Ant Design Transfer component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tree-select",
+                            "label": "TreeSelect",
+                            "path": "/components/data-entry/tree-select",
+                            "description": "Explore the Ant Design TreeSelect component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-upload",
+                            "label": "Upload",
+                            "path": "/components/data-entry/upload",
+                            "description": "Explore the Ant Design Upload component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-data-display",
+                    "label": "Data Display",
+                    "path": "/components/data-display",
+                    "description": "Explore Ant Design data display components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-avatar",
+                            "label": "Avatar",
+                            "path": "/components/data-display/avatar",
+                            "description": "Explore the Ant Design Avatar component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-badge",
+                            "label": "Badge",
+                            "path": "/components/data-display/badge",
+                            "description": "Explore the Ant Design Badge component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-calendar",
+                            "label": "Calendar",
+                            "path": "/components/data-display/calendar",
+                            "description": "Explore the Ant Design Calendar component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-card",
+                            "label": "Card",
+                            "path": "/components/data-display/card",
+                            "description": "Explore the Ant Design Card component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-carousel",
+                            "label": "Carousel",
+                            "path": "/components/data-display/carousel",
+                            "description": "Explore the Ant Design Carousel component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-collapse",
+                            "label": "Collapse",
+                            "path": "/components/data-display/collapse",
+                            "description": "Explore the Ant Design Collapse component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-descriptions",
+                            "label": "Descriptions",
+                            "path": "/components/data-display/descriptions",
+                            "description": "Explore the Ant Design Descriptions component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-empty",
+                            "label": "Empty",
+                            "path": "/components/data-display/empty",
+                            "description": "Explore the Ant Design Empty component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-image",
+                            "label": "Image",
+                            "path": "/components/data-display/image",
+                            "description": "Explore the Ant Design Image component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-list",
+                            "label": "List",
+                            "path": "/components/data-display/list",
+                            "description": "Explore the Ant Design List component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-listy",
+                            "label": "Listy",
+                            "path": "/components/data-display/listy",
+                            "description": "Explore the Ant Design Listy component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-popover",
+                            "label": "Popover",
+                            "path": "/components/data-display/popover",
+                            "description": "Explore the Ant Design Popover component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-qrcode",
+                            "label": "QRCode",
+                            "path": "/components/data-display/q-r-code",
+                            "description": "Explore the Ant Design QRCode component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-segmented",
+                            "label": "Segmented",
+                            "path": "/components/data-display/segmented",
+                            "description": "Explore the Ant Design Segmented component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-statistic",
+                            "label": "Statistic",
+                            "path": "/components/data-display/statistic",
+                            "description": "Explore the Ant Design Statistic component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-table",
+                            "label": "Table",
+                            "path": "/components/data-display/table",
+                            "description": "Explore the Ant Design Table component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tag",
+                            "label": "Tag",
+                            "path": "/components/data-display/tag",
+                            "description": "Explore the Ant Design Tag component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-timeline",
+                            "label": "Timeline",
+                            "path": "/components/data-display/timeline",
+                            "description": "Explore the Ant Design Timeline component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tooltip",
+                            "label": "Tooltip",
+                            "path": "/components/data-display/tooltip",
+                            "description": "Explore the Ant Design Tooltip component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tour",
+                            "label": "Tour",
+                            "path": "/components/data-display/tour",
+                            "description": "Explore the Ant Design Tour component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-tree",
+                            "label": "Tree",
+                            "path": "/components/data-display/tree",
+                            "description": "Explore the Ant Design Tree component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-feedback",
+                    "label": "Feedback",
+                    "path": "/components/feedback",
+                    "description": "Explore Ant Design feedback components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-alert",
+                            "label": "Alert",
+                            "path": "/components/feedback/alert",
+                            "description": "Explore the Ant Design Alert component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-drawer",
+                            "label": "Drawer",
+                            "path": "/components/feedback/drawer",
+                            "description": "Explore the Ant Design Drawer component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-message",
+                            "label": "Message",
+                            "path": "/components/feedback/message",
+                            "description": "Explore the Ant Design Message component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-modal",
+                            "label": "Modal",
+                            "path": "/components/feedback/modal",
+                            "description": "Explore the Ant Design Modal component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-notification",
+                            "label": "Notification",
+                            "path": "/components/feedback/notification",
+                            "description": "Explore the Ant Design Notification component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-popconfirm",
+                            "label": "Popconfirm",
+                            "path": "/components/feedback/popconfirm",
+                            "description": "Explore the Ant Design Popconfirm component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-progress",
+                            "label": "Progress",
+                            "path": "/components/feedback/progress",
+                            "description": "Explore the Ant Design Progress component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-result",
+                            "label": "Result",
+                            "path": "/components/feedback/result",
+                            "description": "Explore the Ant Design Result component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-skeleton",
+                            "label": "Skeleton",
+                            "path": "/components/feedback/skeleton",
+                            "description": "Explore the Ant Design Skeleton component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-spin",
+                            "label": "Spin",
+                            "path": "/components/feedback/spin",
+                            "description": "Explore the Ant Design Spin component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-watermark",
+                            "label": "Watermark",
+                            "path": "/components/feedback/watermark",
+                            "description": "Explore the Ant Design Watermark component.",
+                            "icon": "box"
+                        }
+                    ]
+                },
+                {
+                    "id": "components-other",
+                    "label": "Other",
+                    "path": "/components/other",
+                    "description": "Explore Ant Design other components.",
+                    "icon": "box",
+                    "children": [
+                        {
+                            "id": "component-affix",
+                            "label": "Affix",
+                            "path": "/components/other/affix",
+                            "description": "Explore the Ant Design Affix component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-app",
+                            "label": "App",
+                            "path": "/components/other/app",
+                            "description": "Explore the Ant Design App component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-border-beam",
+                            "label": "BorderBeam",
+                            "path": "/components/other/border-beam",
+                            "description": "Explore the Ant Design BorderBeam component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-config-provider",
+                            "label": "ConfigProvider",
+                            "path": "/components/other/config-provider",
+                            "description": "Explore the Ant Design ConfigProvider component.",
+                            "icon": "box"
+                        },
+                        {
+                            "id": "component-util",
+                            "label": "Util",
+                            "path": "/components/other/util",
+                            "description": "Explore the Ant Design Util component.",
+                            "icon": "box"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "pro-components",
+            "label": "Pro Components",
+            "path": "/pro-components",
+            "description": "Explore the official Ant Design Pro component family.",
+            "icon": "layers",
+            "children": [
+                {
+                    "id": "pro-components-pro-layout",
+                    "label": "ProLayout",
+                    "path": "/pro-components/pro-layout",
+                    "description": "Explore ProLayout examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "pro-components-pro-form",
+                    "label": "ProForm",
+                    "path": "/pro-components/pro-form",
+                    "description": "Explore ProForm examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "pro-components-pro-table",
+                    "label": "ProTable",
+                    "path": "/pro-components/pro-table",
+                    "description": "Explore ProTable examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "pro-components-pro-descriptions",
+                    "label": "ProDescriptions",
+                    "path": "/pro-components/pro-descriptions",
+                    "description": "Explore ProDescriptions examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "pro-components-pro-list",
+                    "label": "ProList",
+                    "path": "/pro-components/pro-list",
+                    "description": "Explore ProList examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "pro-components-editable-pro-table",
+                    "label": "EditableProTable",
+                    "path": "/pro-components/editable-pro-table",
+                    "description": "Explore EditableProTable examples and guidance.",
+                    "icon": "box"
+                }
+            ]
+        },
+        {
+            "id": "guides",
+            "label": "Utilities and Guides",
+            "path": "/guides",
+            "description": "Apply Ant Design to common interface tasks.",
+            "icon": "tools",
+            "children": [
+                {
+                    "id": "guides-form-validation",
+                    "label": "Form validation",
+                    "path": "/guides/form-validation",
+                    "description": "Explore Form validation examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "guides-table-filtering-and-pagination",
+                    "label": "Table filtering and pagination",
+                    "path": "/guides/table-filtering-and-pagination",
+                    "description": "Explore Table filtering and pagination examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "guides-overlays-and-feedback",
+                    "label": "Overlays and feedback",
+                    "path": "/guides/overlays-and-feedback",
+                    "description": "Explore Overlays and feedback examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "guides-responsive-composition",
+                    "label": "Responsive composition",
+                    "path": "/guides/responsive-composition",
+                    "description": "Explore Responsive composition examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "guides-localization",
+                    "label": "Localization",
+                    "path": "/guides/localization",
+                    "description": "Explore Localization examples and guidance.",
+                    "icon": "box"
+                },
+                {
+                    "id": "guides-reusable-patterns",
+                    "label": "Reusable patterns",
+                    "path": "/guides/reusable-patterns",
+                    "description": "Explore Reusable patterns examples and guidance.",
+                    "icon": "box"
+                }
+            ]
+        }
+    ],
+    "externalLinks": {
+        "portfolio": {
+            "label": "Portfolio",
+            "href": "https://www.ashishranjan.net/",
+            "type": "website"
+        },
+        "github": {
+            "label": "GitHub",
+            "href": "https://github.com/a2rp",
+            "type": "developer"
+        },
+        "publicRepositories": {
+            "label": "Public repositories",
+            "href": "https://github.com/a2rp?tab=repositories",
+            "type": "repository"
+        },
+        "linkedin": {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/aashishranjan",
+            "type": "social"
+        },
+        "facebook": {
+            "label": "Facebook",
+            "href": "https://www.facebook.com/theash.ashish/",
+            "type": "social"
+        },
+        "youtube": {
+            "label": "YouTube",
+            "href": "https://www.youtube.com/@ashishranjan-ashz",
+            "type": "social"
+        },
+        "codepen": {
+            "label": "CodePen",
+            "href": "https://codepen.io/ash1198",
+            "type": "developer"
+        },
+        "email": {
+            "label": "Email",
+            "href": "mailto:ash.ranjan09@gmail.com",
+            "type": "contact"
+        }
+    },
+    "supportLinks": {
+        "supportPage": {
+            "label": "Support page",
+            "href": "https://a2rp-donation-page.netlify.app/"
+        },
+        "buyMeACoffee": {
+            "label": "Buy Me a Coffee",
+            "href": "https://buymeacoffee.com/a2rp"
+        },
+        "patreon": {
+            "label": "Patreon",
+            "href": "https://www.patreon.com/a2rp"
+        }
+    },
+    "references": {
+        "antDesign": {
+            "label": "Ant Design documentation",
+            "href": "https://ant.design/components/overview/"
+        },
+        "foundations": {
+            "label": "Design principles",
+            "href": "https://ant.design/docs/spec/introduce/"
+        },
+        "theming": {
+            "label": "Customize theme",
+            "href": "https://ant.design/docs/react/customize-theme/"
+        },
+        "proComponents": {
+            "label": "Pro Components",
+            "href": "https://procomponents.ant.design/"
+        },
+        "repository": {
+            "label": "Ant Design source repository",
+            "href": "https://github.com/ant-design/ant-design"
+        }
+    },
+    "footer": {
+        "copyrightText": "Ant Design Only Complete Project",
+        "builtByText": "Built by",
+        "authorName": "Ashish Ranjan",
+        "profileLinkId": "portfolio",
+        "socialLinkIds": [
+            "linkedin",
+            "facebook",
+            "youtube"
+        ],
+        "developerLinkIds": [
+            "github",
+            "codepen",
+            "publicRepositories"
+        ],
+        "supportLinkIds": [
+            "supportPage",
+            "buyMeACoffee",
+            "patreon"
+        ],
+        "sidebarProfileLinkIds": [
+            "portfolio",
+            "github",
+            "publicRepositories",
+            "linkedin",
+            "facebook",
+            "youtube",
+            "codepen",
+            "email"
+        ],
+        "sidebarSupportLinkIds": [
+            "supportPage",
+            "buyMeACoffee",
+            "patreon"
+        ]
+    }
+}
