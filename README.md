@@ -55,6 +55,17 @@ A responsive, single-page onboarding demo with four validated steps for fictiona
 - **Project README:** [Read setup and coverage](projects/04-multi-step-onboarding-and-kyc-registration-wizard/README.md)
 
 ![Multi-step onboarding wizard](projects/04-multi-step-onboarding-and-kyc-registration-wizard/screenshot.png)
+
+### 05 - Personal Finance and Expense Tracker
+
+A responsive, multi-route Ledgerly finance dashboard with fictional transactions, editable monthly budgets, search and filters, and income-versus-expense reports. Demo changes stay in page memory and reset on refresh.
+
+- **Project directory:** `projects/05-personal-finance-and-expense-tracker`
+- **Live site:** [05-personal-finance-and-expense-tra.vercel.app](https://05-personal-finance-and-expense-tra.vercel.app)
+- **Project README:** [Read setup, routes, and features](projects/05-personal-finance-and-expense-tracker/README.md)
+
+![Ledgerly personal finance dashboard](projects/05-personal-finance-and-expense-tracker/screenshot.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
