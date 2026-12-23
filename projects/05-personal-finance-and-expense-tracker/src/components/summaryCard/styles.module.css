@@ -1,0 +1,16 @@
+﻿.card {
+    height: 100%;
+}
+
+.card :global(.ant-statistic-title) {
+    color: var(--color-text-muted);
+}
+
+.card :global(.ant-statistic-content) {
+    font-size: clamp(20px, 2.3vw, 28px);
+}
+
+.card :global(.ant-statistic-content-prefix) {
+    margin-inline-end: 8px;
+    font-size: 16px;
+}

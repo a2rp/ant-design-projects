@@ -29,17 +29,6 @@
     margin-top: 0;
 }
 
-.summaryCard {
-    height: 100%;
-}
-
-.summaryCard :global(.ant-statistic-title) {
-    color: var(--color-text-muted);
-}
-
-.summaryCard :global(.ant-statistic-content) {
-    font-size: clamp(20px, 2.3vw, 28px);
-}
 
 .contentGrid {
     align-items: stretch;

@@ -1,9 +1,10 @@
 ﻿import { useMemo, useState } from "react";
-import { Alert, Button, Card, Col, Flex, List, Progress, Row, Select, Space, Statistic, Tag, Typography } from "antd";
+import { Alert, Button, Card, Col, Flex, List, Progress, Row, Select, Space, Tag, Typography } from "antd";
 import { ArrowDownOutlined, ArrowRightOutlined, ArrowUpOutlined, WalletOutlined } from "@ant-design/icons";
 import { NavLink } from "react-router-dom";
 
 import { categories, demoNotice, sampleBudgets, sampleTransactions } from "../../data/financeData";
+import SummaryCard from "../../components/summaryCard";
 import { calculateCategorySpend, formatCurrency, formatDate, getCurrentMonthKey, getMonthKey, summarizeTransactions } from "../../utils/finance";
 import styles from "./styles.module.css";
 
@@ -41,10 +42,10 @@ const Overview = () => {
             <Alert className={styles.notice} type="info" showIcon message={demoNotice} />
 
             <Row gutter={[16, 16]} className={styles.summaryGrid}>
-                <Col xs={24} sm={12} xl={6}><Card className={styles.summaryCard}><Statistic title="Income" value={summary.income} formatter={(value) => formatCurrency(value)} prefix={<ArrowDownOutlined />} /></Card></Col>
-                <Col xs={24} sm={12} xl={6}><Card className={styles.summaryCard}><Statistic title="Expenses" value={summary.expenses} formatter={(value) => formatCurrency(value)} prefix={<ArrowUpOutlined />} /></Card></Col>
-                <Col xs={24} sm={12} xl={6}><Card className={styles.summaryCard}><Statistic title="Net cash flow" value={summary.balance} formatter={(value) => formatCurrency(value)} /></Card></Col>
-                <Col xs={24} sm={12} xl={6}><Card className={styles.summaryCard}><Statistic title="Budget remaining" value={budgetLeft} formatter={(value) => formatCurrency(value)} prefix={<WalletOutlined />} /></Card></Col>
+                <Col xs={24} sm={12} xl={6}><SummaryCard title="Income" value={summary.income} icon={<ArrowDownOutlined />} tone="positive" /></Col>
+                <Col xs={24} sm={12} xl={6}><SummaryCard title="Expenses" value={summary.expenses} icon={<ArrowUpOutlined />} /></Col>
+                <Col xs={24} sm={12} xl={6}><SummaryCard title="Net cash flow" value={summary.balance} tone={summary.balance >= 0 ? "positive" : undefined} /></Col>
+                <Col xs={24} sm={12} xl={6}><SummaryCard title="Budget remaining" value={budgetLeft} icon={<WalletOutlined />} tone={budgetLeft >= 0 ? "positive" : undefined} /></Col>
             </Row>
 
             <Row gutter={[20, 20]} className={styles.contentGrid}>
