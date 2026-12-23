@@ -8,6 +8,7 @@ import useFinance from "../../state/useFinance";
 import SummaryCard from "../../components/summaryCard";
 import SpendingSummary from "../../components/spendingSummary";
 import { calculateCategorySpend, formatCurrency, formatDate, getCurrentMonthKey, getMonthKey, summarizeTransactions } from "../../utils/finance";
+import PageHeader from "../../components/pageHeader";
 import styles from "./styles.module.css";
 
 const buildMonthOptions = () => {
@@ -35,13 +36,7 @@ const Overview = () => {
 
     return (
         <section className={styles.wrapper}>
-            <Flex className={styles.pageHeading} align="center" justify="space-between" wrap="wrap" gap={16}>
-                <div>
-                    <Typography.Title level={1}>Your money, clearly in view.</Typography.Title>
-                    <Typography.Paragraph type="secondary">A simple look at this month’s sample income, spending, and plans.</Typography.Paragraph>
-                </div>
-                <Select aria-label="Choose overview month" value={month} options={monthOptions} onChange={setMonth} className={styles.monthSelect} />
-            </Flex>
+            <PageHeader title="Your money, clearly in view." description="A simple look at the sample income, spending, and plans for this month." extra={<Select aria-label="Choose overview month" value={month} options={monthOptions} onChange={setMonth} className={styles.monthSelect} />} />
 
             <Alert className={styles.notice} type="info" showIcon message={demoNotice} />
 

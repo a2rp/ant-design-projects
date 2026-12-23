@@ -4,6 +4,7 @@ import { Alert, Card, Col, DatePicker, Empty, Flex, Progress, Row, Segmented, Sp
 import { Column } from "@ant-design/charts";
 
 import SummaryCard from "../../components/summaryCard";
+import PageHeader from "../../components/pageHeader";
 import { categories, demoNotice } from "../../data/financeData";
 import useFinance from "../../state/useFinance";
 import { calculateCategorySpend, filterTransactions, formatCurrency, getMonthlyTrend, summarizeTransactions } from "../../utils/finance";
@@ -62,16 +63,7 @@ const Reports = () => {
 
     return (
         <section className={styles.wrapper}>
-            <Flex align="flex-end" justify="space-between" wrap="wrap" gap={16}>
-                <div>
-                    <Typography.Title level={1}>Reports</Typography.Title>
-                    <Typography.Paragraph type="secondary">A simple view of sample cash flow and where expenses go.</Typography.Paragraph>
-                </div>
-                <Space wrap size={[10, 10]} className={styles.filters}>
-                    <Segmented aria-label="Report date preset" value={period} options={[{ label: "30 days", value: "30d" }, { label: "90 days", value: "90d" }, { label: "6 months", value: "6m" }]} onChange={applyPreset} />
-                    <DatePicker.RangePicker aria-label="Choose custom report date range" value={period === "custom" ? dateRange : null} onChange={(dates) => { setPeriod("custom"); setDateRange(dates); }} />
-                </Space>
-            </Flex>
+            <PageHeader title="Reports" description="A simple view of sample cash flow and where expenses go." extra={<Space wrap size={[10, 10]} className={styles.filters}><Segmented aria-label="Report date preset" value={period === "custom" ? undefined : period} options={[{ label: "30 days", value: "30d" }, { label: "90 days", value: "90d" }, { label: "6 months", value: "6m" }]} onChange={applyPreset} /><DatePicker.RangePicker aria-label="Choose custom report date range" value={period === "custom" ? dateRange : null} onChange={(dates) => { setPeriod("custom"); setDateRange(dates); }} /></Space>} />
             <Alert type="info" showIcon message={demoNotice} />
 
             <Row gutter={[16, 16]}>

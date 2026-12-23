@@ -1,0 +1,5 @@
+﻿.wrapper { display: grid; gap: 14px; width: 100%; }
+.copy h1 { margin-bottom: 7px !important; font-size: clamp(25px, 3vw, 34px) !important; }
+.copy p { margin-bottom: 0 !important; }
+.extra { max-width: 100%; }
+.breadcrumb { font-size: 13px; }

@@ -7,6 +7,7 @@ import SummaryCard from "../../components/summaryCard";
 import { categories, demoNotice } from "../../data/financeData";
 import useFinance from "../../state/useFinance";
 import { calculateCategorySpend, formatCurrency, getCurrentMonthLabel } from "../../utils/finance";
+import PageHeader from "../../components/pageHeader";
 import styles from "./styles.module.css";
 
 const Budgets = () => {
@@ -36,13 +37,7 @@ const Budgets = () => {
 
     return (
         <section className={styles.wrapper}>
-            <Flex align="flex-end" justify="space-between" wrap="wrap" gap={12}>
-                <div>
-                    <Typography.Title level={1}>Budgets</Typography.Title>
-                    <Typography.Paragraph type="secondary">Simple monthly limits to help keep sample spending in perspective.</Typography.Paragraph>
-                </div>
-                <Tag>{getCurrentMonthLabel()}</Tag>
-            </Flex>
+            <PageHeader title="Budgets" description="Simple monthly limits to help keep sample spending in perspective." extra={<Tag>{getCurrentMonthLabel()}</Tag>} />
             <Alert type="info" showIcon message={demoNotice} />
 
             <Row gutter={[16, 16]}>

@@ -1,11 +1,12 @@
 ﻿import { useMemo, useState } from "react";
-import { Alert, App as AntdApp, Button, Card, DatePicker, Flex, Input, Popconfirm, Select, Space, Table, Tag, Typography } from "antd";
+import { Alert, App as AntdApp, Button, Card, DatePicker, Input, Popconfirm, Select, Space, Table, Tag, Typography } from "antd";
 import { EditOutlined, PlusOutlined } from "@ant-design/icons";
 
 import TransactionDrawer from "../../components/transactionDrawer";
 import { categories, demoNotice } from "../../data/financeData";
 import useFinance from "../../state/useFinance";
 import { filterTransactions, formatCurrency, formatDate } from "../../utils/finance";
+import PageHeader from "../../components/pageHeader";
 import styles from "./styles.module.css";
 
 const Transactions = () => {
@@ -91,16 +92,7 @@ const Transactions = () => {
 
     return (
         <section className={styles.wrapper}>
-            <Flex align="flex-end" justify="space-between" wrap="wrap" gap={12}>
-                <div>
-                    <Typography.Title level={1}>Transactions</Typography.Title>
-                    <Typography.Paragraph type="secondary">Browse and filter the fictional income and expenses that power this demo.</Typography.Paragraph>
-                </div>
-                <Space wrap>
-                    <Typography.Text type="secondary">Showing {filteredData.length} of {transactions.length} sample entries</Typography.Text>
-                    <Button type="primary" icon={<PlusOutlined />} onClick={openAddDrawer}>Add transaction</Button>
-                </Space>
-            </Flex>
+            <PageHeader title="Transactions" description="Browse and filter the fictional income and expenses that power this demo." extra={<Space wrap><Typography.Text type="secondary">Showing {filteredData.length} of {transactions.length} sample entries</Typography.Text><Button type="primary" icon={<PlusOutlined />} onClick={openAddDrawer}>Add transaction</Button></Space>} />
             <Alert type="info" showIcon message={demoNotice} />
             <Card className={styles.tableCard}>
                 <Space className={styles.filters} wrap size={[10, 10]}>
