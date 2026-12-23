@@ -1,0 +1,75 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+}
+
+.pageHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pageHeading h2 {
+    margin: 0 0 4px !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0;
+}
+
+.sectionCard :global(.ant-card-body) {
+    padding: 20px;
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+    gap: 16px;
+}
+
+.fieldList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.fieldCard :global(.ant-card-body) {
+    padding: 16px;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) minmax(150px, 1fr);
+    column-gap: 16px;
+}
+
+.emptyFields {
+    display: grid;
+    min-height: 96px;
+    place-items: center;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+    .pageHeading {
+        flex-direction: column;
+    }
+
+    .detailsGrid,
+    .fieldGrid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

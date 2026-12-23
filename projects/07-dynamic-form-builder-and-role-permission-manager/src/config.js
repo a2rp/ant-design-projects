@@ -25,13 +25,13 @@ const routes = [
         path: "/forms/new",
         label: "Create form",
         description: "Create a form and build its fields.",
-        load: routePlaceholder,
+        load: () => import("./pages/formBuilder"),
     },
     {
         path: "/forms/:formId",
         label: "Edit form",
         description: "Edit and preview a saved form template.",
-        load: routePlaceholder,
+        load: () => import("./pages/formBuilder"),
     },
     {
         path: "/roles",
