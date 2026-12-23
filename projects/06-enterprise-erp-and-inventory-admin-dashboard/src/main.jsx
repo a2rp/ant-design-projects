@@ -4,6 +4,7 @@ import { ConfigProvider } from "antd";
 
 import ErrorBoundary from "./components/errorBoundary";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { ErpDataProvider } from "./context/ErpDataContext";
 import { getAntTheme } from "./theme/antdTheme";
 import App from "./App.jsx";
 
@@ -24,5 +25,7 @@ function ThemedApplication() {
 }
 
 createRoot(document.getElementById("root")).render(
-    <ThemeProvider><ThemedApplication /></ThemeProvider>,
+    <ThemeProvider>
+        <ErpDataProvider><ThemedApplication /></ErpDataProvider>
+    </ThemeProvider>,
 );
