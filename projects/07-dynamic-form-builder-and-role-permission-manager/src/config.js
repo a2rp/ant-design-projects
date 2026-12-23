@@ -19,7 +19,7 @@ const routes = [
         path: "/forms",
         label: "Forms",
         description: "Browse and manage reusable form templates.",
-        load: routePlaceholder,
+        load: () => import("./pages/forms"),
     },
     {
         path: "/forms/new",
