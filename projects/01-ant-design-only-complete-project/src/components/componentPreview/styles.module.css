@@ -1,0 +1,21 @@
+.preview {
+    display: grid;
+    min-height: 8rem;
+    align-content: center;
+    gap: 1rem;
+    overflow: auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background-color: var(--color-surface);
+
+    .slide {
+        display: grid;
+        min-height: 8rem;
+        place-items: center;
+        border-radius: 0.65rem;
+        background-color: var(--color-surface-muted);
+        color: var(--color-text);
+        font-weight: 600;
+    }
+}
