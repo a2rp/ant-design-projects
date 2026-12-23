@@ -35,6 +35,16 @@ A responsive, single-page Taskflow SaaS marketing demo with feature sections, mo
 
 ![Taskflow SaaS landing page](projects/02-saas-product-landing-and-pricing/docs/screenshots/home.png)
 
+### 03 - Personal Portfolio and Resume Hub
+
+A responsive, single-page portfolio for Ashish Ranjan, with a filterable project collection, skills, project journey, light and dark themes, resume links, and a validated email-draft contact form.
+
+- **Project directory:** `projects/03-personal-portfolio-and-resume-hub`
+- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/03-personal-portfolio-and-resume-hub)
+- **Project README:** [Read setup and features](projects/03-personal-portfolio-and-resume-hub/README.md)
+
+![Personal Portfolio and Resume Hub homepage](projects/03-personal-portfolio-and-resume-hub/docs/screenshots/home.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
