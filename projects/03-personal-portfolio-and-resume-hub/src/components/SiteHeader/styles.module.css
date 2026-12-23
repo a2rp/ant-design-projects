@@ -1,0 +1,107 @@
+.header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    border-bottom: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-page) 90%, transparent);
+    backdrop-filter: blur(16px);
+}
+
+.inner {
+    display: flex;
+    width: min(1180px, calc(100% - 48px));
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin: 0 auto;
+}
+
+.brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 11px;
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 42px;
+    height: 30px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.desktopNav {
+    flex: 1;
+    min-width: 0;
+}
+
+.desktopNav :global(.ant-anchor) {
+    justify-content: center;
+}
+
+.desktopNav :global(.ant-anchor-link-title) {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.desktopNav :global(.ant-anchor-link-title-active),
+.desktopNav :global(.ant-anchor-link-title:hover) {
+    color: var(--color-primary-strong);
+}
+
+.actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.contactButton {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+}
+
+.menuButton {
+    display: none;
+}
+
+.drawerContact {
+    margin-top: 24px;
+}
+
+@media (max-width: 860px) {
+    .inner {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .desktopNav,
+    .contactButton {
+        display: none;
+    }
+
+    .menuButton {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 420px) {
+    .inner {
+        width: calc(100% - 24px);
+        min-height: 68px;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .brand img {
+        width: 36px;
+        height: 26px;
+    }
+}
