@@ -1,7 +1,39 @@
 ﻿.wrapper {
+    display: grid;
+    gap: 20px;
     width: 100%;
     max-width: var(--container-width);
     min-height: 60vh;
     margin: 0 auto;
-    padding: 32px var(--container-padding) 56px;
+    padding: 30px var(--container-padding) 56px;
+}
+
+.wrapper h1 {
+    margin-bottom: 7px !important;
+    font-size: clamp(25px, 3vw, 34px) !important;
+}
+
+.wrapper p {
+    margin-bottom: 0 !important;
+}
+
+.card {
+    height: 100%;
+    min-width: 0;
+}
+
+.categoryList {
+    width: 100%;
+}
+
+.category {
+    display: grid;
+    gap: 7px;
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        gap: 16px;
+        padding-top: 22px;
+    }
 }
