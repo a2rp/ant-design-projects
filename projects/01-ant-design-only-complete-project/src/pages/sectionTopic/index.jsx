@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { ArrowLeftOutlined, ArrowRightOutlined, ExportOutlined } from "@ant-design/icons";
 import { Alert, Breadcrumb, Button, Card, Col, Divider, Flex, Row, Tag, Typography } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
+import lessonContent from "../../data/lessonContent.js";
 import siteData from "../../data/siteData.json";
 import styles from "./styles.module.css";
 
@@ -98,9 +99,10 @@ const SectionTopicPage = () => {
     const previous = topicIndex > 0 ? topicList[topicIndex - 1] : null;
     const next = topicIndex >= 0 ? topicList[topicIndex + 1] : null;
     const slug = location.pathname.split("/").at(-1);
+    const lesson = lessonContent[slug];
     const reference = section ? getReference(section.id, slug) : siteData.references.antDesign;
-    const checklist = learningDetails[slug] ?? ["Understand the purpose", "Use an appropriate example", "Check accessibility and responsive behavior"];
-    const code = sampleMarkup[slug] ?? "Use the component API for the task and keep the behavior easy to understand.";
+    const checklist = lesson?.checklist ?? learningDetails[slug] ?? ["Understand the purpose", "Use an appropriate example", "Check accessibility and responsive behavior"];
+    const code = lesson?.example ?? sampleMarkup[slug] ?? "Use the component API for the task and keep the behavior easy to understand.";
 
     if (!topic || !section) {
         return <Alert type="warning" message="Learning topic not found" />;
@@ -129,7 +131,10 @@ const SectionTopicPage = () => {
                 <Col xs={24} lg={15}>
                     <Card title="What to understand" className={styles.lessonCard}>
                         <Typography.Paragraph>
-                            {topic.description} This guide connects the design idea to practical React and Ant Design work. Start with the purpose, inspect the example, then adapt it to the information and actions in your own interface.
+                            {lesson?.concept ?? topic.description}
+                        </Typography.Paragraph>
+                        <Typography.Paragraph>
+                            {lesson?.when ?? "Start with the purpose, inspect the example, then adapt it to the information and actions in your own interface."}
                         </Typography.Paragraph>
                         <Flex vertical gap="small">
                             {checklist.map((item) => <Typography.Text key={item}>• {item}</Typography.Text>)}
@@ -137,7 +142,7 @@ const SectionTopicPage = () => {
                     </Card>
                 </Col>
                 <Col xs={24} lg={9}>
-                    <Card title="A practical example" className={styles.lessonCard}>
+                    <Card title="Example" className={styles.lessonCard}>
                         <pre className={styles.code}><code>{code}</code></pre>
                         <Typography.Paragraph type="secondary">
                             Keep the example small while learning the pattern. Add validation, loading, and error states when the real task needs them.
@@ -149,9 +154,12 @@ const SectionTopicPage = () => {
             <section className={styles.practice} aria-labelledby="practice-title">
                 <Typography.Title id="practice-title" level={2}>Practice and check your result</Typography.Title>
                 <Typography.Paragraph>
-                    Build a small example for this topic, then check each item below. The right pattern should remain understandable with keyboard navigation, at a narrow viewport, and when data is empty or invalid.
+                    {lesson?.practice ?? "Build a small example for this topic, then check each item below."}
                 </Typography.Paragraph>
                 <Card className={styles.lessonCard}>
+                    <Typography.Paragraph strong>Answer</Typography.Paragraph>
+                    <Typography.Paragraph>{lesson?.answer ?? "Use the checklist to verify the example."}</Typography.Paragraph>
+                    {lesson?.commonMistake ? <Alert type="warning" showIcon message="Common mistake" description={lesson.commonMistake} /> : null}
                     <ul>{checklist.map((item) => <li key={item}>{item}</li>)}</ul>
                 </Card>
             </section>
