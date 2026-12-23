@@ -1,0 +1,39 @@
+﻿.review {
+    display: grid;
+    gap: 20px;
+}
+
+.intro {
+    margin-bottom: 0;
+    color: #68707c;
+}
+
+.group {
+    padding: 18px 20px;
+    border: 1px solid #e5e8ec;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.groupHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.groupHeader h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.consent {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .group {
+        padding: 14px;
+    }
+}
