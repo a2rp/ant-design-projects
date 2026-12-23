@@ -8,9 +8,15 @@ Northstar ERP is a responsive, multi-route operations dashboard built with React
 
 Explore Northstar ERP at [06-enterprise-erp-and-inventory-adm.vercel.app](https://06-enterprise-erp-and-inventory-adm.vercel.app). The overview and nested routes are configured to load directly.
 
-## Screenshot
+**Project folder:** [Browse the source on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/06-enterprise-erp-and-inventory-admin-dashboard)
+
+## Screenshots
 
 ![Northstar ERP operations overview](screenshot.png)
+
+The overview screenshot includes the latest footer credit. The mobile screenshot shows the hamburger navigation open on the Products route, with Inventory expanded and Products highlighted after a direct page load.
+
+![Northstar ERP mobile navigation with Products selected](screenshots/mobile-navigation.png)
 
 ## Pages
 
@@ -30,12 +36,12 @@ Unknown paths show a not-found page. Routes load lazily and support direct navig
 ## Ant Design topics demonstrated
 
 - `ConfigProvider`, design tokens, and light/dark theme algorithms
-- `Layout`, collapsible `Sider`, `Menu`, `Breadcrumb`, and responsive layouts
+- `Layout`, collapsible `Sider`, responsive mobile `Drawer` navigation, `Menu`, `Breadcrumb`, and responsive layouts
 - `Table` sorting, filters, expanded rows, fixed columns, selection, and pagination
 - `Form`, `Drawer`, `Modal`, `Select`, `InputNumber`, and validation
 - `Statistic`, `Progress`, `Alert`, `Tag`, `Descriptions`, `Steps`, `Result`, `Rate`, and `Popconfirm`
 - Ant Design Charts `Column` and `Pie`
-- React Router lazy routes, detail parameters, active navigation, and page titles
+- React Router lazy routes, detail parameters, route-aware active navigation and submenu expansion on refresh, and page titles
 
 ## Run locally
 

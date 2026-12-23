@@ -104,7 +104,7 @@ const App = () => {
             <Drawer
                 title="Workspace navigation"
                 placement="left"
-                width={280}
+                size={280}
                 open={mobileMenuOpen}
                 onClose={() => setMobileMenuOpen(false)}
             >
@@ -116,7 +116,7 @@ const App = () => {
                     items={menuItems}
                     onClick={() => setMobileMenuOpen(false)}
                 />
-                <div className={styles.siderFoot}>Northstar Operations Â· Demo</div>
+                <div className={styles.siderFoot}>Northstar Operations · Demo</div>
             </Drawer>
         </Layout>
     );

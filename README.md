@@ -70,11 +70,12 @@ A responsive, multi-route Ledgerly finance dashboard with fictional transactions
 
 Northstar ERP is a responsive, multi-route operations dashboard for products, stock adjustments, warehouses, orders, suppliers, and reporting. It includes local demo persistence, light/dark themes, CSV export, and a resettable sample workspace.
 
-- **Project directory:** `projects/06-enterprise-erp-and-inventory-admin-dashboard`
+- **Project directory:** [`projects/06-enterprise-erp-and-inventory-admin-dashboard`](https://github.com/a2rp/ant-design-projects/tree/main/projects/06-enterprise-erp-and-inventory-admin-dashboard)
+- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/06-enterprise-erp-and-inventory-admin-dashboard)
 - **Live site:** [06-enterprise-erp-and-inventory-adm.vercel.app](https://06-enterprise-erp-and-inventory-adm.vercel.app)
 - **Project README:** [Read setup, routes, and Ant Design coverage](projects/06-enterprise-erp-and-inventory-admin-dashboard/README.md)
 
-![Northstar ERP operations overview](projects/06-enterprise-erp-and-inventory-admin-dashboard/screenshot.png)
+![Northstar ERP operations overview with footer author credit](projects/06-enterprise-erp-and-inventory-admin-dashboard/screenshot.png)
 
 ## Run a project locally
 
