@@ -22,16 +22,18 @@
 
 .main {
     display: grid;
-    width: min(100% - 40px, 1120px);
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 1160px;
     flex: 1;
     align-content: center;
     margin-inline: auto;
-    padding-block: 64px;
+    padding: 64px 20px;
 }
 
 @media (max-width: 600px) {
     .main {
-        width: min(100% - 32px, 1120px);
-        padding-block: 40px;
+        padding: 40px 16px;
     }
 }
+
