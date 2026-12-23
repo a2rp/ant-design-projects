@@ -73,7 +73,7 @@ const ComponentTopicPage = () => {
                     Try the control, change its state, and compare the result with the
                     example code below.
                 </Typography.Paragraph>
-                <ComponentPreview componentName={topic.label} />
+                <ComponentPreview categoryName={category.label} componentName={topic.label} />
             </section>
 
             <section className={styles.explanation} aria-labelledby="usage-title">
