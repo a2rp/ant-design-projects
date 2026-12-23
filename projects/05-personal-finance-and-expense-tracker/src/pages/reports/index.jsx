@@ -65,12 +65,25 @@ const Reports = () => {
         theme: theme === "dark" ? "classicDark" : "classic",
         scale: { color: { range: ["#626a76", "#aab0b8"] } },
         group: true,
-        legend: { color: { position: "bottom" } },
+        legend: {
+            color: {
+                position: "bottom",
+                itemLabelFill: theme === "dark" ? "#c4c7ce" : "#363a40",
+                itemLabelFillOpacity: 1,
+            },
+        },
         axis: {
-            x: { title: false, labelFill: theme === "dark" ? "#c4c7ce" : "#50545b" },
+            x: {
+                title: false,
+                labelFill: theme === "dark" ? "#c4c7ce" : "#42464d",
+                labelFillOpacity: 1,
+                labelOpacity: 1,
+            },
             y: {
                 title: false,
-                labelFill: theme === "dark" ? "#a1a1aa" : "#6b7280",
+                labelFill: theme === "dark" ? "#c4c7ce" : "#52565f",
+                labelFillOpacity: 1,
+                labelOpacity: 1,
                 gridStroke: theme === "dark" ? "#303238" : "#e5e7eb",
                 labelFormatter: (value) => formatCurrency(Number(value)),
             },
