@@ -1,6 +1,6 @@
 ﻿import { useMemo, useState } from "react";
-import { Alert, Button, Card, DatePicker, Flex, Input, Select, Space, Table, Tag, Typography } from "antd";
-import { PlusOutlined } from "@ant-design/icons";
+import { Alert, App as AntdApp, Button, Card, DatePicker, Flex, Input, Popconfirm, Select, Space, Table, Tag, Typography } from "antd";
+import { EditOutlined, PlusOutlined } from "@ant-design/icons";
 
 import TransactionDrawer from "../../components/transactionDrawer";
 import { categories, demoNotice, sampleTransactions } from "../../data/financeData";
@@ -15,6 +15,7 @@ const Transactions = () => {
     const [type, setType] = useState("all");
     const [categoryId, setCategoryId] = useState("all");
     const [dateRange, setDateRange] = useState(null);
+    const { message } = AntdApp.useApp();
     const categoryById = useMemo(() => new Map(categories.map((item) => [item.id, item])), []);
     const filteredData = useMemo(() => filterTransactions(transactions, {
         search,
@@ -24,13 +25,44 @@ const Transactions = () => {
         endDate: dateRange?.[1]?.format("YYYY-MM-DD"),
     }), [categoryId, dateRange, search, transactions, type]);
 
-    const columns = useMemo(() => [
+    const openEditDrawer = (transaction) => {
+        setEditingTransaction(transaction);
+        setDrawerOpen(true);
+    };
+
+    const handleDelete = (id) => {
+        setTransactions((current) => current.filter((item) => item.id !== id));
+        message.success("Sample transaction removed.");
+    };
+
+    const columns = [
         { title: "Date", dataIndex: "date", key: "date", sorter: (a, b) => a.date.localeCompare(b.date), render: formatDate, width: 150 },
         { title: "Description", dataIndex: "description", key: "description", sorter: (a, b) => a.description.localeCompare(b.description), render: (value) => <Typography.Text strong>{value}</Typography.Text>, width: 240 },
         { title: "Category", dataIndex: "categoryId", key: "category", render: (value) => categoryById.get(value)?.label ?? "Other", width: 170 },
         { title: "Type", dataIndex: "type", key: "type", render: (value) => <Tag color={value === "income" ? "green" : "default"}>{value === "income" ? "Income" : "Expense"}</Tag>, width: 120 },
         { title: "Amount", dataIndex: "amount", key: "amount", align: "right", sorter: (a, b) => a.amount - b.amount, render: (value, record) => <Typography.Text strong type={record.type === "income" ? "success" : undefined}>{record.type === "income" ? "+ " : "− "}{formatCurrency(value)}</Typography.Text>, width: 160 },
-    ], [categoryById]);
+        {
+            title: "Actions",
+            key: "actions",
+            fixed: "right",
+            width: 145,
+            render: (_, record) => (
+                <Space size="small">
+                    <Button type="text" size="small" icon={<EditOutlined />} aria-label={`Edit ${record.description}`} onClick={() => openEditDrawer(record)} />
+                    <Popconfirm
+                        title="Remove this sample transaction?"
+                        description="This only changes the current demo session."
+                        okText="Remove"
+                        cancelText="Keep"
+                        okButtonProps={{ danger: true }}
+                        onConfirm={() => handleDelete(record.id)}
+                    >
+                        <Button type="text" size="small" danger aria-label={`Delete ${record.description}`}>Delete</Button>
+                    </Popconfirm>
+                </Space>
+            ),
+        },
+    ];
 
     const clearFilters = () => {
         setSearch("");
@@ -47,8 +79,10 @@ const Transactions = () => {
     const handleSave = (values) => {
         if (editingTransaction) {
             setTransactions((current) => current.map((item) => item.id === editingTransaction.id ? { ...values, id: item.id } : item));
+            message.success("Sample transaction updated.");
         } else {
             setTransactions((current) => [{ ...values, id: `txn-${Date.now()}` }, ...current]);
+            message.success("Sample transaction added.");
         }
         setDrawerOpen(false);
         setEditingTransaction(null);
@@ -75,7 +109,7 @@ const Transactions = () => {
                     <DatePicker.RangePicker aria-label="Filter by date range" value={dateRange} onChange={setDateRange} className={styles.dateRange} />
                     <Button onClick={clearFilters}>Clear filters</Button>
                 </Space>
-                <Table rowKey="id" columns={columns} dataSource={filteredData} pagination={{ pageSize: 8, showSizeChanger: true, pageSizeOptions: [8, 16, 32] }} scroll={{ x: 760 }} />
+                <Table rowKey="id" columns={columns} dataSource={filteredData} pagination={{ pageSize: 8, showSizeChanger: true, pageSizeOptions: [8, 16, 32] }} scroll={{ x: 900 }} />
             </Card>
             <TransactionDrawer
                 open={drawerOpen}
