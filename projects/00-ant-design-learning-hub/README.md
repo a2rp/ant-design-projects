@@ -51,15 +51,21 @@ npm run preview
 
 ## Screenshots
 
-- [Home page](docs/screenshots/home.png)
-- [Foundation color lesson](docs/screenshots/foundations-colors.png)
-- [Interactive Button lesson](docs/screenshots/component-button.png)
-- [Theme switcher](docs/screenshots/theme-switcher.png)
-- [ProTable example](docs/screenshots/pro-table.png)
-- [Mobile Home page](docs/screenshots/mobile-home.png)
-- [Social preview image](public/preview.png)
+The screenshots below show the learning hub, its responsive layout, and examples from key learning areas. Select an image to view it at full size.
 
-The root-level `screenshot.png` is the repository preview for the Home page. The screenshots are included as project documentation assets.
+| Home page | Theme switcher |
+| --- | --- |
+| [<img src="docs/screenshots/home.png" alt="Ant Design Learning Hub home page" width="420" />](docs/screenshots/home.png) | [<img src="docs/screenshots/theme-switcher.png" alt="Theme switcher lesson with interactive theme controls" width="420" />](docs/screenshots/theme-switcher.png) |
+
+| Foundation colors | Interactive Button lesson |
+| --- | --- |
+| [<img src="docs/screenshots/foundations-colors.png" alt="Foundation colors lesson" width="420" />](docs/screenshots/foundations-colors.png) | [<img src="docs/screenshots/component-button.png" alt="Interactive Ant Design Button lesson" width="420" />](docs/screenshots/component-button.png) |
+
+| ProTable example | Mobile home page |
+| --- | --- |
+| [<img src="docs/screenshots/pro-table.png" alt="Ant Design ProTable example" width="420" />](docs/screenshots/pro-table.png) | [<img src="docs/screenshots/mobile-home.png" alt="Responsive Ant Design Learning Hub home page on a mobile screen" width="220" />](docs/screenshots/mobile-home.png) |
+
+The root-level `screenshot.png` is the repository preview image for the Home page. The social sharing preview is available at [`public/preview.png`](public/preview.png).
 
 ## Project structure
 
