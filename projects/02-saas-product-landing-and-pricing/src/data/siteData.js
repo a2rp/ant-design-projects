@@ -77,7 +77,7 @@ export const pricingPlans = [
             "Shared task boards",
             "Basic project updates",
         ],
-        action: "Start with Starter",
+        action: "Request Starter walkthrough",
     },
     {
         name: "Team",
@@ -92,7 +92,7 @@ export const pricingPlans = [
             "Shared team workspace",
             "Progress summaries",
         ],
-        action: "Choose Team",
+        action: "Request Team walkthrough",
     },
     {
         name: "Business",
@@ -106,7 +106,7 @@ export const pricingPlans = [
             "Advanced roles and permissions",
             "Priority support",
         ],
-        action: "Talk to our team",
+        action: "Request Business walkthrough",
     },
 ];
 
