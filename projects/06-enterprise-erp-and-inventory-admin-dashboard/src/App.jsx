@@ -1,11 +1,12 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Avatar, Layout, Menu, Typography } from "antd";
+import { Avatar, Button, Drawer, Layout, Menu, Typography } from "antd";
 import {
     AppstoreOutlined,
     BarChartOutlined,
     BoxPlotOutlined,
     InboxOutlined,
+    MenuOutlined,
     SettingOutlined,
     ShopOutlined,
     ShoppingCartOutlined,
@@ -37,11 +38,12 @@ const toMenuItems = (items) => items.map((item) => ({
 const App = () => {
     const { pathname } = useLocation();
     const { mode } = useTheme();
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menuItems = useMemo(() => toMenuItems(config.navigation), []);
     const selectedKey = config.routes.find((route) => route.path === pathname)?.path || "/";
     return (
         <Layout className={styles.wrapper}>
-            <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} theme={mode}>
+            <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} trigger={null} theme={mode}>
                 <NavLink to="/" className={styles.brand}>
                     <Avatar shape="square" size={38} icon={<AppstoreOutlined />} style={{ color: "#fff", background: "#1677ff" }} />
                     <span>{config.website.name}</span>
@@ -53,11 +55,38 @@ const App = () => {
             <Layout className={styles.mainLayout}>
                 <Layout.Header className={styles.header}>
                     <div className={styles.headerTitle}>{config.website.name}<span>Operations console</span></div>
-                    <div className={styles.headerActions}><ThemeToggle /><Avatar size="small">AR</Avatar></div>
+                    <div className={styles.headerActions}>
+                        <Button
+                            className={styles.mobileMenuButton}
+                            type="text"
+                            icon={<MenuOutlined />}
+                            aria-label="Open navigation menu"
+                            aria-expanded={mobileMenuOpen}
+                            onClick={() => setMobileMenuOpen(true)}
+                        />
+                        <ThemeToggle />
+                        <Avatar size="small">AR</Avatar>
+                    </div>
                 </Layout.Header>
                 <Layout.Content className={styles.content}><AppRoutes /></Layout.Content>
                 <Layout.Footer className={styles.footer}>© 2026 Northstar ERP · Demo workspace</Layout.Footer>
             </Layout>
+            <Drawer
+                title="Workspace navigation"
+                placement="left"
+                width={280}
+                open={mobileMenuOpen}
+                onClose={() => setMobileMenuOpen(false)}
+            >
+                <Typography.Text className={styles.navLabel}>WORKSPACE</Typography.Text>
+                <Menu
+                    mode="inline"
+                    selectedKeys={[selectedKey]}
+                    items={menuItems}
+                    onClick={() => setMobileMenuOpen(false)}
+                />
+                <div className={styles.siderFoot}>Northstar Operations Â· Demo</div>
+            </Drawer>
         </Layout>
     );
 };

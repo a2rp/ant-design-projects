@@ -78,6 +78,10 @@
     gap: 16px;
 }
 
+.mobileMenuButton {
+    display: none;
+}
+
 .content {
     width: 100%;
     max-width: 1600px;
@@ -96,5 +100,18 @@
 @media (max-width: 767px) {
     .brand { min-height: 64px; }
     .header { height: 60px; }
+    .headerActions { gap: 10px; }
     .content { padding: 16px; }
+}
+
+@media (max-width: 991px) {
+    .mobileMenuButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .headerTitle span {
+        display: none;
+    }
 }
