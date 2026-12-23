@@ -44,7 +44,7 @@ A responsive, single-page portfolio for Ashish Ranjan, with a filterable project
 - **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/03-personal-portfolio-and-resume-hub)
 - **Project README:** [Read setup and features](projects/03-personal-portfolio-and-resume-hub/README.md)
 
-![Personal Portfolio and Resume Hub homepage](projects/03-personal-portfolio-and-resume-hub/docs/screenshots/home.png)
+![Full-page Personal Portfolio and Resume Hub preview](projects/03-personal-portfolio-and-resume-hub/docs/screenshots/full-page.png)
 
 ## Run a project locally
 
