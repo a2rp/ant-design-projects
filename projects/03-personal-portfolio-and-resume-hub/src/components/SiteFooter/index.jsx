@@ -45,7 +45,7 @@ const SiteFooter = () => (
                     );
                 })}
             </nav>
-            <a className={styles.backToTop} href="#top">
+            <a className={styles.backToTop} href="#home">
                 Back to top ↑
             </a>
         </div>

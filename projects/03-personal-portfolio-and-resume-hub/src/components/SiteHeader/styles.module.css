@@ -37,19 +37,21 @@
 .desktopNav {
     flex: 1;
     min-width: 0;
-}
-
-.desktopNav :global(.ant-anchor) {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    gap: clamp(12px, 2vw, 28px);
 }
 
-.desktopNav :global(.ant-anchor-link-title) {
+.desktopNav a {
     color: var(--color-text-muted);
     font-size: 13px;
+    text-decoration: none;
+    transition: color 160ms ease;
 }
 
-.desktopNav :global(.ant-anchor-link-title-active),
-.desktopNav :global(.ant-anchor-link-title:hover) {
+.desktopNav a:hover,
+.desktopNav a:focus-visible {
     color: var(--color-primary-strong);
 }
 

@@ -16,7 +16,9 @@ const SiteHeader = ({ isDark, onThemeChange, onContact }) => {
                 </a>
 
                 <nav className={styles.desktopNav} aria-label="Main navigation">
-                    <Anchor items={navigation} direction="horizontal" offsetTop={92} />
+                    {navigation.map(({ key, href, title }) => (
+                        <a href={href} key={key}>{title}</a>
+                    ))}
                 </nav>
 
                 <div className={styles.actions}>
