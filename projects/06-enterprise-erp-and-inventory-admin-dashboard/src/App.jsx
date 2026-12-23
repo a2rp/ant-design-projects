@@ -43,7 +43,7 @@ const App = () => {
         <Layout className={styles.wrapper}>
             <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} theme={mode}>
                 <NavLink to="/" className={styles.brand}>
-                    <Avatar shape="square" src={config.assets.logo} size={38} />
+                    <Avatar shape="square" size={38} icon={<AppstoreOutlined />} style={{ color: "#fff", background: "#1677ff" }} />
                     <span>{config.website.name}</span>
                 </NavLink>
                 <Typography.Text className={styles.navLabel}>WORKSPACE</Typography.Text>
