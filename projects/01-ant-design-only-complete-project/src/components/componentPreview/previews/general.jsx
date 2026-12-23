@@ -13,7 +13,7 @@ const GeneralPreview = ({ componentName }) => {
                 </Space>
             );
         case "FloatButton":
-            return <FloatButton icon={<PlusOutlined />} tooltip="Create item" />;
+            return <FloatButton icon={<PlusOutlined />} />;
         case "Icon":
             return (
                 <Space>
