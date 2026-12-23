@@ -1,0 +1,136 @@
+.root {
+    min-height: 100dvh;
+    background: var(--color-surface);
+}
+
+.desktopSider {
+    min-height: 100dvh;
+    background: var(--color-background) !important;
+    border-right: 1px solid var(--color-border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 16px;
+    color: var(--color-text);
+}
+
+.brandMark {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    color: #fff;
+    background: #1677ff;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.brandText,
+.headerTitle {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.brandText > span:last-child,
+.headerTitle > span:last-child {
+    font-size: 12px;
+}
+
+.sectionLabel {
+    display: block;
+    margin: 16px 24px 8px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.menu {
+    border-inline-end: 0 !important;
+}
+
+.mainLayout {
+    min-width: 0;
+    min-height: 100dvh;
+    background: var(--color-surface);
+}
+
+.header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+    padding-inline: clamp(16px, 3vw, 32px);
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.headerBrand,
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobileMenuButton {
+    display: none;
+}
+
+.content {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100dvh - 132px);
+    padding: clamp(20px, 3vw, 36px);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 16px clamp(16px, 3vw, 32px);
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.mobileDrawer :global(.ant-drawer-body) {
+    padding: 12px;
+}
+
+@media (max-width: 991px) {
+    .desktopSider {
+        display: none;
+    }
+
+    .mobileMenuButton {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 560px) {
+    .headerTitle > span:last-child {
+        display: none;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
