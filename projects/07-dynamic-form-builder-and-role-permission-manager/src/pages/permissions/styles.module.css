@@ -1,0 +1,142 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1500px;
+    margin-inline: auto;
+}
+
+.pageHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pageHeading h2 {
+    margin: 0 0 4px !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0;
+}
+
+.roleCard :global(.ant-card-body) {
+    padding: 20px;
+}
+
+.roleControls {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(240px, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.rolePicker,
+.scopePicker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.roleSummary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 200px;
+}
+
+.inactiveNotice :global(.ant-card-body) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tabContent {
+    padding-top: 8px;
+}
+
+.transfer :global(.ant-transfer-list) {
+    flex: 1;
+    min-width: 0;
+    width: 50%;
+    height: 460px;
+}
+
+.transfer :global(.ant-transfer-list-content-item) {
+    height: auto;
+    min-height: 48px;
+    padding-block: 8px;
+}
+
+.transfer :global(.ant-transfer-list-content-item > span:last-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: normal;
+}
+
+.transfer small {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.treePanel {
+    max-width: 700px;
+    padding-top: 8px;
+}
+
+.treeIntro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.treeIntro p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .roleControls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .roleSummary {
+        grid-column: 1 / -1;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 680px) {
+    .pageHeading {
+        flex-direction: column;
+    }
+
+    .roleControls {
+        grid-template-columns: 1fr;
+    }
+
+    .roleSummary {
+        grid-column: auto;
+    }
+
+    .transfer {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .transfer :global(.ant-transfer-list) {
+        width: 100%;
+        height: 320px;
+    }
+
+    .treeIntro {
+        flex-direction: column;
+    }
+}

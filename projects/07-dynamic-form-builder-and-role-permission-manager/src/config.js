@@ -49,7 +49,7 @@ const routes = [
         path: "/permissions",
         label: "Permissions",
         description: "Browse permission groups and assign access to roles.",
-        load: routePlaceholder,
+        load: () => import("./pages/permissions"),
     },
     {
         path: "/settings",
