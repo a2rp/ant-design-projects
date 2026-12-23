@@ -31,3 +31,32 @@
         padding-top: 22px;
     }
 }
+
+.filters {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.search {
+    width: min(100%, 240px);
+}
+
+.filterSelect {
+    min-width: 145px;
+}
+
+.dateRange {
+    min-width: 270px;
+}
+
+@media (max-width: 600px) {
+    .filters > * {
+        width: 100%;
+    }
+
+    .search,
+    .filterSelect,
+    .dateRange {
+        width: 100%;
+    }
+}
