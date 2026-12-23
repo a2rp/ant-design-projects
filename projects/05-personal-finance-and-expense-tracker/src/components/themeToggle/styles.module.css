@@ -1,0 +1,20 @@
+.toggle {
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+:global(html[data-theme="dark"]) .toggle:global(.ant-switch) {
+    border: 1px solid #50545c;
+    background: #25272d;
+}
+
+:global(html[data-theme="dark"]) .toggle:global(.ant-switch-checked) {
+    border-color: #747a84;
+    background: #505661;
+}
+
+:global(html[data-theme="dark"]) .toggle:global(.ant-switch-checked:hover:not(.ant-switch-disabled)) {
+    border-color: #858b95;
+    background: #606772;
+}
