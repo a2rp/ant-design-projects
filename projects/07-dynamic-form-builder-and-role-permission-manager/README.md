@@ -1,34 +1,42 @@
 # 07 - Dynamic Form Builder and Role-Permission Manager
 
-Form & Access Studio is a multi-route React application planned around Ant Design. It will let users build reusable forms, organize roles, and assign permissions in a responsive admin workspace.
+Form & Access Studio is a responsive, multi-route React workspace for building reusable forms and managing role-based access. It uses Ant Design components and stores demo changes in the current browser.
 
-## Demo scope
+## Screenshots
 
-This is a front-end demonstration. Example forms, roles, and permission changes will be stored in the current browser's local storage. It has no sign-in, backend, or shared database. Reset controls will restore the sample data.
+The screenshot below shows the finished workspace overview. More focused screenshots can be added alongside future updates to the interactive workflows.
 
-## Planned routes
+![Form & Access Studio overview](screenshot.png)
 
-- `/` - workspace overview
-- `/forms` - browse and manage form templates
-- `/forms/new` - create a form
-- `/forms/:formId` - edit and preview a form
-- `/roles` - browse and manage roles
-- `/roles/:roleId` - edit a role and its members
-- `/permissions` - browse and assign permissions
-- `/settings` - appearance and demo data controls
+## Routes and features
 
-## Development
+| Route | What it demonstrates |
+| --- | --- |
+| `/` | Workspace overview, summary cards, recent activity, and shortcuts into forms and access management. |
+| `/forms` | Search, filter, sort, paginate, duplicate, and remove saved form templates. |
+| `/forms/new` | Create a form with repeatable fields, reorder/remove controls, and field-specific settings. |
+| `/forms/:formId` | Edit and publish a form, then open a live preview drawer and try its controls. |
+| `/roles` | Search and manage roles, create role records, and open role details. |
+| `/roles/:roleId` | Review role members and assigned permissions, then update the role details. |
+| `/permissions` | Assign permissions with Ant Design Transfer or a hierarchical Tree; narrow the list by group and save assignments to a role. |
+| `/settings` | Switch between light and dark themes and restore the demo data. |
+
+### Ant Design coverage
+
+The UI demonstrates `Layout`, `Menu`, `Drawer`, `Card`, `Table`, `Form`, `Form.List`, `Input`, `InputNumber`, `Select`, `AutoComplete`, `Switch`, `Slider`, `Rate`, `DatePicker`, `Upload`, `Transfer`, `Tree`, `TreeSelect`, `Tabs`, `Tag`, `Statistic`, `Descriptions`, `Progress`, `Empty`, `Result`, `Popconfirm`, `Modal`, `message`, and `ConfigProvider` theming.
+
+## Demo data and limits
+
+This is a front-end learning demo. Forms, roles, permission assignments, theme preference, and resettable sample records are stored in browser local storage. It has no sign-in, backend, file upload service, or shared database. The seeded people, roles, and business data are fictional.
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Run `npm run lint` for ESLint and `npm run build` for a production build.
-
-## Project status
-
-The React Router starter has been copied into this folder. The application pages and Ant Design workflows are being built in steps; screenshots and a live demo link will be added when they are ready.
+Run `npm run lint` and `npm run build` from this directory to check the source and create a production build.
 
 ## Author
 

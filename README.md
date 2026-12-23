@@ -77,6 +77,16 @@ Northstar ERP is a responsive, multi-route operations dashboard for products, st
 
 ![Northstar ERP operations overview with footer author credit](projects/06-enterprise-erp-and-inventory-admin-dashboard/screenshot.png)
 
+### 07 - Dynamic Form Builder and Role-Permission Manager
+
+Form & Access Studio is a responsive, multi-route workspace for creating reusable forms, managing roles, and assigning access through searchable Transfer lists and a permission hierarchy. Demo records and theme preference persist in browser local storage.
+
+- **Project directory:** [`projects/07-dynamic-form-builder-and-role-permission-manager`](https://github.com/a2rp/ant-design-projects/tree/main/projects/07-dynamic-form-builder-and-role-permission-manager)
+- **Live site:** deployment pending
+- **Project README:** [Read routes, features, and Ant Design coverage](projects/07-dynamic-form-builder-and-role-permission-manager/README.md)
+
+![Form & Access Studio overview](projects/07-dynamic-form-builder-and-role-permission-manager/screenshot.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
