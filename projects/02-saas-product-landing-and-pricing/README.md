@@ -82,17 +82,6 @@ The modal validates required name and email fields, then shows an on-page confir
 | --- | --- |
 | [<img src="docs/screenshots/faq-expanded.png" alt="FAQ section with an answer expanded" width="420" />](docs/screenshots/faq-expanded.png) | [<img src="docs/screenshots/mobile-navigation.png" alt="Taskflow mobile navigation drawer with page links and request button" width="220" />](docs/screenshots/mobile-navigation.png) |
 
-### Public image assets
-
-| Asset | Preview |
-| --- | --- |
-| `public/favicon.ico` | [<img src="public/favicon.ico" alt="Taskflow site favicon" width="40" />](public/favicon.ico) |
-| `public/logo.png` | [<img src="public/logo.png" alt="Taskflow header logo asset" width="64" />](public/logo.png) |
-| `public/preview.png` | [<img src="public/preview.png" alt="Social sharing preview image configured for the project" width="320" />](public/preview.png) |
-| `public/profile.png` | [<img src="public/profile.png" alt="Profile image asset included with the project" width="160" />](public/profile.png) |
-
-The profile image is included in `public/` but is not currently used by the landing page.
-
 ## Project structure
 
 ```text
