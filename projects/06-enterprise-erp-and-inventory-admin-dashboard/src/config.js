@@ -56,7 +56,11 @@ export const config = {
 
     navigation,
 
-    routes: flattenRoutes(navigation),
+    routes: [
+        ...flattenRoutes(navigation),
+        { path: "/inventory/products/:productId", label: "Product details", load: () => import("./pages/productDetails") },
+        { path: "/orders/:orderId", label: "Order details", load: () => import("./pages/orderDetails") },
+    ],
 
     settings: {
         goTopThreshold: 300,
