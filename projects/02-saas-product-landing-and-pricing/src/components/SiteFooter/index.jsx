@@ -29,7 +29,7 @@ const SiteFooter = () => (
 
             <div className={styles.meta}>
                 <Typography.Text className={styles.copyright} type="secondary">
-                    © {new Date().getFullYear()} {brand.name}.
+                    © {new Date().getFullYear()} {brand.name}. All rights reserved.
                 </Typography.Text>
                 <Typography.Text className={styles.credit} type="secondary">
                     Built by{" "}
