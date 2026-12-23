@@ -3,12 +3,13 @@ import { Alert, App as AntdApp, Button, Card, DatePicker, Flex, Input, Popconfir
 import { EditOutlined, PlusOutlined } from "@ant-design/icons";
 
 import TransactionDrawer from "../../components/transactionDrawer";
-import { categories, demoNotice, sampleTransactions } from "../../data/financeData";
+import { categories, demoNotice } from "../../data/financeData";
+import useFinance from "../../state/useFinance";
 import { filterTransactions, formatCurrency, formatDate } from "../../utils/finance";
 import styles from "./styles.module.css";
 
 const Transactions = () => {
-    const [transactions, setTransactions] = useState(sampleTransactions);
+    const { transactions, setTransactions } = useFinance();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [editingTransaction, setEditingTransaction] = useState(null);
     const [search, setSearch] = useState("");

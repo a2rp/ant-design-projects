@@ -1,17 +1,38 @@
-﻿import { useMemo } from "react";
-import { Alert, Card, Col, Flex, Progress, Row, Tag, Typography } from "antd";
+﻿import { useMemo, useState } from "react";
+import { Alert, App as AntdApp, Button, Card, Col, Flex, Progress, Row, Tag, Typography } from "antd";
+import { EditOutlined } from "@ant-design/icons";
 
+import BudgetForm from "../../components/budgetForm";
 import SummaryCard from "../../components/summaryCard";
-import { categories, demoNotice, sampleBudgets, sampleTransactions } from "../../data/financeData";
+import { categories, demoNotice } from "../../data/financeData";
+import useFinance from "../../state/useFinance";
 import { calculateCategorySpend, formatCurrency, getCurrentMonthLabel } from "../../utils/finance";
 import styles from "./styles.module.css";
 
 const Budgets = () => {
+    const { transactions, budgets, setBudgets } = useFinance();
+    const [editingBudget, setEditingBudget] = useState(null);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const { message } = AntdApp.useApp();
     const categoryById = useMemo(() => new Map(categories.map((item) => [item.id, item])), []);
-    const categorySpend = useMemo(() => calculateCategorySpend(sampleTransactions), []);
-    const budgetTotal = sampleBudgets.reduce((total, budget) => total + budget.monthlyLimit, 0);
+    const categorySpend = useMemo(() => calculateCategorySpend(transactions), [transactions]);
+    const budgetTotal = budgets.reduce((total, budget) => total + budget.monthlyLimit, 0);
     const spentTotal = [...categorySpend.values()].reduce((total, amount) => total + amount, 0);
     const remainingTotal = budgetTotal - spentTotal;
+
+    const handleEdit = (budget) => {
+        setEditingBudget(budget);
+        setDrawerOpen(true);
+    };
+
+    const handleSave = (monthlyLimit) => {
+        setBudgets((current) => current.map((item) => item.id === editingBudget.id ? { ...item, monthlyLimit } : item));
+        message.success("Sample monthly budget updated.");
+        setDrawerOpen(false);
+        setEditingBudget(null);
+    };
+
+    const editingCategory = categories.find(({ id }) => id === editingBudget?.categoryId);
 
     return (
         <section className={styles.wrapper}>
@@ -20,7 +41,7 @@ const Budgets = () => {
                     <Typography.Title level={1}>Budgets</Typography.Title>
                     <Typography.Paragraph type="secondary">Simple monthly limits to help keep sample spending in perspective.</Typography.Paragraph>
                 </div>
-                <Tag icon={null}>{getCurrentMonthLabel()}</Tag>
+                <Tag>{getCurrentMonthLabel()}</Tag>
             </Flex>
             <Alert type="info" showIcon message={demoNotice} />
 
@@ -31,7 +52,7 @@ const Budgets = () => {
             </Row>
 
             <div className={styles.grid}>
-                {sampleBudgets.map((budget) => {
+                {budgets.map((budget) => {
                     const category = categoryById.get(budget.categoryId);
                     const spent = categorySpend.get(budget.categoryId) ?? 0;
                     const remaining = budget.monthlyLimit - spent;
@@ -51,6 +72,7 @@ const Budgets = () => {
                                 <Typography.Text type="secondary">Spent {formatCurrency(spent)}</Typography.Text>
                                 <Typography.Text type={remaining < 0 ? "danger" : "secondary"}>{remaining < 0 ? "Over " : "Left "}{formatCurrency(Math.abs(remaining))}</Typography.Text>
                             </Flex>
+                            <Button className={styles.editButton} icon={<EditOutlined />} onClick={() => handleEdit(budget)}>Edit limit</Button>
                         </Card>
                     );
                 })}
@@ -58,8 +80,15 @@ const Budgets = () => {
 
             <Card className={styles.note}>
                 <Typography.Title level={4}>How this demo counts budgets</Typography.Title>
-                <Typography.Paragraph type="secondary">Category spending is calculated from the fictional expense entries shown on the Transactions page. Changing the sample records or limits only affects this open browser session.</Typography.Paragraph>
+                <Typography.Paragraph type="secondary">Category spending is calculated from the fictional expense entries shown on the Transactions page. Changing sample records or limits affects the other screens in this open browser session; refreshing resets the demo.</Typography.Paragraph>
             </Card>
+            <BudgetForm
+                open={drawerOpen}
+                budget={editingBudget}
+                category={editingCategory}
+                onClose={() => { setDrawerOpen(false); setEditingBudget(null); }}
+                onSave={handleSave}
+            />
         </section>
     );
 };

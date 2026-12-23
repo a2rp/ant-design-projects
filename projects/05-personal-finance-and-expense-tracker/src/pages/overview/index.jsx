@@ -3,7 +3,8 @@ import { Alert, Button, Card, Col, Flex, List, Progress, Row, Select, Space, Tag
 import { ArrowDownOutlined, ArrowRightOutlined, ArrowUpOutlined, WalletOutlined } from "@ant-design/icons";
 import { NavLink } from "react-router-dom";
 
-import { categories, demoNotice, sampleBudgets, sampleTransactions } from "../../data/financeData";
+import { categories, demoNotice } from "../../data/financeData";
+import useFinance from "../../state/useFinance";
 import SummaryCard from "../../components/summaryCard";
 import SpendingSummary from "../../components/spendingSummary";
 import { calculateCategorySpend, formatCurrency, formatDate, getCurrentMonthKey, getMonthKey, summarizeTransactions } from "../../utils/finance";
@@ -22,11 +23,12 @@ const monthOptions = buildMonthOptions();
 
 const Overview = () => {
     const [month, setMonth] = useState(getCurrentMonthKey());
-    const monthTransactions = useMemo(() => sampleTransactions.filter((item) => getMonthKey(item.date) === month), [month]);
+    const { transactions, budgets } = useFinance();
+    const monthTransactions = useMemo(() => transactions.filter((item) => getMonthKey(item.date) === month), [month, transactions]);
     const summary = useMemo(() => summarizeTransactions(monthTransactions), [monthTransactions]);
     const categorySpend = useMemo(() => calculateCategorySpend(monthTransactions), [monthTransactions]);
     const monthLabel = monthOptions.find((option) => option.value === month)?.label ?? month;
-    const totalBudget = sampleBudgets.reduce((total, item) => total + item.monthlyLimit, 0);
+    const totalBudget = budgets.reduce((total, item) => total + item.monthlyLimit, 0);
     const budgetLeft = totalBudget - summary.expenses;
     const recentTransactions = [...monthTransactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
     const categoryById = new Map(categories.map((item) => [item.id, item]));
@@ -75,7 +77,7 @@ const Overview = () => {
                 <Col xs={24} xl={10}>
                     <Card title="Budget snapshot" extra={<NavLink to="/budgets">Manage budgets <ArrowRightOutlined /></NavLink>} className={styles.panel}>
                         <Space direction="vertical" size="large" className={styles.budgetList}>
-                            {sampleBudgets.slice(0, 5).map((budget) => {
+                            {budgets.slice(0, 5).map((budget) => {
                                 const category = categoryById.get(budget.categoryId);
                                 const spent = categorySpend.get(budget.categoryId) ?? 0;
                                 const percent = Math.min(100, Math.round((spent / budget.monthlyLimit) * 100));
