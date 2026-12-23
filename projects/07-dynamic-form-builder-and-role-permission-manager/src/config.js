@@ -13,7 +13,7 @@ const routes = [
         path: "/",
         label: "Overview",
         description: "A summary of form activity, roles, and access assignments.",
-        load: routePlaceholder,
+        load: () => import("./pages/dashboard"),
     },
     {
         path: "/forms",

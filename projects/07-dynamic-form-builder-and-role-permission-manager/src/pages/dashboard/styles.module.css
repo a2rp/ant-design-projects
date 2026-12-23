@@ -1,0 +1,84 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.pageHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pageHeading h2 {
+    margin: 0 0 4px !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0;
+}
+
+.createButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.manageButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.stats {
+    margin-bottom: 0;
+}
+
+.formCell,
+.roleInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cardLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.roleCard :global(.ant-list-item) {
+    padding-inline: 0;
+}
+
+.roleLine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+}
+
+.roleInfo {
+    min-width: 0;
+}
+
+.activityList :global(.ant-list-item-meta-title) {
+    margin-bottom: 2px !important;
+}
+
+@media (max-width: 560px) {
+    .pageHeading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pageHeading > button {
+        align-self: flex-start;
+    }
+}
