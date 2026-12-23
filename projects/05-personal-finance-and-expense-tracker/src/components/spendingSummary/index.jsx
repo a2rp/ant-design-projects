@@ -12,7 +12,10 @@ const SpendingSummary = ({ transactions, categories, monthLabel }) => {
         const totals = calculateCategorySpend(transactions);
         return categories
             .filter(({ kind }) => kind !== "income")
-            .map((category) => ({ category: category.label, amount: totals.get(category.id) ?? 0 }))
+            .map((category) => ({
+                category: category.id === "food" ? "Food" : category.id === "subscriptions" ? "Subs." : category.label,
+                amount: totals.get(category.id) ?? 0,
+            }))
             .filter(({ amount }) => amount > 0)
             .sort((a, b) => b.amount - a.amount);
     }, [categories, transactions]);
