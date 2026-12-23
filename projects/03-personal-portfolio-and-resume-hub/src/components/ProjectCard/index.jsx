@@ -1,4 +1,4 @@
-import { ArrowUpRightOutlined, CodeOutlined } from "@ant-design/icons";
+import { ArrowRightOutlined, CodeOutlined } from "@ant-design/icons";
 import { Button, Card, Space, Tag, Tooltip, Typography } from "antd";
 import styles from "./styles.module.css";
 
@@ -18,7 +18,7 @@ const ProjectCard = ({ project }) => (
             {project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
         </Space>
         <div className={styles.actions}>
-            <Button type="primary" href={project.liveUrl} target="_blank" rel="noreferrer" icon={<ArrowUpRightOutlined />}>
+            <Button type="primary" href={project.liveUrl} target="_blank" rel="noreferrer" icon={<ArrowRightOutlined />}>
                 View live
             </Button>
             <Tooltip title="View source on GitHub">

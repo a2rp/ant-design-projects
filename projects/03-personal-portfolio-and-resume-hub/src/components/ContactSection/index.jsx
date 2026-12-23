@@ -1,4 +1,4 @@
-import { ArrowUpRightOutlined, MailOutlined } from "@ant-design/icons";
+import { ArrowRightOutlined, MailOutlined } from "@ant-design/icons";
 import { Button, Card, Col, Row, Typography } from "antd";
 import { profile } from "../../data/portfolioData.js";
 import SectionHeading from "../SectionHeading/index.jsx";
@@ -24,7 +24,7 @@ const ContactSection = ({ onContact }) => (
                     </Typography.Paragraph>
                 </Col>
                 <Col xs={24} md={9} className={styles.actionColumn}>
-                    <Button type="primary" size="large" icon={<ArrowUpRightOutlined />} onClick={onContact}>
+                    <Button type="primary" size="large" icon={<ArrowRightOutlined />} onClick={onContact}>
                         Write a message
                     </Button>
                 </Col>

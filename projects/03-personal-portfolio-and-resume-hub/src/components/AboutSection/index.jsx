@@ -1,4 +1,4 @@
-import { ArrowUpRightOutlined, DownloadOutlined } from "@ant-design/icons";
+import { ArrowRightOutlined, DownloadOutlined } from "@ant-design/icons";
 import { Avatar, Badge, Button, Card, Col, Row, Space, Tag, Typography } from "antd";
 import { profile } from "../../data/portfolioData.js";
 import SectionHeading from "../SectionHeading/index.jsx";
@@ -46,7 +46,7 @@ const AboutSection = () => (
                     <Tag>Responsive UI</Tag>
                     <Tag>Accessibility</Tag>
                 </Space>
-                <Button type="link" href="#projects" icon={<ArrowUpRightOutlined />} className={styles.workLink}>
+                <Button type="link" href="#projects" icon={<ArrowRightOutlined />} className={styles.workLink}>
                     See selected projects
                 </Button>
             </Col>

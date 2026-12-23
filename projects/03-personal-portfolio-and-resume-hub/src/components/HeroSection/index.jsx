@@ -1,4 +1,4 @@
-import { ArrowDownOutlined, ArrowUpRightOutlined, DownloadOutlined } from "@ant-design/icons";
+import { ArrowDownOutlined, ArrowRightOutlined, DownloadOutlined } from "@ant-design/icons";
 import { Button, Col, Row, Space, Tag, Typography } from "antd";
 import { profile } from "../../data/portfolioData.js";
 import styles from "./styles.module.css";
@@ -18,7 +18,7 @@ const HeroSection = ({ onContact }) => (
                     I&apos;m <strong>{profile.name}</strong>. {profile.introduction}
                 </Typography.Paragraph>
                 <Space size={12} wrap className={styles.buttons}>
-                    <Button type="primary" size="large" icon={<ArrowUpRightOutlined />} onClick={onContact}>
+                    <Button type="primary" size="large" icon={<ArrowRightOutlined />} onClick={onContact}>
                         Start a conversation
                     </Button>
                     <Button size="large" href="#projects" icon={<ArrowDownOutlined />}>

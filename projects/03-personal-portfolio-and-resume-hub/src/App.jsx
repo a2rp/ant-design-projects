@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { App as AntdApp, ConfigProvider } from "antd";
+import ContactModal from "./components/ContactModal/index.jsx";
+import SiteFooter from "./components/SiteFooter/index.jsx";
 import SiteHeader from "./components/SiteHeader/index.jsx";
+import Home from "./pages/Home/index.jsx";
 import themeConfig from "./theme/themeConfig.js";
 import styles from "./App.module.css";
 
@@ -14,6 +17,7 @@ const getInitialTheme = () => {
 
 const App = () => {
     const [isDark, setIsDark] = useState(getInitialTheme);
+    const [contactOpen, setContactOpen] = useState(false);
 
     useEffect(() => {
         document.documentElement.dataset.theme = isDark ? "dark" : "light";
@@ -24,19 +28,16 @@ const App = () => {
         }
     }, [isDark]);
 
-    const openContact = () => {
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
     return (
         <ConfigProvider theme={themeConfig(isDark)}>
             <AntdApp>
                 <div className={styles.shell}>
-                    <SiteHeader isDark={isDark} onThemeChange={setIsDark} onContact={openContact} />
+                    <SiteHeader isDark={isDark} onThemeChange={setIsDark} onContact={() => setContactOpen(true)} />
                     <main className={styles.main}>
-                        <p className={styles.placeholder}>The portfolio sections are being built step by step.</p>
+                        <Home onContact={() => setContactOpen(true)} />
                     </main>
-                    <footer className={styles.footer}>© {new Date().getFullYear()} Ashish Ranjan</footer>
+                    <SiteFooter />
+                    <ContactModal open={contactOpen} onCancel={() => setContactOpen(false)} />
                 </div>
             </AntdApp>
         </ConfigProvider>
