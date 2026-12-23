@@ -1,0 +1,20 @@
+.modal :global(.ant-modal-content) {
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+}
+
+.note,
+.privacy {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.note {
+    margin: 0 0 22px !important;
+}
+
+.privacy {
+    margin: -4px 0 16px !important;
+    font-size: 12px;
+}
