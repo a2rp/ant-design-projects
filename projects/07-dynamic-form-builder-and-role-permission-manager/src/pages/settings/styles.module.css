@@ -1,0 +1,60 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.pageHeading h2 {
+    margin: 0 0 4px !important;
+}
+
+.pageHeading p {
+    margin-bottom: 0;
+}
+
+.card :global(.ant-card-body) {
+    padding: 20px;
+}
+
+.settingRow,
+.dataHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.settingLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.settingLabel > svg {
+    flex: 0 0 auto;
+    color: var(--color-primary);
+    font-size: 20px;
+}
+
+.settingLabel > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.summary {
+    margin-block: 20px;
+}
+
+@media (max-width: 560px) {
+    .settingRow {
+        align-items: flex-start;
+    }
+
+    .card :global(.ant-card-body) {
+        padding: 16px;
+    }
+}

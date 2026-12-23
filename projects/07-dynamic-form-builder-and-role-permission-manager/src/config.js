@@ -1,5 +1,3 @@
-const routePlaceholder = () => import("./pages/comingSoon");
-
 const navigation = [
     { path: "/", label: "Overview", icon: "overview" },
     { path: "/forms", label: "Forms", icon: "forms" },
@@ -55,7 +53,7 @@ const routes = [
         path: "/settings",
         label: "Settings",
         description: "Manage appearance and restore demo data.",
-        load: routePlaceholder,
+        load: () => import("./pages/settings"),
     },
 ];
 
