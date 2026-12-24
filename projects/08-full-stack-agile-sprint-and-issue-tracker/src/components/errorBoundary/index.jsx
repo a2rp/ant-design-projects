@@ -1,5 +1,6 @@
 import { Component } from "react";
-import { TbAlertTriangle, TbRefresh } from "react-icons/tb";
+import { Button, Result } from "antd";
+import { ReloadOutlined } from "@ant-design/icons";
 
 import styles from "./styles.module.css";
 
@@ -31,24 +32,20 @@ class ErrorBoundary extends Component {
             return (
                 <div className={styles.wrapper}>
                     <div className={styles.container}>
-                        <TbAlertTriangle className={styles.icon} />
-
-                        <h1 className={styles.title}>Something went wrong.</h1>
-
-                        <p className={styles.description}>
-                            An unexpected error occurred. Please reload the
-                            page.
-                        </p>
-
-                        <button
-                            type="button"
-                            className={styles.button}
-                            data-hover="surface"
-                            onClick={this.handleReload}
-                        >
-                            <TbRefresh />
-                            Reload Page
-                        </button>
+                        <Result
+                            status="error"
+                            title="Something went wrong"
+                            subTitle="An unexpected error occurred. Please reload the page."
+                            extra={
+                                <Button
+                                    type="primary"
+                                    icon={<ReloadOutlined />}
+                                    onClick={this.handleReload}
+                                >
+                                    Reload page
+                                </Button>
+                            }
+                        />
                     </div>
                 </div>
             );
