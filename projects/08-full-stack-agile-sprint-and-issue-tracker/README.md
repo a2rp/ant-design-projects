@@ -54,6 +54,10 @@ The Express API provides health and workspace bootstrap endpoints, project and s
 
 This is a portfolio/demo workspace. It has no authentication or production access-control layer. Its SQLite database is local and should not be treated as a shared or production deployment database.
 
+## Deployment status
+
+Taskflow is currently local-only. A production deployment needs a hosted API, a persistent database, and a WebSocket-capable service. The static-only Vercel rewrite copied from the starter was removed because it would route API requests to the React page and leave the app non-functional.
+
 ## Author
 
 Built by [Ashish Ranjan](https://www.ashishranjan.net).
