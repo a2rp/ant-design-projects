@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { Input } from "antd";
 import { CloseOutlined, MenuOutlined, SearchOutlined } from "@ant-design/icons";
 
 import HeaderMenu from "../headerMenu";
@@ -118,10 +119,10 @@ const Header = () => {
                     </div>
 
                     <div className={styles.search}>
-                        <SearchOutlined aria-hidden="true" />
-
-                        <input
+                        <Input
+                            prefix={<SearchOutlined aria-hidden="true" />}
                             type="search"
+                            className={styles.searchInput}
                             placeholder="Search menu..."
                             aria-label="Search menu"
                             value={search}

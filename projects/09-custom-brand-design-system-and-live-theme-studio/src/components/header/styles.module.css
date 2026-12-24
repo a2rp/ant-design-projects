@@ -149,28 +149,18 @@
             }
 
             > .search {
-                position: relative;
                 flex-shrink: 0;
 
                 padding: var(--spacing-4);
 
-                > svg {
-                    position: absolute;
-                    top: 50%;
-                    left: 28px;
-
-                    transform: translateY(-50%);
-
-                    color: var(--color-text-muted);
-                    font-size: var(--font-size-xl);
-                    pointer-events: none;
-                }
-
-                > input {
+                > .searchInput {
                     width: 100%;
-                    padding-left: 40px;
-
                     font-size: var(--font-size-sm);
+
+                    :global(.ant-input-prefix) {
+                        color: var(--color-text-muted);
+                        margin-inline-end: var(--spacing-2);
+                    }
                 }
             }
 
