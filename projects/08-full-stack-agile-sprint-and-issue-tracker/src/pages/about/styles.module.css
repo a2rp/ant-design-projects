@@ -1,21 +1,76 @@
-.wrapper {
-    width: 100%;
+.page {
+    display: flex;
+    max-width: 940px;
+    flex-direction: column;
+    gap: 18px;
+}
 
-    > .container {
-        max-width: var(--container-width);
-        margin: 0 auto;
-        padding: 48px var(--container-padding);
+.heading h2 {
+    margin: 0 0 5px !important;
+}
 
-        > .title {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--color-primary);
-            margin-bottom: 16px;
-        }
+.heading p {
+    margin-bottom: 0;
+}
 
-        > .description {
-            font-size: 16px;
-            color: var(--color-text-muted);
-        }
+.card {
+    border-color: var(--color-border);
+}
+
+.row {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 14px;
+}
+
+.settingIcon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.settingCopy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settingCopy strong {
+    font-size: 13px;
+}
+
+.settingCopy :global(.ant-typography) {
+    font-size: 12px;
+}
+
+.settingControl {
+    flex: 0 0 auto;
+}
+
+.note {
+    font-size: 12px;
+}
+
+@media (max-width: 620px) {
+    .row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .settingCopy {
+        flex: 1 1 calc(100% - 55px);
+    }
+
+    .settingControl {
+        margin-left: 52px;
     }
 }

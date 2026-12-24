@@ -68,6 +68,13 @@ const App = () => {
             return false;
         }
     });
+    const [compact, setCompact] = useState(() => {
+        try {
+            return localStorage.getItem("taskflow-density") === "compact";
+        } catch {
+            return false;
+        }
+    });
 
     const activeKey = getActiveKey(location.pathname);
     const pageTitle = getPageTitle(location.pathname);
@@ -90,8 +97,22 @@ const App = () => {
         document.title = `${pageTitle} | ${config.website.name}`;
     }, [location.pathname, pageTitle]);
 
+    useEffect(() => {
+        const syncPreferences = () => {
+            try {
+                setDark(localStorage.getItem("taskflow-theme") === "dark");
+                setCompact(localStorage.getItem("taskflow-density") === "compact");
+            } catch {
+                setCompact(false);
+            }
+        };
+        window.addEventListener("taskflow-settings-change", syncPreferences);
+        return () => window.removeEventListener("taskflow-settings-change", syncPreferences);
+    }, []);
+
     const themeConfig = {
         algorithm: dark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+        componentSize: compact ? "small" : "middle",
         token: {
             colorPrimary: "#2563eb",
             colorInfo: "#2563eb",

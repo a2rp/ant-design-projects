@@ -1,21 +1,69 @@
-.wrapper {
-    width: 100%;
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
 
-    > .container {
-        max-width: var(--container-width);
-        margin: 0 auto;
-        padding: 48px var(--container-padding);
+.heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
 
-        > .title {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--color-primary);
-            margin-bottom: 16px;
-        }
+.heading h2 {
+    margin: 0 0 5px !important;
+}
 
-        > .description {
-            font-size: 16px;
-            color: var(--color-text-muted);
-        }
+.heading p {
+    margin-bottom: 0;
+}
+
+.card {
+    border-color: var(--color-border);
+}
+
+.memberName {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+}
+
+.memberName small {
+    color: #8b93a1;
+}
+
+.roleSelect {
+    width: 130px;
+}
+
+.roleGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.roleCard {
+    border-color: var(--color-border);
+}
+
+.roleCard p {
+    margin: 10px 0 0;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .roleGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .heading {
+        flex-direction: column;
+    }
+
+    .roleGrid {
+        grid-template-columns: 1fr;
     }
 }

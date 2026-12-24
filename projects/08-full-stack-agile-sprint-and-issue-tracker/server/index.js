@@ -75,6 +75,51 @@ app.get("/api/users", (_request, response) => {
     response.json(db.prepare("SELECT id, name, email, role, avatar FROM users WHERE workspace_id = ? ORDER BY name").all(workspaceId));
 });
 
+app.post("/api/users", (request, response, next) => {
+    try {
+        const name = String(request.body.name || "").trim();
+        const email = String(request.body.email || "").trim().toLowerCase();
+        const role = request.body.role || "member";
+        if (name.length < 2 || name.length > 80) throw fail(400, "Name must be 2–80 characters.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fail(400, "Enter a valid email address.");
+        if (!["admin", "manager", "member", "viewer"].includes(role)) throw fail(400, "Role is invalid.");
+        const id = `usr-${randomUUID()}`;
+        db.prepare("INSERT INTO users (id, workspace_id, name, email, role) VALUES (?, ?, ?, ?, ?)").run(id, workspaceId, name, email, role);
+        const user = db.prepare("SELECT id, name, email, role, avatar FROM users WHERE id = ?").get(id);
+        io.emit("team:updated", { action: "member-added", user });
+        response.status(201).json(user);
+    } catch (error) {
+        next(error.code === "SQLITE_CONSTRAINT_UNIQUE" ? fail(409, "A team member with that email already exists.") : error);
+    }
+});
+
+app.patch("/api/users/:userId", (request, response, next) => {
+    try {
+        const user = db.prepare("SELECT id FROM users WHERE id = ? AND workspace_id = ?").get(request.params.userId, workspaceId);
+        if (!user) throw fail(404, "Team member not found.");
+        const role = request.body.role;
+        if (!["admin", "manager", "member", "viewer"].includes(role)) throw fail(400, "Role is invalid.");
+        db.prepare("UPDATE users SET role = ? WHERE id = ?").run(role, user.id);
+        const updated = db.prepare("SELECT id, name, email, role, avatar FROM users WHERE id = ?").get(user.id);
+        io.emit("team:updated", { action: "role-changed", user: updated });
+        response.json(updated);
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.post("/api/demo/reset", (_request, response, next) => {
+    try {
+        db.prepare("DELETE FROM workspaces WHERE id = ?").run(workspaceId);
+        seedDatabase();
+        const workspace = db.prepare("SELECT id, name, slug FROM workspaces WHERE id = ?").get(workspaceId);
+        io.emit("workspace:reset", { workspaceId });
+        response.json({ ok: true, workspace });
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.get("/api/projects", (_request, response) => {
     response.json(db.prepare(`
         SELECT projects.*,
