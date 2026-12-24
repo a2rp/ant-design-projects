@@ -1,0 +1,24 @@
+.wrapper {
+    width: 100%;
+    padding: clamp(24px, 5vw, 64px) var(--container-padding);
+}
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.header {
+    max-width: 760px;
+    margin-bottom: 32px;
+
+    > :global(.ant-typography) {
+        margin-bottom: 12px;
+    }
+
+    > :global(h1.ant-typography) {
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+}

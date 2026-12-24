@@ -1,0 +1,21 @@
+.wrapper {
+    width: 100%;
+
+    > .container {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 48px var(--container-padding);
+
+        > .title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 16px;
+        }
+
+        > .description {
+            font-size: 16px;
+            color: var(--color-text-muted);
+        }
+    }
+}
