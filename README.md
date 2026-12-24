@@ -113,7 +113,7 @@ A frontend-only, multi-route Ant Design workspace for editing seed and component
 A frontend-only, multi-route component reference covering inputs and forms, data display, feedback overlays, navigation, utility components, and practical UI patterns. Every route uses Ant Design components with local interaction state and responsive shell behavior.
 
 - **Project directory:** [`projects/10-ant-design-component-lab-and-pattern-playground`](https://github.com/a2rp/ant-design-projects/tree/main/projects/10-ant-design-component-lab-and-pattern-playground)
-- **Live site:** To be added after the dedicated Vercel deployment
+- **Live site:** [10-ant-design-component-lab-and-pat.vercel.app](https://10-ant-design-component-lab-and-pat.vercel.app) (Vercel Authentication is currently enabled)
 - **Project README:** [Read routes, screenshots, and Ant Design coverage](projects/10-ant-design-component-lab-and-pattern-playground/README.md)
 
 ![Ant Design Component Lab overview](projects/10-ant-design-component-lab-and-pattern-playground/screenshot.png)
