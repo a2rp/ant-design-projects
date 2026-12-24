@@ -101,6 +101,12 @@ src/config.js           Site details and route navigation
 src/main.jsx            Router, Ant Design reset, and theme provider entry
 ```
 
+## Deployment
+
+- **Live site:** [Open A&R Design System Studio](https://09-custom-brand-design-system-and-l.vercel.app)
+- **Vercel project:** `09-custom-brand-design-system-and-live-theme-studio`
+- Vercel Authentication is currently enabled for this deployment.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

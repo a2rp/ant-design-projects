@@ -92,11 +92,21 @@ Form & Access Studio is a responsive, multi-route workspace for creating reusabl
 Taskflow is a responsive, frontend-only multi-route workspace with project management, issue backlog, sprint planning, drag-and-drop board, issue comments and activity, team roles, theme settings, and browser-local demo data. It uses local storage and does not require a backend.
 
 - **Project directory:** [`projects/08-agile-sprint-and-issue-tracker`](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-agile-sprint-and-issue-tracker)
-- **Live site:** [Open Taskflow on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app) (Vercel Authentication is enabled)
+- **Live site:** [Open Taskflow on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app)
 - **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-agile-sprint-and-issue-tracker)
 - **Project README:** [Read routes, features, and local setup](projects/08-agile-sprint-and-issue-tracker/README.md)
 
 ![Taskflow workspace overview](projects/08-agile-sprint-and-issue-tracker/screenshot.png)
+
+### 09 - Custom Brand Design System and Live Theme Studio
+
+A frontend-only, multi-route Ant Design workspace for editing seed and component tokens, combining light/dark and compact algorithms, exploring computed aliases, previewing components, and saving browser-local presets.
+
+- **Project directory:** [`projects/09-custom-brand-design-system-and-live-theme-studio`](https://github.com/a2rp/ant-design-projects/tree/main/projects/09-custom-brand-design-system-and-live-theme-studio)
+- **Live site:** [A&R Design System Studio](https://09-custom-brand-design-system-and-l.vercel.app) (Vercel Authentication is currently enabled)
+- **Project README:** [Read routes, features, and Ant Design coverage](projects/09-custom-brand-design-system-and-live-theme-studio/README.md)
+
+![A&R Design System Studio overview](projects/09-custom-brand-design-system-and-live-theme-studio/screenshot.png)
 
 ## Run a project locally
 
