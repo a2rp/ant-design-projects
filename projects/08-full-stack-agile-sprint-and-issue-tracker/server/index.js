@@ -36,12 +36,14 @@ const issueWithPeople = `
         assignee.name AS assignee_name,
         assignee.email AS assignee_email,
         reporter.name AS reporter_name,
+        projects.key AS project_key,
         (SELECT GROUP_CONCAT(labels.name, ',') FROM issue_labels
             JOIN labels ON labels.id = issue_labels.label_id
             WHERE issue_labels.issue_id = issues.id) AS label_names
     FROM issues
     LEFT JOIN users AS assignee ON assignee.id = issues.assignee_id
     LEFT JOIN users AS reporter ON reporter.id = issues.reporter_id
+    LEFT JOIN projects ON projects.id = issues.project_id
 `;
 
 app.get("/api/health", (_request, response) => {
@@ -249,6 +251,16 @@ app.delete("/api/issues/:issueId", (request, response, next) => {
     db.prepare("DELETE FROM issues WHERE id = ?").run(issue.id);
     io.emit("issue:deleted", { id: issue.id, issueKey: issue.issue_key });
     response.sendStatus(204);
+});
+
+app.get("/api/issues/:issueId/activity", (request, response, next) => {
+    const issue = db.prepare("SELECT id FROM issues WHERE id = ? OR issue_key = ?").get(request.params.issueId, request.params.issueId);
+    if (!issue) return next(fail(404, "Issue not found."));
+    response.json(db.prepare(`
+        SELECT activity_events.*, users.name AS actor_name
+        FROM activity_events LEFT JOIN users ON users.id = activity_events.actor_id
+        WHERE issue_id = ? ORDER BY created_at DESC
+    `).all(issue.id));
 });
 
 app.get("/api/issues/:issueId/comments", (request, response, next) => {

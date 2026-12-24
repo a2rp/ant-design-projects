@@ -67,7 +67,7 @@ const routes = [
         path: "/issues/:issueId",
         label: "Issue details",
         description: "Review an issue, its activity, and discussion.",
-        load: () => import("./pages/serviceDetails"),
+        load: () => import("./pages/issueDetails"),
     },
     {
         path: "/team",

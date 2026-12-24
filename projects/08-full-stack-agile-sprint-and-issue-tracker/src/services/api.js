@@ -57,6 +57,7 @@ export const api = {
     createSprint: (projectId, values) => request(`/projects/${projectId}/sprints`, json("POST", values)),
     updateSprint: (sprintId, values) => request(`/sprints/${sprintId}`, json("PATCH", values)),
     comments: (issueId) => request(`/issues/${issueId}/comments`),
+    issueActivity: (issueId) => request(`/issues/${issueId}/activity`),
     createComment: (issueId, values) => request(`/issues/${issueId}/comments`, json("POST", values)),
     activity: (limit = 12) => request(`/activity${queryString({ limit })}`),
 };
