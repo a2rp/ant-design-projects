@@ -206,6 +206,8 @@ const App = () => {
                                 <Button
                                     className={styles.mobileMenuButton}
                                     aria-label="Open navigation menu"
+                                    aria-controls="taskflow-mobile-navigation"
+                                    aria-expanded={mobileMenuOpen}
                                     icon={<MenuOutlined />}
                                     onClick={() => setMobileMenuOpen(true)}
                                 />
@@ -289,6 +291,7 @@ const App = () => {
                     width={280}
                     open={mobileMenuOpen}
                     onClose={() => setMobileMenuOpen(false)}
+                    id="taskflow-mobile-navigation"
                     className={styles.mobileDrawer}
                     styles={{ body: { padding: "12px 10px" } }}
                 >
