@@ -1,0 +1,4 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.preview { padding: 16px; border: 1px dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
