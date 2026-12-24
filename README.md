@@ -95,6 +95,8 @@ Taskflow is a responsive, multi-route project workspace with project management,
 - **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-full-stack-agile-sprint-and-issue-tracker)
 - **Project README:** [Read routes, setup, and API notes](projects/08-full-stack-agile-sprint-and-issue-tracker/README.md)
 
+![Taskflow workspace overview](projects/08-full-stack-agile-sprint-and-issue-tracker/screenshot.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
