@@ -87,6 +87,14 @@ Form & Access Studio is a responsive, multi-route workspace for creating reusabl
 
 ![Form & Access Studio overview](projects/07-dynamic-form-builder-and-role-permission-manager/screenshot.png)
 
+### 08 - Full-Stack Agile Sprint and Issue Tracker
+
+Taskflow is a responsive, multi-route project workspace with project management, issue backlog, sprint planning, drag-and-drop board, issue comments and activity, team roles, theme settings, and Socket.IO updates. It uses an Express API and a local SQLite demo database; authentication and production data hosting are not included.
+
+- **Project directory:** [`projects/08-full-stack-agile-sprint-and-issue-tracker`](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-full-stack-agile-sprint-and-issue-tracker)
+- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-full-stack-agile-sprint-and-issue-tracker)
+- **Project README:** [Read routes, setup, and API notes](projects/08-full-stack-agile-sprint-and-issue-tracker/README.md)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the Ant Design Learning Hub:
