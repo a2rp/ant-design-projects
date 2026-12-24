@@ -80,12 +80,12 @@ const Settings = () => {
 
             <Card title="Demo workspace" className={styles.card}>
                 <SettingRow icon={<DatabaseOutlined />} title="Restore sample data" description="Reset projects, sprints, issues, comments, and activity to the original demo seed.">
-                    <Popconfirm title="Restore demo data?" description="Any changes made in this local demo database will be removed." onConfirm={resetDemo} okText="Restore data" cancelText="Cancel">
+                    <Popconfirm title="Restore demo data?" description="Any changes saved in this browser will be removed." onConfirm={resetDemo} okText="Restore data" cancelText="Cancel">
                         <Button danger icon={<ReloadOutlined />} loading={resetting}>Reset demo data</Button>
                     </Popconfirm>
                 </SettingRow>
             </Card>
-            <Typography.Text type="secondary" className={styles.note}>Taskflow uses a local SQLite database and demo team accounts. It does not provide production authentication or send email invitations.</Typography.Text>
+            <Typography.Text type="secondary" className={styles.note}>Taskflow is a frontend demo. Sample changes are saved in this browser only; no account, server, or email invitations are used.</Typography.Text>
         </div>
     );
 };

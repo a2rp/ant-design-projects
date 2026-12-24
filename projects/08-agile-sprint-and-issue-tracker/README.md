@@ -1,14 +1,12 @@
 # Taskflow - Agile Sprint and Issue Tracker
 
-Taskflow is a multi-route project management workspace built with React, Vite, Ant Design, Express, SQLite, and Socket.IO. It is a local-first demonstration of project planning, issue tracking, sprint workflows, team administration, and live updates.
+Taskflow is a frontend-only, multi-route project management demo built with React, Vite, and Ant Design. It demonstrates project planning, issue tracking, sprint workflows, team administration, and browser-local data persistence.
 
 ![Taskflow workspace overview](screenshot.png)
 
-## Vercel deployment
+## Live demo
 
-[Open the Taskflow frontend on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app). The Vercel project is linked to this folder locally, and the production frontend build is deployed. Vercel Authentication is currently enabled for the deployment.
-
-The Express API, SQLite database, and Socket.IO service are not deployed. API-backed workflows therefore require the local setup below; the Vercel URL currently serves the frontend only.
+[Open Taskflow on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app). Vercel Authentication is enabled for this deployment.
 
 ## Features
 
@@ -22,7 +20,7 @@ The Express API, SQLite database, and Socket.IO service are not deployed. API-ba
 - Light and dark themes, compact density, responsive navigation drawer, and route-aware active navigation.
 - Quick navigation with Ctrl+K / Command+K, an onboarding tour, and a demo workspace watermark.
 - Inline loading failures with retry actions, useful empty states, and mutation feedback.
-- SQLite-backed demo data and Socket.IO updates across open sessions.
+- Demo changes persist in browser local storage and sync across open tabs.
 
 ## Routes
 
@@ -79,9 +77,7 @@ npm install
 npm run dev
 ```
 
-The Vite app runs at [http://localhost:5173](http://localhost:5173) and the Express API with Socket.IO runs at [http://localhost:3001](http://localhost:3001). The Vite server proxies `/api` and `/socket.io` to the API.
-
-The demo database is created at `data/taskflow.sqlite` and is ignored by Git. To change the API port or database file, set `PORT` and `TASKFLOW_DB_FILE` before starting the API. Set `TASKFLOW_WEB_ORIGIN` when the frontend and API use different origins.
+Vite serves the app at [http://localhost:5173](http://localhost:5173). Project, issue, sprint, comment, team, and activity changes are stored in this browser only. They do not sync between devices or browser profiles.
 
 ## Checks
 
@@ -90,15 +86,9 @@ npm run lint
 npm run build
 ```
 
-## API overview
+## Data and access
 
-The Express API provides health and workspace bootstrap endpoints, project and sprint management, issue CRUD, issue comments, activity history, team role updates, and a demo reset endpoint. Socket.IO broadcasts project, sprint, issue, comment, team, and reset events to connected clients.
-
-This is a portfolio/demo workspace. It has no authentication or production access-control layer. Its SQLite database is local and should not be treated as a shared or production deployment database.
-
-## Full-stack deployment status
-
-The frontend is deployed on Vercel, but the full-stack app is not yet deployed. A working hosted version needs a hosted API, a persistent database, and a WebSocket-capable service. The static-only Vercel rewrite copied from the starter was removed because it would route API requests to the React page and leave the app non-functional.
+This is a frontend demo with no server, database, login, or email delivery. Data stays in browser storage and can be restored from Settings. Vercel Authentication currently gates the hosted demo URL.
 
 ## Author
 

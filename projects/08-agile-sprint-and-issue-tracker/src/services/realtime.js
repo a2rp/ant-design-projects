@@ -12,6 +12,11 @@ if (typeof window !== "undefined") {
     window.addEventListener("storage", (event) => {
         if (event.key === "taskflow-demo-data-v1") {
             dispatch({ event: "workspace:reset", payload: { workspaceId: "ws-northstar" } });
+            dispatch({ event: "project:updated", payload: {} });
+            dispatch({ event: "issue:updated", payload: {} });
+            dispatch({ event: "sprint:updated", payload: {} });
+            dispatch({ event: "team:updated", payload: {} });
+            dispatch({ event: "comment:created", payload: {} });
         }
     });
     if ("BroadcastChannel" in window) {

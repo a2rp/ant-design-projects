@@ -87,16 +87,16 @@ Form & Access Studio is a responsive, multi-route workspace for creating reusabl
 
 ![Form & Access Studio overview](projects/07-dynamic-form-builder-and-role-permission-manager/screenshot.png)
 
-### 08 - Full-Stack Agile Sprint and Issue Tracker
+### 08 - Agile Sprint and Issue Tracker
 
-Taskflow is a responsive, multi-route project workspace with project management, issue backlog, sprint planning, drag-and-drop board, issue comments and activity, team roles, theme settings, and Socket.IO updates. It uses an Express API and a local SQLite demo database; authentication and production data hosting are not included.
+Taskflow is a responsive, frontend-only multi-route workspace with project management, issue backlog, sprint planning, drag-and-drop board, issue comments and activity, team roles, theme settings, and browser-local demo data. It uses local storage and does not require a backend.
 
-- **Project directory:** [`projects/08-full-stack-agile-sprint-and-issue-tracker`](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-full-stack-agile-sprint-and-issue-tracker)
-- **Live frontend:** [Open Taskflow on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app) (Vercel Authentication is enabled; API and Socket.IO backend are not deployed yet)
-- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-full-stack-agile-sprint-and-issue-tracker)
-- **Project README:** [Read routes, setup, and API notes](projects/08-full-stack-agile-sprint-and-issue-tracker/README.md)
+- **Project directory:** [`projects/08-agile-sprint-and-issue-tracker`](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-agile-sprint-and-issue-tracker)
+- **Live site:** [Open Taskflow on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app) (Vercel Authentication is enabled)
+- **Source:** [Browse on GitHub](https://github.com/a2rp/ant-design-projects/tree/main/projects/08-agile-sprint-and-issue-tracker)
+- **Project README:** [Read routes, features, and local setup](projects/08-agile-sprint-and-issue-tracker/README.md)
 
-![Taskflow workspace overview](projects/08-full-stack-agile-sprint-and-issue-tracker/screenshot.png)
+![Taskflow workspace overview](projects/08-agile-sprint-and-issue-tracker/screenshot.png)
 
 ## Run a project locally
 
