@@ -55,7 +55,7 @@ const routes = [
         path: "/projects/:projectId/backlog",
         label: "Backlog",
         description: "Prioritize issues and prepare work for a sprint.",
-        load: () => import("./pages/serviceDetails"),
+        load: () => import("./pages/backlog"),
     },
     {
         path: "/projects/:projectId/board",

@@ -1,0 +1,83 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.heading h2 {
+    margin: 0 0 5px !important;
+}
+
+.heading p {
+    margin-bottom: 0;
+}
+
+.card {
+    border-color: var(--color-border);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.search {
+    width: min(100%, 310px);
+}
+
+.filter {
+    width: 145px;
+}
+
+.bulkAction {
+    min-width: 145px;
+    margin-left: auto;
+}
+
+.issueCell {
+    display: flex;
+    min-width: 220px;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+.issueCell a:hover {
+    color: #2563eb;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+@media (max-width: 700px) {
+    .heading {
+        flex-direction: column;
+    }
+
+    .toolbar > * {
+        flex: 1 1 140px;
+    }
+
+    .search {
+        flex-basis: 100%;
+    }
+
+    .bulkAction {
+        margin-left: 0;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+}
