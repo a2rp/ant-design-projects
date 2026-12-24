@@ -126,6 +126,17 @@
     color: #667085;
 }
 
+.profileButton {
+    display: inline-flex;
+    height: auto;
+    align-items: center;
+    padding: 0;
+}
+
+.commandMenu a {
+    display: block;
+}
+
 .content {
     display: flex;
     min-height: calc(100vh - 68px);
