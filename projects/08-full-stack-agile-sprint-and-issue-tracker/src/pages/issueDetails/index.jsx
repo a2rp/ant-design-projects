@@ -25,6 +25,7 @@ import { NavLink, useParams } from "react-router-dom";
 
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const statusOptions = [
@@ -45,9 +46,11 @@ const IssueDetails = () => {
     const [users, setUsers] = useState([]);
     const [draft, setDraft] = useState("");
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [savingComment, setSavingComment] = useState(false);
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             const [issueData, commentData, activityData, userData] = await Promise.all([
                 api.issue(issueId), api.comments(issueId), api.issueActivity(issueId), api.users(),
@@ -56,12 +59,13 @@ const IssueDetails = () => {
             setComments(commentData);
             setActivity(activityData);
             setUsers(userData);
+            setError("");
         } catch (error) {
-            message.error(error.message);
+            setError(error.message);
         } finally {
             setLoading(false);
         }
-    }, [issueId, message]);
+    }, [issueId]);
 
     useEffect(() => {
         queueMicrotask(load);
@@ -110,6 +114,7 @@ const IssueDetails = () => {
     };
 
     if (loading) return <div className={styles.loading}><Spin size="large" /></div>;
+    if (error) return <LoadError error={error} onRetry={load} />;
     if (!issue) return <Empty description="Issue not found" />;
 
     return (

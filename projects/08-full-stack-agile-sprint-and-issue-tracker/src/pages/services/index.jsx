@@ -26,6 +26,7 @@ import {
 import { NavLink } from "react-router-dom";
 
 import { api } from "../../services/api";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const projectStatusColor = {
@@ -41,6 +42,7 @@ const Projects = () => {
     const [projects, setProjects] = useState([]);
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState("all");
     const [modalOpen, setModalOpen] = useState(false);
@@ -48,16 +50,18 @@ const Projects = () => {
     const [editing, setEditing] = useState(null);
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             const [projectData, userData] = await Promise.all([api.projects(), api.users()]);
             setProjects(projectData);
             setUsers(userData);
+            setError("");
         } catch (error) {
-            message.error(error.message);
+            setError(error.message);
         } finally {
             setLoading(false);
         }
-    }, [message]);
+    }, []);
 
     useEffect(() => {
         queueMicrotask(load);
@@ -191,7 +195,7 @@ const Projects = () => {
                         { value: "archived", label: "Archived" },
                     ]} />
                 </div>
-                <Table
+                {error ? <LoadError error={error} onRetry={load} /> : <Table
                     rowKey="id"
                     columns={columns}
                     dataSource={filteredProjects}
@@ -199,7 +203,7 @@ const Projects = () => {
                     pagination={{ pageSize: 8, showSizeChanger: true, showTotal: (total) => `${total} projects` }}
                     scroll={{ x: 860 }}
                     locale={{ emptyText: <Empty description={query || status !== "all" ? "No projects match these filters" : "Create your first project"} /> }}
-                />
+                />}
             </Card>
 
             <Modal

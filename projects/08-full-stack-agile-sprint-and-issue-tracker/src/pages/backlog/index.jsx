@@ -25,6 +25,7 @@ import { NavLink, useParams } from "react-router-dom";
 
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const statusLabel = { backlog: "Backlog", todo: "To do", in_progress: "In progress", review: "Review", done: "Done" };
@@ -43,6 +44,7 @@ const Backlog = () => {
     const [sprints, setSprints] = useState([]);
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [saving, setSaving] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [editing, setEditing] = useState(null);
@@ -52,6 +54,7 @@ const Backlog = () => {
     const [typeFilter, setTypeFilter] = useState("all");
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             const [projectData, issueData, sprintData, userData] = await Promise.all([
                 api.projects(), api.issues({ projectId }), api.sprints(projectId), api.users(),
@@ -62,12 +65,13 @@ const Backlog = () => {
             setIssues(issueData);
             setSprints(sprintData);
             setUsers(userData);
+            setError("");
         } catch (error) {
-            message.error(error.message);
+            setError(error.message);
         } finally {
             setLoading(false);
         }
-    }, [message, projectId]);
+    }, [projectId]);
 
     useEffect(() => {
         queueMicrotask(load);
@@ -214,7 +218,7 @@ const Backlog = () => {
                     <Select value={typeFilter} onChange={setTypeFilter} className={styles.filter} options={[{ value: "all", label: "All types" }, ...typeOptions]} />
                     {selectedKeys.length > 0 && <Select placeholder="Update selected" className={styles.bulkAction} onChange={updateSelected} options={statusOptions} />}
                 </div>
-                <Table
+                {error ? <LoadError error={error} onRetry={load} /> : <Table
                     rowKey="id"
                     columns={columns}
                     dataSource={filteredIssues}
@@ -223,7 +227,7 @@ const Backlog = () => {
                     pagination={{ pageSize: 10, showSizeChanger: true, showTotal: (total) => `${total} issues` }}
                     scroll={{ x: 900 }}
                     locale={{ emptyText: <Empty description="No issues match these filters" /> }}
-                />
+                />}
             </Card>
 
             <Modal

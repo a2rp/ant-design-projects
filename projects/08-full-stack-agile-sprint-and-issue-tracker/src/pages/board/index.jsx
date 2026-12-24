@@ -40,6 +40,7 @@ import { NavLink, useParams } from "react-router-dom";
 
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const columns = [
@@ -93,6 +94,7 @@ const Board = () => {
     const [issues, setIssues] = useState([]);
     const [people, setPeople] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [selectedSprintId, setSelectedSprintId] = useState("");
     const [sprintModalOpen, setSprintModalOpen] = useState(false);
     const [backlogModalOpen, setBacklogModalOpen] = useState(false);
@@ -102,6 +104,7 @@ const Board = () => {
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             const [projectData, sprintData, issueData, userData] = await Promise.all([
                 api.projects(), api.sprints(projectId), api.issues({ projectId }), api.users(),
@@ -112,12 +115,13 @@ const Board = () => {
             setSprints(sprintData);
             setIssues(issueData);
             setPeople(userData);
+            setError("");
         } catch (error) {
-            message.error(error.message);
+            setError(error.message);
         } finally {
             setLoading(false);
         }
-    }, [message, projectId]);
+    }, [projectId]);
 
     useEffect(() => {
         queueMicrotask(load);
@@ -148,6 +152,8 @@ const Board = () => {
         column.id,
         sprintIssues.filter((issue) => issue.status === column.id).sort((a, b) => a.position - b.position),
     ])), [sprintIssues]);
+
+    if (error && !project) return <LoadError error={error} onRetry={load} />;
 
     const openAddBacklog = async () => {
         try {
@@ -224,6 +230,7 @@ const Board = () => {
 
     return (
         <div className={styles.page}>
+            {error && <LoadError error={error} onRetry={load} />}
             <div className={styles.heading}>
                 <div>
                     <Typography.Title level={2}>{project?.name || "Sprint board"}</Typography.Title>

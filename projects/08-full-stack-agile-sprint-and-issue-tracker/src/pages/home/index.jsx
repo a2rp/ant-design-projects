@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-    App,
     Avatar,
     Button,
     Card,
@@ -28,6 +27,7 @@ import { NavLink } from "react-router-dom";
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
 import { config } from "../../config";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const statusColor = {
@@ -53,27 +53,24 @@ const greeting = () => {
 };
 
 const Dashboard = () => {
-    const { message } = App.useApp();
     const [data, setData] = useState(null);
     const [issues, setIssues] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const hasLoaded = useRef(false);
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             const [workspace, allIssues] = await Promise.all([api.bootstrap(), api.issues()]);
             setData(workspace);
             setIssues(allIssues);
             setError("");
-            hasLoaded.current = true;
         } catch (loadError) {
             setError(loadError.message);
-            if (!hasLoaded.current) message.error(loadError.message);
         } finally {
             setLoading(false);
         }
-    }, [message]);
+    }, []);
 
     useEffect(() => {
         const refresh = () => queueMicrotask(load);
@@ -110,6 +107,7 @@ const Dashboard = () => {
             </div>
         );
     }
+    if (error && !data) return <LoadError error={error} onRetry={load} />;
 
     return (
         <div className={styles.page}>
@@ -130,7 +128,7 @@ const Dashboard = () => {
                 </Space>
             </div>
 
-            {error && <Typography.Text type="danger" role="alert">{error}</Typography.Text>}
+            {error && <LoadError error={error} onRetry={load} />}
 
             <Row gutter={[16, 16]} className={styles.stats}>
                 <Col xs={24} sm={12} xl={6}>

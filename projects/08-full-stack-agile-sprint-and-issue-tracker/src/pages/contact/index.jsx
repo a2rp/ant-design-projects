@@ -17,6 +17,7 @@ import { PlusOutlined, TeamOutlined } from "@ant-design/icons";
 
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
+import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
 const roles = [
@@ -31,18 +32,21 @@ const Team = () => {
     const [form] = Form.useForm();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [modalOpen, setModalOpen] = useState(false);
     const [saving, setSaving] = useState(false);
 
     const load = useCallback(async () => {
+        setLoading(true);
         try {
             setUsers(await api.users());
+            setError("");
         } catch (error) {
-            message.error(error.message);
+            setError(error.message);
         } finally {
             setLoading(false);
         }
-    }, [message]);
+    }, []);
 
     useEffect(() => {
         queueMicrotask(load);
@@ -109,7 +113,7 @@ const Team = () => {
             </div>
 
             <Card className={styles.card} title={<Space><TeamOutlined /> Workspace members</Space>} extra={`${users.length} members`}>
-                <Table rowKey="id" columns={columns} dataSource={users} loading={loading} pagination={false} scroll={{ x: 620 }} />
+                {error ? <LoadError error={error} onRetry={load} /> : <Table rowKey="id" columns={columns} dataSource={users} loading={loading} pagination={false} scroll={{ x: 620 }} />}
             </Card>
 
             <div className={styles.roleGrid}>
