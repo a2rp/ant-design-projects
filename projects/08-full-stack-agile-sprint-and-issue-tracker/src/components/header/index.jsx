@@ -1,0 +1,139 @@
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { TbMenu2, TbX, TbSearch } from "react-icons/tb";
+
+import HeaderMenu from "../headerMenu";
+import SliderMenu from "../sliderMenu";
+import ThemeToggle from "../themeToggle";
+
+import { config } from "../../config";
+
+import styles from "./styles.module.css";
+
+const Header = () => {
+    const dialogRef = useRef(null);
+
+    const [search, setSearch] = useState("");
+    const [hidden, setHidden] = useState(false);
+
+    const { key } = useLocation();
+
+    const openMenu = () => {
+        if (!dialogRef.current.open) {
+            dialogRef.current.showModal();
+        }
+    };
+
+    const closeMenu = () => {
+        dialogRef.current?.close();
+    };
+
+    const handleBackdropClick = (event) => {
+        if (event.target === event.currentTarget) {
+            closeMenu();
+        }
+    };
+
+    useEffect(() => {
+        dialogRef.current?.close();
+    }, [key]);
+
+    useEffect(() => {
+        let previousScrollY = Math.max(0, window.scrollY);
+
+        const handleScroll = () => {
+            const currentScrollY = Math.max(0, window.scrollY);
+
+            if (
+                dialogRef.current?.open ||
+                currentScrollY <= config.settings.headerScrollThreshold
+            ) {
+                setHidden(false);
+            } else if (currentScrollY !== previousScrollY) {
+                setHidden(currentScrollY > previousScrollY);
+            }
+
+            previousScrollY = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
+
+    return (
+        <header className={`${styles.wrapper} ${hidden ? styles.hidden : ""}`}>
+            <div className={styles.container}>
+                <NavLink to="/" className={styles.logo} data-hover="none">
+                    <img src={config.assets.logo} alt={config.website.name} />
+                </NavLink>
+
+                <HeaderMenu key={key} />
+
+                <button
+                    type="button"
+                    className={styles.menuButton}
+                    data-hover="text"
+                    aria-haspopup="dialog"
+                    aria-controls="main-menu"
+                    aria-label="Open menu"
+                    title="Open menu"
+                    onClick={openMenu}
+                >
+                    <TbMenu2 aria-hidden="true" />
+                </button>
+            </div>
+
+            <dialog
+                ref={dialogRef}
+                id="main-menu"
+                className={styles.drawer}
+                aria-labelledby="menu-title"
+                onClick={handleBackdropClick}
+                onClose={() => setSearch("")}
+            >
+                <div className={styles.panel}>
+                    <div className={styles.heading}>
+                        <h2 id="menu-title">Menu</h2>
+
+                        <button
+                            type="button"
+                            className={styles.closeButton}
+                            data-hover="surface"
+                            aria-label="Close menu"
+                            onClick={closeMenu}
+                        >
+                            <TbX aria-hidden="true" />
+                        </button>
+                    </div>
+
+                    <div className={styles.search}>
+                        <TbSearch aria-hidden="true" />
+
+                        <input
+                            type="search"
+                            placeholder="Search menu..."
+                            aria-label="Search menu"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                        />
+                    </div>
+
+                    <SliderMenu search={search} onNavigate={closeMenu} />
+
+                    <div className={styles.bottom}>
+                        <span>Appearance</span>
+
+                        <ThemeToggle />
+                    </div>
+                </div>
+            </dialog>
+        </header>
+    );
+};
+
+export default Header;

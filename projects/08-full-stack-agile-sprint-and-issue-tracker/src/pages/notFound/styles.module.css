@@ -1,0 +1,30 @@
+.wrapper {
+    width: 100%;
+
+    > .container {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 80px var(--container-padding);
+        text-align: center;
+
+        > .title {
+            font-size: 80px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 16px;
+        }
+
+        > .description {
+            font-size: 18px;
+            color: var(--color-text-muted);
+            margin-bottom: 24px;
+        }
+
+        > .button {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+        }
+    }
+}
