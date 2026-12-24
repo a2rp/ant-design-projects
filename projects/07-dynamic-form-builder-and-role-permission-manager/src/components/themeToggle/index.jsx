@@ -11,6 +11,7 @@ const ThemeToggle = () => {
     return (
         <Switch
             className={`${styles.wrapper} ${isDark ? styles.dark : ""}`}
+            style={{ height: 22, lineHeight: "22px" }}
             checked={isDark}
             checkedChildren={<MoonOutlined />}
             unCheckedChildren={<SunOutlined />}

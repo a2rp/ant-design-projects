@@ -12,6 +12,11 @@ const sharedTokens = {
 export const getAntdTheme = (mode) => ({
     algorithm:
         mode === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+    components: {
+        Switch: {
+            trackHeight: 22,
+        },
+    },
     token: {
         ...sharedTokens,
         ...(mode === "dark"
