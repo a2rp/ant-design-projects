@@ -70,22 +70,28 @@ const Header = () => {
             <div className={styles.container}>
                 <NavLink to="/" className={styles.logo} data-hover="none">
                     <img src={config.assets.logo} alt={config.website.name} />
+                    <span>{config.website.name}</span>
                 </NavLink>
 
-                <HeaderMenu key={key} />
+                <div className={styles.desktopMenu}>
+                    <HeaderMenu key={key} />
+                </div>
 
-                <button
-                    type="button"
-                    className={styles.menuButton}
-                    data-hover="text"
-                    aria-haspopup="dialog"
-                    aria-controls="main-menu"
-                    aria-label="Open menu"
-                    title="Open menu"
-                    onClick={openMenu}
-                >
-                    <MenuOutlined aria-hidden="true" />
-                </button>
+                <div className={styles.actions}>
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        className={styles.menuButton}
+                        data-hover="text"
+                        aria-haspopup="dialog"
+                        aria-controls="main-menu"
+                        aria-label="Open menu"
+                        title="Open menu"
+                        onClick={openMenu}
+                    >
+                        <MenuOutlined aria-hidden="true" />
+                    </button>
+                </div>
             </div>
 
             <dialog

@@ -170,19 +170,6 @@
                         font-weight: var(--font-weight-medium);
                     }
                 }
-
-                > .support {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: var(--spacing-1);
-
-                    color: var(--color-primary);
-                    font-size: 13px;
-
-                    > svg {
-                        font-size: var(--font-size-lg);
-                    }
-                }
             }
         }
     }

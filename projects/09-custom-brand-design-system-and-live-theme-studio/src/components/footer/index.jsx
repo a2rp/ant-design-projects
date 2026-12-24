@@ -4,7 +4,6 @@ import {
     FacebookOutlined,
     GithubOutlined,
     GlobalOutlined,
-    HeartOutlined,
     LinkedinOutlined,
     MailOutlined,
     YoutubeOutlined,
@@ -141,14 +140,14 @@ const Footer = () => {
                 <div className={styles.bottom}>
                     <div className={styles.copyright}>
                         <p>
-                            &copy; {new Date().getFullYear()} All rights
-                            reserved.
+                            &copy; {new Date().getFullYear()} {website.name}. All
+                            rights reserved.
                         </p>
                     </div>
 
                     <div className={styles.developer}>
                         <p>
-                            Developed by{" "}
+                            Built by{" "}
                             <a
                                 href={developer.links.portfolio}
                                 target="_blank"
@@ -159,17 +158,6 @@ const Footer = () => {
                             </a>
                         </p>
 
-                        <a
-                            href={developer.support.page}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.support}
-                            data-hover="text"
-                        >
-                            <HeartOutlined aria-hidden="true" />
-
-                            <span>Support</span>
-                        </a>
                     </div>
                 </div>
             </div>
