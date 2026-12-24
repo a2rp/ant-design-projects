@@ -1,117 +1,63 @@
-# Basic Structure - Multipage React Router
+# Taskflow - Agile Sprint and Issue Tracker
 
-A reusable multipage React starter built with Vite, React Router, and CSS Modules. Designed to provide a clean, scalable foundation for modern React applications.
+Taskflow is a multi-route project management workspace built with React, Vite, Ant Design, Express, SQLite, and Socket.IO. It is a local-first demonstration of project planning, issue tracking, sprint workflows, team administration, and live updates.
 
 ## Features
 
-- React Router navigation
-- Lazy-loaded pages with Suspense
-- Responsive header and footer
-- Mobile navigation menu
-- Sticky header with scroll direction detection
-- Automatic scroll to top on navigation
-- Floating back-to-top button
-- Dynamic document titles
-- Centralized application configuration
-- Global CSS reset and theme variables
-- Nested CSS Modules
-- Custom loading component
-- Error boundary
-- Custom 404 page
-- Basic SEO and social media metadata
-- Vercel deployment configuration
+- Workspace overview with project health, active sprint progress, assigned issues, and recent activity.
+- Project directory with search, status filters, create/edit/archive actions, and progress summaries.
+- Issue backlog with issue types, priorities, assignees, sprint assignment, bulk status changes, and filters.
+- Sprint planning and a drag-and-drop board for moving issues between workflow stages.
+- Issue details with editable status, priority, assignee and due date, plus comments, teammate mentions, and activity history.
+- Team directory with member creation and role updates.
+- Workspace settings for theme, density, and restoring demo data.
+- Light and dark themes, compact density, responsive navigation drawer, and route-aware active navigation.
+- Quick navigation with Ctrl+K / Command+K, an onboarding tour, and a demo workspace watermark.
+- Inline loading failures with retry actions, useful empty states, and mutation feedback.
+- SQLite-backed demo data and Socket.IO updates across open sessions.
 
-## Tech Stack
+## Routes
 
-- React
-- Vite
-- React Router
-- React Icons
-- CSS Modules
-- ESLint
+| Route | Purpose |
+| --- | --- |
+| `/` | Workspace overview |
+| `/projects` | Project directory and project management |
+| `/projects/:projectId/backlog` | Issue backlog and bulk actions |
+| `/projects/:projectId/board` | Sprint planning and workflow board |
+| `/issues/:issueId` | Issue details, comments, and activity |
+| `/team` | Workspace members and role management |
+| `/settings` | Theme, density, and demo data settings |
 
-## Getting Started
+## Run locally
+
+Use Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/a2rp/basic_structure_multipage_react_router.git
-cd basic_structure_multipage_react_router
 npm install
 npm run dev
 ```
 
-## Available Scripts
+The Vite app runs at [http://localhost:5173](http://localhost:5173) and the Express API with Socket.IO runs at [http://localhost:3001](http://localhost:3001). The Vite server proxies `/api` and `/socket.io` to the API.
 
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Create production build  |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run ESLint               |
+The demo database is created at `data/taskflow.sqlite` and is ignored by Git. To change the API port or database file, set `PORT` and `TASKFLOW_DB_FILE` before starting the API. Set `TASKFLOW_WEB_ORIGIN` when the frontend and API use different origins.
 
-## Project Structure
+## Checks
 
-```text
-public/
-├── favicon.ico
-├── logo.png
-└── preview.png
-
-src/
-├── components/
-│   ├── documentTitle/
-│   ├── errorBoundary/
-│   ├── footer/
-│   ├── goTop/
-│   ├── header/
-│   ├── loading/
-│   └── scrollToTop/
-├── pages/
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── contact/
-│   └── notFound/
-├── App.jsx
-├── App.module.css
-├── AppRoutes.jsx
-├── config.js
-├── index.css
-├── main.jsx
-└── theme.css
+```bash
+npm run lint
+npm run build
 ```
 
-## Customization
+## API overview
 
-- `config.js` - Application settings, navigation, assets, and developer information.
-- `theme.css` - Global design variables.
-- `index.css` - Global styles and CSS reset.
-- `AppRoutes.jsx` - Page components and route registration.
-- `public/` - Logo, favicon, and social media preview.
+The Express API provides health and workspace bootstrap endpoints, project and sprint management, issue CRUD, issue comments, activity history, team role updates, and a demo reset endpoint. Socket.IO broadcasts project, sprint, issue, comment, team, and reset events to connected clients.
 
-## Deployment
-
-The project is configured for deployment on Vercel, including SPA rewrites for React Router.
-
-## License
-
-This project is licensed under the MIT License.
+This is a portfolio/demo workspace. It has no authentication or production access-control layer. Its SQLite database is local and should not be treated as a shared or production deployment database.
 
 ## Author
 
-Developed by [Ashish Ranjan](https://www.ashishranjan.net).
+Built by [Ashish Ranjan](https://www.ashishranjan.net).
 
-## Links
+## License
 
-- [Portfolio](https://www.ashishranjan.net)
-- [GitHub](https://github.com/a2rp)
-- [Repositories](https://github.com/a2rp?tab=repositories)
-- [CodePen](https://codepen.io/ash1198)
-- [LinkedIn](https://www.linkedin.com/in/aashishranjan)
-- [Facebook](https://www.facebook.com/theash.ashish)
-- [YouTube](https://www.youtube.com/@ashishranjan-ashz)
-
-## Support
-
-- [Support Page](https://a2rp-donation-page.netlify.app)
-- [Buy Me a Coffee](https://buymeacoffee.com/a2rp)
-- [Patreon](https://www.patreon.com/a2rp)
+[MIT](LICENSE)
