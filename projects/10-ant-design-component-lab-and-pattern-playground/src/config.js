@@ -1,36 +1,18 @@
 const navigation = [
-    {
-        path: "/",
-        label: "Overview",
-        load: () => import("./pages/overview"),
-    },
-    {
-        path: "/studio",
-        label: "Theme Studio",
-        load: () => import("./pages/studio"),
-    },
-    {
-        path: "/tokens",
-        label: "Token Explorer",
-        load: () => import("./pages/tokens"),
-    },
-    {
-        path: "/components",
-        label: "Component Gallery",
-        load: () => import("./pages/components"),
-    },
-    {
-        path: "/presets",
-        label: "Theme Presets",
-        load: () => import("./pages/presets"),
-    },
+    { path: "/", label: "Overview", load: () => import("./pages/overview") },
+    { path: "/inputs-forms", label: "Inputs & Forms", load: () => import("./pages/inputsForms") },
+    { path: "/data-display", label: "Data Display", load: () => import("./pages/dataDisplay") },
+    { path: "/feedback-overlays", label: "Feedback & Overlays", load: () => import("./pages/feedbackOverlays") },
+    { path: "/navigation", label: "Navigation", load: () => import("./pages/navigation") },
+    { path: "/utilities", label: "Utilities", load: () => import("./pages/utilities") },
+    { path: "/patterns", label: "UI Patterns", load: () => import("./pages/patterns") },
 ];
 
 export const config = {
     website: {
-        name: "A&R Design System Studio",
+        name: "Ant Design Component Lab",
         description:
-            "Explore Ant Design tokens, theme algorithms, component previews, and reusable brand presets in a live design system studio.",
+            "A practical Ant Design component reference with interactive examples, responsive patterns, and accessible frontend workflows.",
     },
 
     assets: {
