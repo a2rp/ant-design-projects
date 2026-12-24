@@ -1,0 +1,61 @@
+# Ant Design Component Lab and Pattern Playground
+
+A frontend-only, multi-route Ant Design reference project. Each route demonstrates practical component usage, interaction state, responsive layout, and accessible UI patterns without a backend or login system.
+
+## Routes
+
+| Route | Coverage |
+| --- | --- |
+| `/` | Overview, coverage summary, and category links |
+| `/inputs-forms` | Form validation, inputs, selectors, upload, date, color, rate, slider, and switches |
+| `/data-display` | Table sorting/filtering/selection, Tree, Calendar, List, Descriptions, Statistic, Progress, Timeline, Empty |
+| `/feedback-overlays` | Alert, message, notification, Modal, Drawer, Popconfirm, Popover, Tooltip, Tour, Spin, Result |
+| `/navigation` | Menu, Breadcrumb, Tabs, Steps, Pagination, Anchor, Dropdown, Segmented |
+| `/utilities` | FloatButton, Watermark, Mentions, QRCode, and help affordances |
+| `/patterns` | Multi-step workflow, Transfer permissions, TreeSelect scope, searchable task table, responsive cards |
+
+## Ant Design coverage
+
+- Uses `ConfigProvider`, `App`, Ant Design reset styles, and Ant Design icons.
+- Demonstrates local frontend state for validation, filtering, selection, overlays, navigation, and workflow progress.
+- Uses the shared responsive shell with route-aware navigation, mobile drawer, dark theme toggle, sticky header, back-to-top control, and author footer link.
+- Uses `NavLink` for all internal route navigation. External links remain normal anchors.
+- Includes no backend, authentication, API, database, Playwright, or unrelated tooling.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Validation commands:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Project structure
+
+```text
+src/
+├── components/       Shared Ant Design shell and navigation
+├── design-system/    ConfigProvider, theme tokens, and persistence
+├── pages/            Overview and component category routes
+├── App.jsx           Application shell
+├── AppRoutes.jsx     Lazy route registration
+└── config.js         Site metadata and navigation
+```
+
+## Deployment
+
+The project includes a Vercel SPA rewrite in `vercel.json`. The production URL will be added here after the dedicated Vercel project is deployed.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Author
+
+Built by [Ashish Ranjan](https://www.ashishranjan.net).
