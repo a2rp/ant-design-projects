@@ -122,6 +122,7 @@ const Header = () => {
                         <Input
                             prefix={<SearchOutlined aria-hidden="true" />}
                             type="search"
+                            allowClear
                             className={styles.searchInput}
                             placeholder="Search menu..."
                             aria-label="Search menu"
