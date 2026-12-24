@@ -2,6 +2,8 @@
 
 Taskflow is a multi-route project management workspace built with React, Vite, Ant Design, Express, SQLite, and Socket.IO. It is a local-first demonstration of project planning, issue tracking, sprint workflows, team administration, and live updates.
 
+![Taskflow workspace overview](screenshot.png)
+
 ## Features
 
 - Workspace overview with project health, active sprint progress, assigned issues, and recent activity.
@@ -27,6 +29,40 @@ Taskflow is a multi-route project management workspace built with React, Vite, A
 | `/issues/:issueId` | Issue details, comments, and activity |
 | `/team` | Workspace members and role management |
 | `/settings` | Theme, density, and demo data settings |
+
+## Screenshots
+
+These captures show the main routes and important interactive states.
+
+### Projects and issue work
+
+![Project directory](screenshots/projects.png)
+
+![Create project dialog](screenshots/project-create.png)
+
+![Issue backlog](screenshots/backlog.png)
+
+![Create issue dialog](screenshots/issue-create.png)
+
+### Sprint planning and issue details
+
+![Sprint board](screenshots/sprint-board.png)
+
+![Create sprint dialog](screenshots/sprint-create.png)
+
+![Issue details, comments, and activity](screenshots/issue-details.png)
+
+### Workspace, responsive navigation, and appearance
+
+![Team members and roles](screenshots/team-and-roles.png)
+
+![Workspace settings](screenshots/settings.png)
+
+![Taskflow dark theme](screenshots/dark-theme.png)
+
+![Mobile navigation drawer](screenshots/mobile-navigation.png)
+
+![Guided product tour](screenshots/guided-tour.png)
 
 ## Run locally
 
