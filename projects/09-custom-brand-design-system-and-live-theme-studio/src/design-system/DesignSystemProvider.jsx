@@ -87,6 +87,34 @@ export const DesignSystemProvider = ({ children }) => {
         [settings],
     );
 
+    const computedTokens = useMemo(
+        () => antdTheme.getDesignToken(antdConfig),
+        [antdConfig],
+    );
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const cssTokens = {
+            "--color-primary": computedTokens.colorPrimary,
+            "--color-secondary": computedTokens.colorTextSecondary,
+            "--color-background": computedTokens.colorBgContainer,
+            "--color-surface": computedTokens.colorBgLayout,
+            "--color-text": computedTokens.colorText,
+            "--color-text-muted": computedTokens.colorTextSecondary,
+            "--color-border": computedTokens.colorBorderSecondary,
+            "--color-on-primary": computedTokens.colorTextLightSolid,
+            "--radius-sm": `${computedTokens.borderRadiusSM}px`,
+            "--radius-md": `${computedTokens.borderRadius}px`,
+            "--radius-lg": `${computedTokens.borderRadiusLG}px`,
+            "--font-family": computedTokens.fontFamily,
+        };
+
+        root.dataset.theme = settings.mode;
+        Object.entries(cssTokens).forEach(([name, value]) => {
+            if (value) root.style.setProperty(name, value);
+        });
+    }, [computedTokens, settings.mode]);
+
     const contextValue = useMemo(
         () => ({
             settings,
