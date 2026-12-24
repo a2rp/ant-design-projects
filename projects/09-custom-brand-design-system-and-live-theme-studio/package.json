@@ -1,0 +1,49 @@
+{
+    "name": "ant-design-custom-brand-design-system-studio",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A multi-route Ant Design theme and design token studio.",
+    "author": "Ashish Ranjan",
+    "license": "MIT",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/a2rp/ant-design-projects.git"
+    },
+    "homepage": "https://github.com/a2rp/ant-design-projects/tree/main/projects/09-custom-brand-design-system-and-live-theme-studio",
+    "bugs": {
+        "url": "https://github.com/a2rp/ant-design-projects/issues"
+    },
+    "keywords": [
+        "react",
+        "vite",
+        "react-router",
+        "css-modules",
+        "multipage",
+        "starter-template",
+        "boilerplate"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-icons": "^5.7.0",
+        "react-router-dom": "^7.18.7"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "eslint": "^10.15.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.14.0",
+        "vite": "^8.4.0"
+    }
+}
