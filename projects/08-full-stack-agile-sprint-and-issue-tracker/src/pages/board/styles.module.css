@@ -1,0 +1,210 @@
+.page {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.heading h2 {
+    margin: 0 0 5px !important;
+}
+
+.heading p {
+    margin-bottom: 0;
+}
+
+.sprintCard {
+    border-color: var(--color-border);
+}
+
+.sprintContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.sprintName {
+    display: flex;
+    min-width: 220px;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.sprintName h4 {
+    margin: 4px 0 !important;
+}
+
+.sprintName p {
+    max-width: 500px;
+    margin: 0 !important;
+}
+
+.sprintControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.sprintSelect {
+    width: 180px;
+}
+
+.sprintProgress {
+    width: 120px;
+    margin: 0 !important;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(240px, 1fr));
+    gap: 12px;
+    align-items: start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.column {
+    min-width: 240px;
+    min-height: 380px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background);
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.columnOver {
+    border-color: #91b5ff;
+    background: #eff5ff;
+}
+
+.columnHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2px 2px 12px;
+    font-weight: 650;
+}
+
+.columnHeader > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.columnHeader i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.columnBody {
+    display: flex;
+    min-height: 320px;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.issueCard {
+    cursor: grab;
+    border-color: var(--color-border);
+    touch-action: none;
+}
+
+.issueCard:active {
+    cursor: grabbing;
+}
+
+.issueCard :global(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 12px;
+}
+
+.issueCardTop,
+.issueCardBottom {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.issueCardTop {
+    justify-content: space-between;
+}
+
+.issueTitle {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.issueTitle:hover {
+    color: #2563eb;
+}
+
+.issueCardBottom :global(.ant-tag) {
+    margin-inline-end: auto;
+}
+
+.dragHint {
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.dropPlaceholder {
+    display: grid;
+    min-height: 90px;
+    place-items: center;
+    border: 1px dashed var(--color-border);
+    border-radius: 9px;
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+.datePicker {
+    width: 100%;
+}
+
+.backlogChoices {
+    display: flex;
+    max-height: 360px;
+    flex-direction: column;
+    gap: 11px;
+    overflow-y: auto;
+}
+
+.backlogChoices :global(.ant-checkbox-wrapper) {
+    align-items: flex-start;
+}
+
+.backlogChoices strong {
+    margin-right: 5px;
+    color: #667085;
+}
+
+@media (max-width: 780px) {
+    .heading {
+        flex-direction: column;
+    }
+
+    .sprintContent {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sprintControls {
+        justify-content: flex-start;
+    }
+}

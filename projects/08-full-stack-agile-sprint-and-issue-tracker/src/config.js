@@ -61,7 +61,7 @@ const routes = [
         path: "/projects/:projectId/board",
         label: "Sprint board",
         description: "Track sprint work across workflow stages.",
-        load: () => import("./pages/serviceDetails"),
+        load: () => import("./pages/board"),
     },
     {
         path: "/issues/:issueId",
