@@ -3,6 +3,7 @@ import { App as AntdApp, ConfigProvider, theme as antdTheme } from "antd";
 
 import { DesignSystemContext } from "./DesignSystemContext";
 import { DEFAULT_SETTINGS } from "./defaultSettings";
+import { normalizeSettings } from "./normalizeSettings";
 
 const STORAGE_KEY = "ar-design-system-settings";
 
@@ -11,13 +12,7 @@ const readSavedSettings = () => {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (!stored) return DEFAULT_SETTINGS;
 
-        const parsed = JSON.parse(stored);
-        return {
-            ...DEFAULT_SETTINGS,
-            ...parsed,
-            tokens: { ...DEFAULT_SETTINGS.tokens, ...parsed.tokens },
-            components: { ...DEFAULT_SETTINGS.components, ...parsed.components },
-        };
+        return normalizeSettings(JSON.parse(stored));
     } catch {
         return DEFAULT_SETTINGS;
     }
@@ -59,15 +54,7 @@ export const DesignSystemProvider = ({ children }) => {
         }));
 
     const applySettings = (nextSettings) =>
-        setSettings({
-            ...DEFAULT_SETTINGS,
-            ...nextSettings,
-            tokens: { ...DEFAULT_SETTINGS.tokens, ...nextSettings.tokens },
-            components: {
-                ...DEFAULT_SETTINGS.components,
-                ...nextSettings.components,
-            },
-        });
+        setSettings(normalizeSettings(nextSettings));
 
     const resetSettings = () => setSettings(DEFAULT_SETTINGS);
 

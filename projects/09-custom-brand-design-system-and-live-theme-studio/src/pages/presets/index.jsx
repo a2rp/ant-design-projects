@@ -25,6 +25,7 @@ import {
 import PageShell from "../../components/pageShell";
 import { useDesignSystem } from "../../design-system/DesignSystemContext";
 import { BUILT_IN_PRESETS } from "../../design-system/presets";
+import { normalizeSettings } from "../../design-system/normalizeSettings";
 
 import styles from "./styles.module.css";
 
@@ -200,7 +201,7 @@ const Presets = () => {
                 id: createId(),
                 name: imported.name.trim() || "Imported theme",
                 description: imported.description || "Imported theme preset.",
-                settings: imported.settings,
+                settings: normalizeSettings(imported.settings),
             };
             setSavedPresets((current) => [preset, ...current]);
             message.success(`${preset.name} imported and saved locally.`);

@@ -6,6 +6,7 @@ export const DEFAULT_SETTINGS = {
         colorSuccess: "#52c41a",
         colorWarning: "#faad14",
         colorError: "#ff4d4f",
+        colorInfo: "#1677ff",
         borderRadius: 8,
         controlHeight: 40,
         fontFamily:

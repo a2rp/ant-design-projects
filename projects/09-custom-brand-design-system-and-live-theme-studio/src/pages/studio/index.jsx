@@ -129,9 +129,11 @@ const ThemeStudio = () => {
                                 step={2}
                                 addonAfter="px"
                                 value={settings.tokens.controlHeight}
-                                onChange={(controlHeight) =>
-                                    updateTokens({ controlHeight })
-                                }
+                                onChange={(controlHeight) => {
+                                    if (controlHeight !== null) {
+                                        updateTokens({ controlHeight });
+                                    }
+                                }}
                             />
                         </Form.Item>
 
@@ -151,11 +153,13 @@ const ThemeStudio = () => {
                                 max={24}
                                 addonAfter="px"
                                 value={settings.components.Button.borderRadius}
-                                onChange={(borderRadius) =>
-                                    updateComponentTokens("Button", {
-                                        borderRadius,
-                                    })
-                                }
+                                onChange={(borderRadius) => {
+                                    if (borderRadius !== null) {
+                                        updateComponentTokens("Button", {
+                                            borderRadius,
+                                        });
+                                    }
+                                }}
                             />
                         </Form.Item>
                     </Form>
