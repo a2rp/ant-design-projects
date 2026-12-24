@@ -325,6 +325,12 @@ hr {
     cursor: pointer;
 }
 
+/* Keep Ant Design switches at their own track height after the button reset. */
+.ant-switch {
+    min-height: 22px;
+    padding: 0;
+}
+
 /* Checkbox and Radio */
 :where(input[type="checkbox"], input[type="radio"]) {
     width: 16px;
