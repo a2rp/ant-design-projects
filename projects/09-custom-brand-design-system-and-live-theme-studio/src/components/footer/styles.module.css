@@ -72,12 +72,10 @@
 
             > .navigation {
                 display: grid;
-                grid-template-columns: repeat(
-                    auto-fit,
-                    minmax(min(180px, 100%), 1fr)
-                );
+                grid-template-columns: minmax(0, 1fr);
                 align-items: start;
                 gap: var(--spacing-8);
+                width: min(100%, 220px);
 
                 > .column {
                     display: flex;
