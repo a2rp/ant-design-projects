@@ -82,7 +82,7 @@ Northstar ERP is a responsive, multi-route operations dashboard for products, st
 Form & Access Studio is a responsive, multi-route workspace for creating reusable forms, managing roles, and assigning access through searchable Transfer lists and a permission hierarchy. Demo records and theme preference persist in browser local storage.
 
 - **Project directory:** [`projects/07-dynamic-form-builder-and-role-permission-manager`](https://github.com/a2rp/ant-design-projects/tree/main/projects/07-dynamic-form-builder-and-role-permission-manager)
-- **Live site:** deployment pending
+- **Live site:** [07-dynamic-form-builder-and-role-pe.vercel.app](https://07-dynamic-form-builder-and-role-pe.vercel.app)
 - **Project README:** [Read routes, features, and Ant Design coverage](projects/07-dynamic-form-builder-and-role-permission-manager/README.md)
 
 ![Form & Access Studio overview](projects/07-dynamic-form-builder-and-role-permission-manager/screenshot.png)

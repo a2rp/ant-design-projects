@@ -2,6 +2,10 @@
 
 Form & Access Studio is a responsive, multi-route React workspace for building reusable forms and managing role-based access. It uses Ant Design components and stores demo changes in the current browser.
 
+## Live site
+
+[Open Form & Access Studio](https://07-dynamic-form-builder-and-role-pe.vercel.app)
+
 ## Screenshots
 
 The root [`screenshot.png`](screenshot.png) is a fresh capture of the workspace overview. The gallery below was refreshed from the running app and covers each route, including the separate create and edit form workflows:
