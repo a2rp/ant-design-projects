@@ -4,17 +4,19 @@ Form & Access Studio is a responsive, multi-route React workspace for building r
 
 ## Screenshots
 
-The root [`screenshot.png`](screenshot.png) shows the workspace overview. These captures cover the main working screens:
+The root [`screenshot.png`](screenshot.png) is a fresh capture of the workspace overview. The gallery below was refreshed from the running app and covers each route, including the separate create and edit form workflows:
 
 | Workflow | Screenshot |
 | --- | --- |
+| Workspace overview: form and role summaries, access coverage, recent activity, and navigation shortcuts | ![Workspace overview](screenshot.png) |
 | Form library: search, status/category filters, sorting, and template actions | ![Forms library](screenshots/forms.png) |
-| Form builder: edit details, configure fields, save a draft, and publish | ![Form builder](screenshots/form-editor.png) |
+| Create form: enter template details and start a form with repeatable fields | ![Create form](screenshots/create-form.png) |
+| Edit form: change a saved template, configure fields, save a draft, publish, or open preview | ![Form editor](screenshots/form-editor.png) |
 | Role management: search, review status, and open role records | ![Role management](screenshots/roles.png) |
 | Role details: edit status/description and inspect member and access summaries | ![Role details](screenshots/role-details.png) |
-| Permission assignment: available and assigned actions for the Form designer role | ![Permission assignment](screenshots/permissions.png) |
-| Settings: switch theme and reset browser-local demo data | ![Settings](screenshots/settings.png) |
-| Mobile header: hamburger navigation replaces the header theme switch; theme remains available inside the drawer | ![Mobile header](screenshots/mobile-header.png) |
+| Permission assignment: choose a role, scope permission groups, and assign actions with the transfer or hierarchy view | ![Permission assignment](screenshots/permissions.png) |
+| Settings: switch theme and restore browser-local demo data | ![Settings](screenshots/settings.png) |
+| Mobile layout: responsive overview with the hamburger navigation control | ![Mobile layout](screenshots/mobile-header.png) |
 
 ## Routes and features
 
