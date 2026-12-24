@@ -22,6 +22,22 @@ A frontend-only, multi-route Ant Design reference project. Each route demonstrat
 - Uses `NavLink` for all internal route navigation. External links remain normal anchors.
 - Includes no backend, authentication, API, database, Playwright, or unrelated tooling.
 
+## Screenshots
+
+The screenshots below show the real rendered routes captured from the current build.
+
+| View | Preview |
+| --- | --- |
+| Overview | ![Overview](public/screenshots/overview.png) |
+| Inputs and forms | ![Inputs and forms](public/screenshots/inputs-forms.png) |
+| Data display | ![Data display](public/screenshots/data-display.png) |
+| Feedback and overlays | ![Feedback and overlays](public/screenshots/feedback-overlays.png) |
+| Navigation | ![Navigation](public/screenshots/navigation.png) |
+| Utilities | ![Utilities](public/screenshots/utilities.png) |
+| UI patterns | ![UI patterns](public/screenshots/patterns.png) |
+| Responsive mobile shell | ![Mobile overview](public/screenshots/mobile-overview.png) |
+| Dark theme | ![Dark theme](public/screenshots/dark-data-display.png) |
+
 ## Run locally
 
 ```bash
