@@ -1,21 +1,190 @@
-.wrapper {
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.loading {
+    max-width: 720px;
+    padding: 28px;
+}
+
+.welcome {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.welcome h2 {
+    margin: 0 0 6px !important;
+}
+
+.welcome p {
+    margin-bottom: 0;
+}
+
+.stats {
+    margin-bottom: 2px;
+}
+
+.statCard,
+.panel {
+    height: 100%;
+    border-color: var(--color-border);
+}
+
+.statCard :global(.ant-statistic-title) {
+    color: #667085;
+}
+
+.statCard > :global(.ant-card-body) {
+    display: flex;
+    min-height: 132px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.statCard :global(.ant-statistic-content-prefix) {
+    margin-inline-end: 10px;
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.statCard > :global(.ant-card-body) > :global(.ant-typography) {
+    font-size: 12px;
+}
+
+.panel :global(.ant-card-head) {
+    min-height: 56px;
+}
+
+.projectCard {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.projectCard:hover {
+    transform: translateY(-1px);
+    border-color: #91b5ff;
+}
+
+.projectIcon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.projectInfo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.projectInfo strong,
+.projectInfo small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.projectInfo small {
+    color: #8b93a1;
+    font-size: 11px;
+}
+
+.projectCard :global(.ant-progress) {
+    grid-column: 2 / -1;
+    margin: 0;
+}
+
+.sprintSummary {
+    display: flex;
+    min-height: 192px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sprintSummary h4 {
+    margin-bottom: 6px !important;
+}
+
+.sprintSummary p {
+    max-width: 400px;
+    margin-bottom: 0;
+}
+
+.sprintDates {
+    flex-wrap: wrap;
+}
+
+.issueLink {
+    display: flex;
     width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 
-    > .container {
-        max-width: var(--container-width);
-        margin: 0 auto;
-        padding: 48px var(--container-padding);
+.issueLink > span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
 
-        > .title {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--color-primary);
-            margin-bottom: 16px;
-        }
+.issueLink strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
-        > .description {
-            font-size: 16px;
-            color: var(--color-text-muted);
-        }
+.activityItem {
+    align-items: flex-start !important;
+    gap: 10px;
+}
+
+.activityItem > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.activityItem > div span {
+    color: #667085;
+}
+
+.activityItem small {
+    margin-top: 4px;
+    color: #98a2b3;
+}
+
+@media (max-width: 680px) {
+    .welcome {
+        flex-direction: column;
+    }
+
+    .welcome :global(.ant-space) {
+        width: 100%;
+    }
+
+    .welcome :global(.ant-space-item) {
+        flex: 1;
+    }
+
+    .welcome :global(.ant-space-item > a),
+    .welcome :global(.ant-space-item .ant-btn) {
+        width: 100%;
     }
 }
