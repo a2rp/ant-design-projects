@@ -30,6 +30,52 @@ A frontend-only, multi-route Ant Design theme studio for editing design tokens, 
 - **Component previews:** `Button`, `Card`, `Input`, `DatePicker`, `Radio`, `Checkbox`, `Rate`, `Alert`, `Badge`, `Progress`, `Modal`, `Dropdown`, `Table`, `Pagination`, `Statistic`, `Descriptions`, `Timeline`, and `Empty`.
 - **Navigation and layout:** React Router routes, `NavLink`, responsive Ant Design layout components, and page-level lazy loading.
 
+## Screenshots
+
+### Overview
+
+The overview reflects the active theme and links to each workspace area.
+
+![A&R Design System Studio overview](screenshot.png)
+
+### Live Theme Studio
+
+Edit seed and Button tokens while checking the live Ant Design preview.
+
+![Theme Studio controls and preview](public/screenshots/theme-studio.png)
+
+The provider composes the dark and compact algorithms when both are selected.
+
+![Dark compact Ant Design theme](public/screenshots/dark-compact-theme.png)
+
+### Token Explorer
+
+Search computed aliases and inspect the current seed and component values.
+
+![Searchable token explorer](public/screenshots/token-explorer.png)
+
+### Component Gallery
+
+Explore the action examples, edit form controls, review feedback, and inspect themed data displays.
+
+![Ant Design component gallery](public/screenshots/component-gallery.png)
+
+![Ant Design form controls](public/screenshots/component-forms.png)
+
+![Ant Design feedback components](public/screenshots/component-feedback.png)
+
+![Themed Ant Design modal](public/screenshots/component-feedback-modal.png)
+
+![Ant Design data display components](public/screenshots/component-data.png)
+
+### Theme Presets
+
+Apply built-in themes or manage presets saved in this browser.
+
+![Built-in and saved theme presets](public/screenshots/theme-presets.png)
+
+![A custom preset saved in the browser](public/screenshots/presets-saved.png)
+
 ## Run locally
 
 ```bash
