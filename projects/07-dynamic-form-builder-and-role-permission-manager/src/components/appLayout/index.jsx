@@ -87,13 +87,6 @@ const AppLayout = ({ children }) => {
             <Layout className={styles.mainLayout}>
                 <Header className={styles.header}>
                     <div className={styles.headerBrand}>
-                        <Button
-                            className={styles.mobileMenuButton}
-                            type="text"
-                            icon={<MenuOutlined />}
-                            aria-label="Open navigation menu"
-                            onClick={() => setMobileOpen(true)}
-                        />
                         <div className={styles.headerTitle}>
                             <Typography.Text strong>
                                 {config.website.name}
@@ -105,7 +98,16 @@ const AppLayout = ({ children }) => {
                     </div>
 
                     <div className={styles.headerActions}>
-                        <ThemeToggle />
+                        <span className={styles.desktopThemeToggle}>
+                            <ThemeToggle />
+                        </span>
+                        <Button
+                            className={styles.mobileMenuButton}
+                            type="text"
+                            icon={<MenuOutlined />}
+                            aria-label="Open navigation menu"
+                            onClick={() => setMobileOpen(true)}
+                        />
                         <Avatar aria-label="Ashish Ranjan">AR</Avatar>
                     </div>
                 </Header>
@@ -138,6 +140,10 @@ const AppLayout = ({ children }) => {
                 onClose={() => setMobileOpen(false)}
                 className={styles.mobileDrawer}
             >
+                <div className={styles.drawerTheme}>
+                    <Typography.Text strong>Appearance</Typography.Text>
+                    <ThemeToggle />
+                </div>
                 <NavigationMenu
                     selectedKey={activePath}
                     onNavigate={() => setMobileOpen(false)}

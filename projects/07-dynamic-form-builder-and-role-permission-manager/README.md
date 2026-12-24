@@ -14,6 +14,7 @@ The root [`screenshot.png`](screenshot.png) shows the workspace overview. These 
 | Role details: edit status/description and inspect member and access summaries | ![Role details](screenshots/role-details.png) |
 | Permission assignment: available and assigned actions for the Form designer role | ![Permission assignment](screenshots/permissions.png) |
 | Settings: switch theme and reset browser-local demo data | ![Settings](screenshots/settings.png) |
+| Mobile header: hamburger navigation replaces the header theme switch; theme remains available inside the drawer | ![Mobile header](screenshots/mobile-header.png) |
 
 ## Routes and features
 
