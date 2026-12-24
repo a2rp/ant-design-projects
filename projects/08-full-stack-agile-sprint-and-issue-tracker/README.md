@@ -4,6 +4,12 @@ Taskflow is a multi-route project management workspace built with React, Vite, A
 
 ![Taskflow workspace overview](screenshot.png)
 
+## Vercel deployment
+
+[Open the Taskflow frontend on Vercel](https://08-full-stack-agile-sprint-and-issu.vercel.app). The Vercel project is linked to this folder locally, and the production frontend build is deployed. Vercel Authentication is currently enabled for the deployment.
+
+The Express API, SQLite database, and Socket.IO service are not deployed. API-backed workflows therefore require the local setup below; the Vercel URL currently serves the frontend only.
+
 ## Features
 
 - Workspace overview with project health, active sprint progress, assigned issues, and recent activity.
@@ -90,9 +96,9 @@ The Express API provides health and workspace bootstrap endpoints, project and s
 
 This is a portfolio/demo workspace. It has no authentication or production access-control layer. Its SQLite database is local and should not be treated as a shared or production deployment database.
 
-## Deployment status
+## Full-stack deployment status
 
-Taskflow is currently local-only. A production deployment needs a hosted API, a persistent database, and a WebSocket-capable service. The static-only Vercel rewrite copied from the starter was removed because it would route API requests to the React page and leave the app non-functional.
+The frontend is deployed on Vercel, but the full-stack app is not yet deployed. A working hosted version needs a hosted API, a persistent database, and a WebSocket-capable service. The static-only Vercel rewrite copied from the starter was removed because it would route API requests to the React page and leave the app non-functional.
 
 ## Author
 
