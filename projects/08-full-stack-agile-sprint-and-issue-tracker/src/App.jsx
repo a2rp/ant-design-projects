@@ -182,7 +182,7 @@ const App = () => {
             <Menu mode="inline" selectedKeys={[activeKey]} items={menuItems} className={styles.menu} />
             <div className={styles.sidebarBottom}>
                 <div className={styles.workspaceCard}>
-                    <Avatar size={30} src={config.assets.logo} />
+                    <Avatar className={styles.logoAvatar} size={30} shape="square" src={config.assets.logo} />
                     <span>
                         <strong>Northstar Studio</strong>
                         <small>Demo workspace</small>
@@ -247,7 +247,7 @@ const App = () => {
                                     ] }}
                                 >
                                     <Button type="text" className={styles.profileButton} aria-label="Open account menu">
-                                        <Avatar size={34} src={config.assets.logo} alt="Ashish Ranjan" />
+                                        <Avatar className={styles.logoAvatar} size={34} shape="square" src={config.assets.logo} alt="Ashish Ranjan" />
                                     </Button>
                                 </Dropdown>
                             </Space>

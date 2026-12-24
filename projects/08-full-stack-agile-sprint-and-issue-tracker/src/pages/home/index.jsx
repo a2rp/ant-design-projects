@@ -26,7 +26,6 @@ import { NavLink } from "react-router-dom";
 
 import { api } from "../../services/api";
 import { getRealtimeSocket } from "../../services/realtime";
-import { config } from "../../config";
 import LoadError from "../../components/loadError";
 import styles from "./styles.module.css";
 
@@ -235,7 +234,7 @@ const Dashboard = () => {
                             locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No recent updates" /> }}
                             renderItem={(activity) => (
                                 <List.Item className={styles.activityItem}>
-                                    <Avatar size={34} src={config.assets.logo}>{activity.actor_name?.slice(0, 1)}</Avatar>
+                                    <Avatar size={34}>{activity.actor_name?.slice(0, 1) || "?"}</Avatar>
                                     <div><strong>{activity.actor_name || "A teammate"}</strong><span>{activity.summary}</span><small>{new Date(`${activity.created_at.replace(" ", "T")}Z`).toLocaleString()}</small></div>
                                 </List.Item>
                             )}

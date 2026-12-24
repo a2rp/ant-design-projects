@@ -133,6 +133,11 @@
     padding: 0;
 }
 
+.logoAvatar :global(img) {
+    padding: 2px;
+    object-fit: contain;
+}
+
 .commandMenu a {
     display: block;
 }
