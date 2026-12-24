@@ -66,9 +66,12 @@ const AppLayout = ({ children }) => {
                 aria-label="Main navigation"
             >
                 <NavLink to="/" className={styles.brand}>
-                    <span className={styles.brandMark} aria-hidden="true">
-                        <AppstoreOutlined />
-                    </span>
+                    <Avatar
+                        shape="square"
+                        size={40}
+                        src={config.assets.logo}
+                        alt=""
+                    />
                     <span className={styles.brandText}>
                         <Typography.Text strong>
                             {config.website.name}
@@ -108,7 +111,12 @@ const AppLayout = ({ children }) => {
                             aria-label="Open navigation menu"
                             onClick={() => setMobileOpen(true)}
                         />
-                        <Avatar aria-label="Ashish Ranjan">AR</Avatar>
+                        <Avatar
+                            shape="square"
+                            size={32}
+                            src={config.assets.logo}
+                            alt={config.developer.name}
+                        />
                     </div>
                 </Header>
 

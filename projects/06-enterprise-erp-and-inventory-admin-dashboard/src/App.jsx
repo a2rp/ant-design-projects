@@ -67,7 +67,7 @@ const App = () => {
         <Layout className={styles.wrapper}>
             <Layout.Sider className={styles.sider} width={252} breakpoint="lg" collapsedWidth={0} trigger={null} theme={mode}>
                 <NavLink to="/" className={styles.brand}>
-                    <Avatar shape="square" size={38} icon={<AppstoreOutlined />} style={{ color: "#fff", background: "#1677ff" }} />
+                    <Avatar shape="square" size={38} src={config.assets.logo} alt="" />
                     <span>{config.website.name}</span>
                 </NavLink>
                 <Typography.Text className={styles.navLabel}>WORKSPACE</Typography.Text>
@@ -87,7 +87,7 @@ const App = () => {
                             onClick={() => setMobileMenuOpen(true)}
                         />
                         <ThemeToggle />
-                        <Avatar size="small">AR</Avatar>
+                        <Avatar shape="square" size={32} src={config.assets.logo} alt={config.developer.name} />
                     </div>
                 </Layout.Header>
                 <Layout.Content className={styles.content}><AppRoutes /></Layout.Content>
