@@ -1,0 +1,76 @@
+.stats {
+    margin-bottom: 24px;
+}
+
+.statCard {
+    height: 100%;
+}
+
+.statCard :global(.ant-typography) {
+    display: block;
+    margin-top: 8px;
+}
+
+.modeValue {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+.modeValue > :global(.ant-typography) {
+    margin: 0;
+}
+
+.currentTheme {
+    margin-bottom: 36px;
+}
+
+.colorLine {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.colorSwatch {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #00000024;
+    border-radius: 50%;
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.sectionHeading > div > :global(.ant-typography) {
+    margin-bottom: 4px;
+}
+
+.destination {
+    height: 100%;
+}
+
+.destinationIcon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+@media (max-width: 640px) {
+    .sectionHeading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
