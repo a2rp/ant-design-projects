@@ -4,7 +4,13 @@
 }
 
 .desktopSider {
-    min-height: 100dvh;
+    position: fixed;
+    z-index: 11;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 248px !important;
+    height: 100dvh;
+    overflow-y: auto;
     background: var(--color-background) !important;
     border-right: 1px solid var(--color-border);
 }
@@ -58,6 +64,7 @@
 .mainLayout {
     min-width: 0;
     min-height: 100dvh;
+    margin-inline-start: 248px;
     background: var(--color-surface);
 }
 
@@ -127,6 +134,10 @@
 @media (max-width: 991px) {
     .desktopSider {
         display: none;
+    }
+
+    .mainLayout {
+        margin-inline-start: 0;
     }
 
     .desktopThemeToggle {
