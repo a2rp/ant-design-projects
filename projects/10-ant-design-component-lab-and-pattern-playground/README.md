@@ -70,7 +70,7 @@ The project includes a Vercel SPA rewrite in `vercel.json`.
 
 - **Production URL:** [Open the Component Lab](https://10-ant-design-component-lab-and-pat.vercel.app)
 - **Vercel project:** `10-ant-design-component-lab-and-pattern-playground`
-- **Deployment note:** Vercel Deployment Protection is currently enabled on the project. Disable it in Vercel project settings when public, no-login access is required.
+- **Access:** Public, no login required.
 
 ## License
 
