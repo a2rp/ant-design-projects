@@ -17,11 +17,11 @@
     "keywords": [
         "react",
         "vite",
+        "ant-design",
+        "design-system",
+        "theme-studio",
         "react-router",
-        "css-modules",
-        "multipage",
-        "starter-template",
-        "boilerplate"
+        "frontend"
     ],
     "scripts": {
         "dev": "vite",
